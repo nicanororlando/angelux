@@ -1,0 +1,64 @@
+import type { CONTENT_SECTION_IDS, SECTION_IDS } from '@/data/sectionIds'
+
+export type Locale = 'es' | 'en'
+
+export type SectionId = (typeof SECTION_IDS)[keyof typeof SECTION_IDS]
+
+export type ContentSectionId = (typeof CONTENT_SECTION_IDS)[number]
+
+export type Link = {
+  label: string
+  href: string
+}
+
+export type NavItem = Link
+
+export type CallToAction = Link
+
+export type SectionIntro = {
+  eyebrow: string
+  title: string
+  description: string
+}
+
+export type ContactChannelKind = 'whatsapp' | 'email' | 'linkedin' | 'instagram'
+
+export type ContactChannel = {
+  kind: ContactChannelKind
+  label: string
+  /** Left undefined until the channel is live; unset channels are not rendered. */
+  href?: string
+}
+
+export type SiteInfo = {
+  name: string
+  message: string
+  slogan: string
+  description: string
+  legal: string
+  primaryCta: CallToAction
+  secondaryCta: CallToAction
+}
+
+export type UiLabels = {
+  skipToContent: string
+  mainNavigation: string
+  footerNavigation: string
+  openMenu: string
+  closeMenu: string
+  mobileMenu: string
+  homeLink: string
+  contactChannels: string
+  darkTheme: string
+  language: string
+  languageNames: Record<Locale, string>
+}
+
+export type Dictionary = {
+  site: SiteInfo
+  navigation: readonly NavItem[]
+  footerNavigation: readonly NavItem[]
+  sectionIntros: Record<ContentSectionId, SectionIntro>
+  contactChannels: readonly ContactChannel[]
+  uiLabels: UiLabels
+}

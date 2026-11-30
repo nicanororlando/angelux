@@ -23,10 +23,13 @@
     - `ThemeProvider`/`useTheme`/`theme.ts` live in `src/app/theme/`; `ThemeToggle` takes its `label` as a prop (copy comes from `useCopy()` in task 5); `src/test/matchMedia.ts` fakes the color-scheme query
   - [x] 2.3 Verify
 
-- [ ] 3. Content layer
-  - [ ] 3.1 Write `data.test.ts` (snapshot, per locale) and the es/en key-parity test
-  - [ ] 3.2 Implement `types`, `sectionIds`, and `src/data/{es,en}/{site,navigation,sectionIntros,contactChannels,uiLabels}` (A2, A17), plus `useCopy()`
-  - [ ] 3.3 Verify, and that a case-insensitive search of `apps/web` for `novair` finds nothing
+- [x] 3. Content layer
+  - [x] 3.1 Write `data.test.ts` (snapshot, per locale) and the es/en key-parity test
+  - [x] 3.2 Implement `types`, `sectionIds`, and `src/data/{es,en}/{site,navigation,sectionIntros,contactChannels,uiLabels}` (A2, A17), plus `useCopy()`
+    - Section anchors are English and shared by both locales (`#services`, `#process`, `#use-cases`, `#about`, `#contact`), so the language switcher keeps them (developer decision)
+    - `src/data/dictionaries.ts` holds `DEFAULT_LOCALE`, `LOCALES`, `LOCALE_TAGS` (`es-AR`, `en`), and the dictionaries; `LocaleProvider` (`src/app/locale/`) sets `<html lang>`; `useCopy()` lives in `src/hooks/`
+    - `uiLabels` adds `darkTheme`, `language`, and `languageNames` for the theme toggle and the language switcher
+  - [x] 3.3 Verify, and that a case-insensitive search of `apps/web` for `novair` finds nothing
 
 - [ ] 4. UI primitives
   - [ ] 4.1 Write the `Button`, `Heading`, `Section`, `TextField` (A12) and `cn` (A13) tests, with axe per visual state
