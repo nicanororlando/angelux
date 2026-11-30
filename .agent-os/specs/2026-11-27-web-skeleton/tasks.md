@@ -31,11 +31,16 @@
     - `uiLabels` adds `darkTheme`, `language`, and `languageNames` for the theme toggle and the language switcher
   - [x] 3.3 Verify, and that a case-insensitive search of `apps/web` for `novair` finds nothing
 
-- [ ] 4. UI primitives
-  - [ ] 4.1 Write the `Button`, `Heading`, `Section`, `TextField` (A12) and `cn` (A13) tests, with axe per visual state
-  - [ ] 4.2 Implement `cn`, `Button` (`primary lime outline ghost glass`; `sm md lg`), `Badge`, `Heading`, `SectionHeader`, `Section`, `Container`, `Card`, `GlowPanel`
-  - [ ] 4.3 Add shadcn `input` and `label`; implement `TextField`
-  - [ ] 4.4 Verify
+- [x] 4. UI primitives
+  - [x] 4.1 Write the `Button`, `Heading`, `Section`, `TextField` (A12) and `cn` (A13) tests, with axe per visual state
+  - [x] 4.2 Implement `cn`, `Button` (`primary lime outline ghost glass`; `sm md lg`), `Badge`, `Heading`, `SectionHeader`, `Section`, `Container`, `Card`, `GlowPanel`
+    - `primary` and `lime` (Button, Badge) use `text-primary-foreground` / `text-lime-foreground` so they stay readable in dark; `Section` title ids are `{id}-title`
+    - `cn` derives the custom `text-*`, `rounded-*`, `shadow-*` groups from `tokens.ts`, so new tokens merge correctly without editing `cn`
+  - [x] 4.3 Add shadcn `input` and `label`; implement `TextField`
+    - `shadcn add` writes `import { cn } from "cn"` even with `utils: @/lib/cn`; fix it to `@/lib/cn` after every add. `sheet` is added in 5.2 (the CLI stops to ask about overwriting `button.tsx`)
+    - `TextField` sizes the shadcn `Input` with `h-12 rounded-control bg-surface px-4`; the textarea mirrors the input classes; required fields show an `aria-hidden` asterisk
+  - [x] 4.4 Verify
+    - Vitest once crashed a worker on Windows (exit `3221225477`, access violation under Node 26) with every test passing; three reruns were clean
 
 - [ ] 5. Layout shell & pages
   - [ ] 5.1 Write the `useScrolled`, `Header` (axe with the menu open and closed, audited on `document.body`), `Footer`, `SiteLayout`, `HomePage`, `NotFoundPage`, and `LanguageSwitcher` tests
