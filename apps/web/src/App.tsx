@@ -1,3 +1,9 @@
+import { AppProviders } from '@/styles/AppProviders'
+
 export default function App() {
-  return <main />
+  return (
+    <AppProviders>
+      <main />
+    </AppProviders>
+  )
 }

@@ -13,10 +13,15 @@
     - `shadcn init` needs `compilerOptions.paths` in the root `tsconfig.json`, and the nova preset's colors in `index.css` are replaced in task 2; its `button.tsx` lives in `components/shadcn/`; `@fontsource-variable/geist` removed (Geist loads from `index.html`); `oxlint` ignores `react/only-export-components` under `components/shadcn/`; MSW lifecycle in `setup.ts` comes in 6.2
   - [x] 1.6 Verify: lint, typecheck, format:check, test, build
 
-- [ ] 2. Design tokens & theming
-  - [ ] 2.1 Write `tokens.test.ts` (snapshot, extended for A14 and both themes: A16), `shadcnAliases.test.ts`, and `ThemeProvider`/`ThemeToggle` tests (system default, toggle, persistence, `aria-pressed`, axe in both themes)
-  - [ ] 2.2 Implement `tokens.ts` (light + dark), `theme.css`, `utilities.css`, `index.css`, `ThemeProvider`, `ThemeToggle`, the no-flash bootstrap, `AppProviders.tsx` (no MUI)
-  - [ ] 2.3 Verify
+- [x] 2. Design tokens & theming
+  - [x] 2.1 Write `tokens.test.ts` (snapshot, extended for A14 and both themes: A16), `shadcnAliases.test.ts`, and `ThemeProvider`/`ThemeToggle` tests (system default, toggle, persistence, `aria-pressed`, axe in both themes)
+  - [x] 2.2 Implement `tokens.ts` (light + dark), `theme.css`, `utilities.css`, `index.css`, `ThemeProvider`, `ThemeToggle`, the no-flash bootstrap, `AppProviders.tsx` (no MUI)
+    - The dark proposal in `design-system.md` passes every required contrast pair, so it's confirmed as is
+    - Added `primary-foreground` (light `#ffffff`, dark `#08190f`) and `lime-foreground` (`#111a15` in both themes) as color tokens: the text on primary and on lime differs from `white`/`ink` in dark. Both reuse existing values
+    - Dark overrides live under `:root.dark` in `@layer theme`; shadcn aliases are raw variables on `:root` (`--background: var(--color-surface)`), because shadcn components read `var(--secondary)` directly, plus `@theme inline` colors; `--radius` → `--radius-control`
+    - Two-state toggle (modern-web-guidance `dark-mode-toggle`): choosing the system theme clears the stored value; system changes apply while nothing is stored; `storage` events sync tabs; `<meta name="color-scheme">` follows the theme
+    - `ThemeProvider`/`useTheme`/`theme.ts` live in `src/app/theme/`; `ThemeToggle` takes its `label` as a prop (copy comes from `useCopy()` in task 5); `src/test/matchMedia.ts` fakes the color-scheme query
+  - [x] 2.3 Verify
 
 - [ ] 3. Content layer
   - [ ] 3.1 Write `data.test.ts` (snapshot, per locale) and the es/en key-parity test

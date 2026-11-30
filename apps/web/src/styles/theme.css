@@ -1,0 +1,146 @@
+/* Mirrors src/styles/tokens.ts (the source of truth). tokens.test.ts enforces parity. */
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #111a15;
+  --color-ink-muted: #3b4540;
+  --color-ink-subtle: #5e6862;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f8f9f7;
+  --color-surface-muted: #f1f3f0;
+  --color-border: #e2e6e1;
+  --color-border-strong: #c9d0ca;
+  --color-primary: #165a3c;
+  --color-primary-hover: #114a31;
+  --color-primary-soft: #e0eee6;
+  --color-primary-foreground: #ffffff;
+  --color-lime: #c4f43f;
+  --color-lime-hover: #d4fa72;
+  --color-lime-foreground: #111a15;
+  --color-teal: #0e7268;
+  --color-teal-soft: #ddf2ef;
+  --color-deep: #12382a;
+  --color-deep-end: #08190f;
+  --color-glow: #46be7d;
+  --color-error: #b42318;
+
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-display: clamp(2.5rem, 5vw, 4rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 600;
+  --text-title: clamp(2rem, 3.6vw, 3rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.035em;
+  --text-title--font-weight: 600;
+  --text-subtitle: 1.5rem;
+  --text-subtitle--line-height: 1.2;
+  --text-subtitle--letter-spacing: -0.02em;
+  --text-subtitle--font-weight: 600;
+  --text-card: 1.125rem;
+  --text-card--line-height: 1.3;
+  --text-card--letter-spacing: -0.01em;
+  --text-card--font-weight: 600;
+  --text-lead: clamp(1.08rem, 1.4vw, 1.22rem);
+  --text-lead--line-height: 1.45;
+  --text-lead--letter-spacing: 0em;
+  --text-lead--font-weight: 400;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-eyebrow--font-weight: 500;
+
+  --radius-chip: 6px;
+  --radius-control: 10px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+
+  --shadow-card: 0 1px 2px rgb(17 26 21 / 0.04), 0 8px 24px -12px rgb(17 26 21 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(17 26 21 / 0.04), 0 24px 48px -24px rgb(17 26 21 / 0.22);
+  --shadow-panel: 0 32px 64px -24px rgb(0 0 0 / 0.45);
+
+  --ease-soft: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --container-site: 1200px;
+  --container-wide: 1400px;
+}
+
+/* The dark theme overrides only the values that differ from light. */
+@layer theme {
+  :root {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --color-ink: #f2f5f3;
+    --color-ink-muted: #c3cbc6;
+    --color-ink-subtle: #9aa49e;
+    --color-surface: #0a0a0c;
+    --color-surface-subtle: #111413;
+    --color-surface-muted: #181c1a;
+    --color-border: #262b28;
+    --color-border-strong: #3a413c;
+    --color-primary: #5fd394;
+    --color-primary-hover: #7ae0a8;
+    --color-primary-soft: #12382a;
+    --color-primary-foreground: #08190f;
+    --color-teal: #4fd1c5;
+    --color-teal-soft: #0f2d2a;
+    --color-error: #f97066;
+  }
+
+  /* shadcn/ui aliases (no new colors). Declared on :root so they resolve against the active theme. */
+  :root {
+    --background: var(--color-surface);
+    --foreground: var(--color-ink);
+    --card: var(--color-surface);
+    --card-foreground: var(--color-ink);
+    --popover: var(--color-surface);
+    --popover-foreground: var(--color-ink);
+    --muted: var(--color-surface-muted);
+    --muted-foreground: var(--color-ink-subtle);
+    --accent: var(--color-surface-subtle);
+    --accent-foreground: var(--color-ink);
+    --secondary: var(--color-surface-muted);
+    --secondary-foreground: var(--color-ink);
+    --destructive: var(--color-error);
+    --input: var(--color-border-strong);
+    --ring: var(--color-primary);
+    --chart-1: var(--color-primary);
+    --chart-2: var(--color-teal);
+    --chart-3: var(--color-ink-subtle);
+    --radius: var(--radius-control);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
