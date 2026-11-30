@@ -42,11 +42,21 @@
   - [x] 4.4 Verify
     - Vitest once crashed a worker on Windows (exit `3221225477`, access violation under Node 26) with every test passing; three reruns were clean
 
-- [ ] 5. Layout shell & pages
-  - [ ] 5.1 Write the `useScrolled`, `Header` (axe with the menu open and closed, audited on `document.body`), `Footer`, `SiteLayout`, `HomePage`, `NotFoundPage`, and `LanguageSwitcher` tests
-  - [ ] 5.2 Implement `useScrolled`, `scrollToAnchor`, `Logo`, `SkipLink`, `Header`, `MobileNav` (shadcn `sheet`), `Footer`, `SiteLayout`
-  - [ ] 5.3 Implement `HomePage`, `NotFoundPage`, `LanguageSwitcher`, `src/app/router.tsx` with `/` and `/en/`, and the final `App` (A15, A17)
-  - [ ] 5.4 Verify, then check 1440px and 390px with the keyboard and no console errors
+- [x] 5. Layout shell & pages
+  - [x] 5.1 Write the `useScrolled`, `Header` (axe with the menu open and closed, audited on `document.body`), `Footer`, `SiteLayout`, `HomePage`, `NotFoundPage`, and `LanguageSwitcher` tests
+    - Also `scrollToAnchor.test.ts` and `routes.test.tsx`; `src/test/render.tsx` renders inside a memory router plus the theme and locale providers
+  - [x] 5.2 Implement `useScrolled`, `scrollToAnchor`, `Logo`, `SkipLink`, `Header`, `MobileNav` (shadcn `sheet`), `Footer`, `SiteLayout`
+    - Header, footer, and mobile menu links are `toLocaleHref(locale, anchor)` (`/#services`, `/en/#services`) so they also work from the not-found page; `scrollToAnchor` navigates when the anchor is on another page
+    - `MobileNav` owns the menu button as the `SheetTrigger`, so focus returns to it on close (found in the browser smoke test, covered by a test); the shadcn close button is replaced by one labelled from `uiLabels`; the sheet is `w-full max-w-sm`
+    - Theme toggle and language switcher sit in the header from `lg` and inside the mobile sheet below it
+    - `SkipLink` uses `bg-ink text-surface` and the logo stroke `primary-foreground`, so both work in dark
+    - shadcn `dropdown-menu` added for the language menu; `setup.ts` stubs `ResizeObserver` for Radix
+  - [x] 5.3 Implement `HomePage`, `NotFoundPage`, `LanguageSwitcher`, `src/app/router.tsx` with `/` and `/en/`, and the final `App` (A15, A17)
+    - The route table lives in `src/app/routes.tsx` (one entry per locale via `LocaleLayout`, an index `HomePage` and a `*` `NotFoundPage` each); `router.tsx` only calls `createBrowserRouter(routes)`
+    - `notFound` copy added to both dictionaries
+    - Known gap: `<title>` and the meta description stay Spanish on `/en/` (no per-locale head yet)
+  - [x] 5.4 Verify, then check 1440px and 390px with the keyboard and no console errors
+    - Production build checked with Playwright: desktop nav, theme toggle (two-state, persisted), ES→EN keeping `#services`, mobile sheet open/Escape/close with focus return, anchor scroll below the 72px header, no horizontal overflow, no console errors
 
 - [ ] 6. Mocks, telemetry, e2e, CI
   - [ ] 6.1 Write `handlers.test.ts`, `telemetry.test.ts`, `e2e/navigation.spec.ts` (both locales, language switch), `e2e/accessibility.spec.ts` (both themes)

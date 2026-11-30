@@ -12,6 +12,13 @@ Element.prototype.scrollIntoView = vi.fn()
 // jsdom has no canvas; axe-core probes it for color checks that jsdom cannot evaluate anyway.
 HTMLCanvasElement.prototype.getContext = (() => null) as HTMLCanvasElement['getContext']
 
+// Radix popovers measure their content with ResizeObserver, which jsdom lacks.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
 installMatchMedia()
 
 afterEach(() => {

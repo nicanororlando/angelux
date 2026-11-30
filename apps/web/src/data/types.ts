@@ -54,6 +54,12 @@ export type UiLabels = {
   languageNames: Record<Locale, string>
 }
 
+export type NotFoundCopy = {
+  title: string
+  description: string
+  homeLink: string
+}
+
 export type Dictionary = {
   site: SiteInfo
   navigation: readonly NavItem[]
@@ -61,4 +67,5 @@ export type Dictionary = {
   sectionIntros: Record<ContentSectionId, SectionIntro>
   contactChannels: readonly ContactChannel[]
   uiLabels: UiLabels
+  notFound: NotFoundCopy
 }
