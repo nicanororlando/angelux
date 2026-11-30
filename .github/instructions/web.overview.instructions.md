@@ -42,7 +42,7 @@ Always check `package.json` for exact installed versions before using a library 
 
 ## Commands
 
-Run from `apps/web`. Durations are approximate; use them to spot a hung command, not as limits. The skeleton spec records measured values here.
+Run from `apps/web`. Durations are approximate; use them to spot a hung command, not as limits. Measured in spec 01 (Windows, Node 26; CI uses Node 24): lint + format check ~2 s, typecheck ~1 s incremental, `npm test` ~10-20 s (24 files, 230 tests), `test:coverage` ~21 s (lines 91%, functions 82%), build ~3 s, `test:e2e` ~20 s including the build (23 passed, 7 skipped by viewport: desktop and mobile Chromium).
 
 ```bash
 npm install              # Add packages with --save / --save -D

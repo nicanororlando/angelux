@@ -69,9 +69,11 @@
     - `use.locale` is `es-AR`
   - [x] 6.4 Add `web-ci.yml` (A10)
     - Actions `checkout`, `setup-node`, `upload-artifact` at `v7` (current majors, checked with `git ls-remote`); Node 24 in CI
-  - [ ] 6.5 Verify the full gate, coverage ≥ 80%, no MSW in `dist/`, `dev:mock` vs `dev`; push and confirm the workflow is green
+  - [x] 6.5 Verify the full gate, coverage ≥ 80%, no MSW in `dist/`, `dev:mock` vs `dev`; push and confirm the workflow is green
     - Local gate green (Windows, Node 26): lint + format ~2 s, typecheck ~1 s (incremental), `test:coverage` ~21 s (24 files, 230 tests; lines 91.4%, branches 87.6%, functions 82%, statements 90.9%), build ~3 s, e2e ~19 s (23 passed, 7 skipped by viewport)
     - `vite.config.ts` drops `mockServiceWorker.js` from `dist/` (Vite copies `public/` otherwise); `dist/` has no MSW reference
     - `dev:mock`: `POST /api/contact` → 201 from MSW, no console errors; `dev`: the same request goes through the `/api` proxy (502 without a gateway), no MSW
+    - GitHub Actions `web` run #1 on `web-skeleton` (22ecd03): green in ~1.5 min, every step including e2e
 
-- [ ] 7. Update instructions with measured facts (see the technical spec's Notes)
+- [x] 7. Update instructions with measured facts (see the technical spec's Notes)
+  - `web.overview` Commands: measured durations and test counts; `copilot-instructions.md`: "After the skeleton spec" removed for web; `design-system.md`: dark theme confirmed, `primary-foreground`/`lime-foreground` tokens, alias implementation, updated AA pairs; `tech-stack.md`: installed versions; roadmap item checked
