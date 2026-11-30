@@ -2,13 +2,16 @@
 
 > Read snapshot files only by the line ranges in `sub-specs/technical-spec.md`; apply A1-A17.
 
-- [ ] 1. Scaffold & tooling
-  - [ ] 1.1 Write `src/App.test.tsx`: `App` renders a `main` landmark
-  - [ ] 1.2 `npm create vite@latest apps/web -- --template react-ts`; remove demo files; add the snapshot favicon; make `App` render a `main` element (the full composition comes in 5.5)
-  - [ ] 1.3 Install the dependencies (A11, `--save`/`--save -D`)
-  - [ ] 1.4 Config files from the snapshot with A3, A5, A6; `.env.mock`, `src/vite-env.d.ts` (A4); `index.html` (A2)
-  - [ ] 1.5 `npx shadcn@latest init` (A12); create the folders (`app`, `components/{layout,ui,shadcn,sections}`, `pages`, `hooks`, `data`, `services`, `mocks`, `styles`, `lib`, `test`); `src/test/setup.ts` with jest-dom, axe matchers, `scrollIntoView` and canvas stubs
-  - [ ] 1.6 Verify: lint, typecheck, format:check, test, build
+- [x] 1. Scaffold & tooling
+  - [x] 1.1 Write `src/App.test.tsx`: `App` renders a `main` landmark
+  - [x] 1.2 `npm create vite@latest apps/web -- --template react-ts`; remove demo files; add the snapshot favicon; make `App` render a `main` element (the full composition comes in 5.5)
+  - [x] 1.3 Install the dependencies (A11, `--save`/`--save -D`)
+    - Versions deviating by major from the snapshot: `@types/node` 26 (snapshot 24); `react-router` 8 (not in the snapshot)
+  - [x] 1.4 Config files from the snapshot with A3, A5, A6; `.env.mock`, `src/vite-env.d.ts` (A4); `index.html` (A2)
+    - `playwright.config.ts` was added here (not in 6.3) because `tsc -b` fails when `tsconfig.e2e.json` has no inputs
+  - [x] 1.5 `npx shadcn@latest init` (A12); create the folders (`app`, `components/{layout,ui,shadcn,sections}`, `pages`, `hooks`, `data`, `services`, `mocks`, `styles`, `lib`, `test`); `src/test/setup.ts` with jest-dom, axe matchers, `scrollIntoView` and canvas stubs
+    - `shadcn init` needs `compilerOptions.paths` in the root `tsconfig.json`, and the nova preset's colors in `index.css` are replaced in task 2; its `button.tsx` lives in `components/shadcn/`; `@fontsource-variable/geist` removed (Geist loads from `index.html`); `oxlint` ignores `react/only-export-components` under `components/shadcn/`; MSW lifecycle in `setup.ts` comes in 6.2
+  - [x] 1.6 Verify: lint, typecheck, format:check, test, build
 
 - [ ] 2. Design tokens & theming
   - [ ] 2.1 Write `tokens.test.ts` (snapshot, extended for A14 and both themes: A16), `shadcnAliases.test.ts`, and `ThemeProvider`/`ThemeToggle` tests (system default, toggle, persistence, `aria-pressed`, axe in both themes)
