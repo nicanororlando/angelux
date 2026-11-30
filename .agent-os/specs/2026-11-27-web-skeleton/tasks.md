@@ -1,0 +1,42 @@
+# Tasks: Web Skeleton (Order 01)
+
+> Read snapshot files only by the line ranges in `sub-specs/technical-spec.md`; apply A1-A17.
+
+- [ ] 1. Scaffold & tooling
+  - [ ] 1.1 Write `src/App.test.tsx`: `App` renders a `main` landmark
+  - [ ] 1.2 `npm create vite@latest apps/web -- --template react-ts`; remove demo files; add the snapshot favicon; make `App` render a `main` element (the full composition comes in 5.5)
+  - [ ] 1.3 Install the dependencies (A11, `--save`/`--save -D`)
+  - [ ] 1.4 Config files from the snapshot with A3, A5, A6; `.env.mock`, `src/vite-env.d.ts` (A4); `index.html` (A2)
+  - [ ] 1.5 `npx shadcn@latest init` (A12); create the folders (`app`, `components/{layout,ui,shadcn,sections}`, `pages`, `hooks`, `data`, `services`, `mocks`, `styles`, `lib`, `test`); `src/test/setup.ts` with jest-dom, axe matchers, `scrollIntoView` and canvas stubs
+  - [ ] 1.6 Verify: lint, typecheck, format:check, test, build
+
+- [ ] 2. Design tokens & theming
+  - [ ] 2.1 Write `tokens.test.ts` (snapshot, extended for A14 and both themes: A16), `shadcnAliases.test.ts`, and `ThemeProvider`/`ThemeToggle` tests (system default, toggle, persistence, `aria-pressed`, axe in both themes)
+  - [ ] 2.2 Implement `tokens.ts` (light + dark), `theme.css`, `utilities.css`, `index.css`, `ThemeProvider`, `ThemeToggle`, the no-flash bootstrap, `AppProviders.tsx` (no MUI)
+  - [ ] 2.3 Verify
+
+- [ ] 3. Content layer
+  - [ ] 3.1 Write `data.test.ts` (snapshot, per locale) and the es/en key-parity test
+  - [ ] 3.2 Implement `types`, `sectionIds`, and `src/data/{es,en}/{site,navigation,sectionIntros,contactChannels,uiLabels}` (A2, A17), plus `useCopy()`
+  - [ ] 3.3 Verify, and that a case-insensitive search of `apps/web` for `novair` finds nothing
+
+- [ ] 4. UI primitives
+  - [ ] 4.1 Write the `Button`, `Heading`, `Section`, `TextField` (A12) and `cn` (A13) tests, with axe per visual state
+  - [ ] 4.2 Implement `cn`, `Button` (`primary lime outline ghost glass`; `sm md lg`), `Badge`, `Heading`, `SectionHeader`, `Section`, `Container`, `Card`, `GlowPanel`
+  - [ ] 4.3 Add shadcn `input` and `label`; implement `TextField`
+  - [ ] 4.4 Verify
+
+- [ ] 5. Layout shell & pages
+  - [ ] 5.1 Write the `useScrolled`, `Header` (axe with the menu open and closed, audited on `document.body`), `Footer`, `SiteLayout`, `HomePage`, `NotFoundPage`, and `LanguageSwitcher` tests
+  - [ ] 5.2 Implement `useScrolled`, `scrollToAnchor`, `Logo`, `SkipLink`, `Header`, `MobileNav` (shadcn `sheet`), `Footer`, `SiteLayout`
+  - [ ] 5.3 Implement `HomePage`, `NotFoundPage`, `LanguageSwitcher`, `src/app/router.tsx` with `/` and `/en/`, and the final `App` (A15, A17)
+  - [ ] 5.4 Verify, then check 1440px and 390px with the keyboard and no console errors
+
+- [ ] 6. Mocks, telemetry, e2e, CI
+  - [ ] 6.1 Write `handlers.test.ts`, `telemetry.test.ts`, `e2e/navigation.spec.ts` (both locales, language switch), `e2e/accessibility.spec.ts` (both themes)
+  - [ ] 6.2 Implement `src/mocks/*` (A8), the MSW lifecycle in `setup.ts`, `main.tsx` (A4, `startWebVitals()` after render), `telemetry.ts` (A9)
+  - [ ] 6.3 Add `playwright.config.ts` and `e2e/fixtures.ts`; `npx playwright install chromium`
+  - [ ] 6.4 Add `web-ci.yml` (A10)
+  - [ ] 6.5 Verify the full gate, coverage ≥ 80%, no MSW in `dist/`, `dev:mock` vs `dev`; push and confirm the workflow is green
+
+- [ ] 7. Update instructions with measured facts (see the technical spec's Notes)
