@@ -1,7 +1,8 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
-import { afterEach, expect, vi } from 'vitest'
+import { afterAll, afterEach, beforeAll, expect, vi } from 'vitest'
 import * as axeMatchers from 'vitest-axe/matchers'
+import { server } from '@/mocks/server'
 import { installMatchMedia, resetMatchMedia } from '@/test/matchMedia'
 
 expect.extend(axeMatchers)
@@ -21,10 +22,15 @@ globalThis.ResizeObserver ??= class {
 
 installMatchMedia()
 
+beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
+
 afterEach(() => {
   cleanup()
   vi.clearAllMocks()
+  server.resetHandlers()
   resetMatchMedia()
   localStorage.clear()
   document.documentElement.className = ''
 })
+
+afterAll(() => server.close())

@@ -44,6 +44,16 @@ describe.each(LOCALES)('content data integrity (%s)', (locale) => {
     }
   })
 
+  // An element id becomes a named global on window (`<section id="process">` shadows
+  // `process`, which breaks libraries that check `typeof process`).
+  it('uses section ids that do not shadow common globals', () => {
+    const globals = ['process', 'global', 'module', 'exports', 'require', 'define', 'name']
+    for (const id of Object.values(SECTION_IDS)) {
+      expect(globals).not.toContain(id)
+      expect(id in window).toBe(false)
+    }
+  })
+
   it('uses the Angelux brand', () => {
     expect(site.name).toBe('Angelux')
   })

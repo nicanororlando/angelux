@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -40,6 +40,22 @@ describe('routes', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: dictionaries[locale].notFound.title }),
     ).toBeInTheDocument()
+  })
+
+  it('closes the mobile menu after switching locale from it', async () => {
+    const user = userEvent.setup()
+    renderAt('/')
+    await user.click(screen.getByRole('button', { name: 'Abrir menú' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Menú' })
+    within(dialog).getByRole('button', { name: 'Idioma ES' }).focus()
+    await user.keyboard('{Enter}')
+    screen.getByRole('menuitemradio', { name: 'English' }).focus()
+    await user.keyboard('{Enter}')
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: dictionaries.en.site.message }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('closes the language menu after switching locale', async () => {

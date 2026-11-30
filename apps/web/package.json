@@ -58,5 +58,10 @@
     "vite": "^8.4.0",
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }

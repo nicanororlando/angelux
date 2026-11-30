@@ -4,7 +4,7 @@ import type { SectionId } from '@/data/types'
 export const SECTION_IDS = {
   home: 'home',
   services: 'services',
-  process: 'process',
+  process: 'how-we-work',
   useCases: 'use-cases',
   about: 'about',
   contact: 'contact',

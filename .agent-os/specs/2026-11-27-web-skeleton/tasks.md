@@ -58,11 +58,20 @@
   - [x] 5.4 Verify, then check 1440px and 390px with the keyboard and no console errors
     - Production build checked with Playwright: desktop nav, theme toggle (two-state, persisted), ES→EN keeping `#services`, mobile sheet open/Escape/close with focus return, anchor scroll below the 72px header, no horizontal overflow, no console errors
 
-- [ ] 6. Mocks, telemetry, e2e, CI
-  - [ ] 6.1 Write `handlers.test.ts`, `telemetry.test.ts`, `e2e/navigation.spec.ts` (both locales, language switch), `e2e/accessibility.spec.ts` (both themes)
-  - [ ] 6.2 Implement `src/mocks/*` (A8), the MSW lifecycle in `setup.ts`, `main.tsx` (A4, `startWebVitals()` after render), `telemetry.ts` (A9)
-  - [ ] 6.3 Add `playwright.config.ts` and `e2e/fixtures.ts`; `npx playwright install chromium`
-  - [ ] 6.4 Add `web-ci.yml` (A10)
+- [x] 6. Mocks, telemetry, e2e, CI
+  - [x] 6.1 Write `handlers.test.ts`, `telemetry.test.ts`, `e2e/navigation.spec.ts` (both locales, language switch), `e2e/accessibility.spec.ts` (both themes)
+    - The e2e fixture also fails a test on any console error; the accessibility spec adds a theme-toggle persistence test; the navigation spec covers the not-found page
+  - [x] 6.2 Implement `src/mocks/*` (A8), the MSW lifecycle in `setup.ts`, `main.tsx` (A4, `startWebVitals()` after render), `telemetry.ts` (A9)
+    - `ErrorContext` is `{ source, code? }` (opaque ids only); MSW 3 uses `onUnhandledFrame`
+    - Section id `process` renamed to `how-we-work`: `<section id="process">` became `window.process` and crashed MSW's `typeof process` check in `dev:mock`; `data.test.ts` now rejects ids that shadow common globals
+    - Switching locale remounts `LocaleLayout` (`key={locale}`); otherwise the mobile sheet stayed open on `/en/` (found by the mobile e2e run)
+  - [x] 6.3 Add `playwright.config.ts` and `e2e/fixtures.ts`; `npx playwright install chromium`
+    - `use.locale` is `es-AR`
+  - [x] 6.4 Add `web-ci.yml` (A10)
+    - Actions `checkout`, `setup-node`, `upload-artifact` at `v7` (current majors, checked with `git ls-remote`); Node 24 in CI
   - [ ] 6.5 Verify the full gate, coverage ≥ 80%, no MSW in `dist/`, `dev:mock` vs `dev`; push and confirm the workflow is green
+    - Local gate green (Windows, Node 26): lint + format ~2 s, typecheck ~1 s (incremental), `test:coverage` ~21 s (24 files, 230 tests; lines 91.4%, branches 87.6%, functions 82%, statements 90.9%), build ~3 s, e2e ~19 s (23 passed, 7 skipped by viewport)
+    - `vite.config.ts` drops `mockServiceWorker.js` from `dist/` (Vite copies `public/` otherwise); `dist/` has no MSW reference
+    - `dev:mock`: `POST /api/contact` → 201 from MSW, no console errors; `dev`: the same request goes through the `/api` proxy (502 without a gateway), no MSW
 
 - [ ] 7. Update instructions with measured facts (see the technical spec's Notes)

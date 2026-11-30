@@ -7,7 +7,7 @@ export const sectionIntros: Record<ContentSectionId, SectionIntro> = {
     description:
       'Desarrollamos software, integramos inteligencia artificial y automatizamos procesos para que tu empresa funcione mejor con menos esfuerzo.',
   },
-  process: {
+  'how-we-work': {
     eyebrow: 'Cómo trabajamos',
     title: 'Un proceso simple, de principio a fin',
     description:

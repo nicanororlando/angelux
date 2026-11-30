@@ -16,7 +16,7 @@ export default defineConfig({
     : [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: BASE_URL,
-    locale: 'es-ES',
+    locale: 'es-AR',
     trace: 'on-first-retry',
   },
   projects: [
