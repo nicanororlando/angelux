@@ -35,7 +35,7 @@
 | `deep` / `deep-end` / `glow` | `#12382a` / `#08190f` / `#46be7d` | GlowPanel gradient and radial glow |
 | `error` | `#b42318` | Form errors |
 
-**Required WCAG AA pairs (≥ 4.5:1):** `ink`, `ink-muted`, and `ink-subtle` on `surface`; `ink-subtle` on `surface-muted`; `surface` on `primary` and on `primary-hover`; `ink` on `lime`; `primary` on `primary-soft`; `teal` on `teal-soft`; `surface` on `deep`; `error` on `surface`. Text over the GlowPanel gradient is checked by hand, because axe reports it as incomplete.
+**Required WCAG AA pairs (≥ 4.5:1):** `ink`, `ink-muted`, and `ink-subtle` on `surface`; `ink-subtle` on `surface-muted`; `primary-foreground` on `primary` and on `primary-hover`; `lime-foreground` on `lime`; `primary` on `primary-soft`; `teal` on `teal-soft`; `white` on `deep`; `error` on `surface`. Text over the GlowPanel gradient is checked by hand, because axe reports it as incomplete.
 
 ## Typography
 
@@ -93,7 +93,7 @@ Fonts: `'Geist', ui-sans-serif, system-ui, sans-serif` and `'Geist Mono', ui-mon
 
 ## Dark theme (DEC-018)
 
-Same token names; values switch under `.dark` on `html` (`tokens.ts` holds `light` and `dark` maps; `theme.css` declares both; parity tests cover both). **Proposal** derived from the reference's dark variant (`#0a0a0c` observed on clonify.com); confirm in the spec 01 review, where the contrast tests must pass in both themes.
+Same token names; values switch under `.dark` on `html` (`tokens.ts` holds `light` and `dark` maps; `theme.css` declares both; parity tests cover both). Derived from the reference's dark variant (`#0a0a0c` observed on clonify.com) and **confirmed in spec 01**: every required pair passes in both themes. In code, `theme.css` declares only the values that differ under `:root.dark` (inside `@layer theme`), with `color-scheme` set per theme.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -101,8 +101,9 @@ Same token names; values switch under `.dark` on `html` (`tokens.ts` holds `ligh
 | `ink` / `ink-muted` / `ink-subtle` | `#111a15` / `#3b4540` / `#5e6862` | `#f2f5f3` / `#c3cbc6` / `#9aa49e` |
 | `border` / `border-strong` | `#e2e6e1` / `#c9d0ca` | `#262b28` / `#3a413c` |
 | `primary` / `primary-hover` / `primary-soft` | `#165a3c` / `#114a31` / `#e0eee6` | `#5fd394` / `#7ae0a8` / `#12382a` |
-| `primary-foreground` (text on primary) | `surface` | `#08190f` |
-| `lime` / `lime-hover` | `#c4f43f` / `#d4fa72` | unchanged (text on lime stays `#111a15`) |
+| `primary-foreground` (text on primary) | `#ffffff` | `#08190f` |
+| `lime` / `lime-hover` | `#c4f43f` / `#d4fa72` | unchanged |
+| `lime-foreground` (text on lime) | `#111a15` | `#111a15` (unchanged) |
 | `teal` / `teal-soft` | `#0e7268` / `#ddf2ef` | `#4fd1c5` / `#0f2d2a` |
 | `error` | `#b42318` | `#f97066` |
 | `deep` / `deep-end` / `glow` | unchanged (GlowPanel looks the same in both themes) | |
@@ -118,9 +119,11 @@ shadcn/ui components use semantic names. They are **aliases of existing Angelux 
 |---|---|---|---|
 | `background` / `foreground` | `surface` / `ink` | `card`, `popover` / `*-foreground` | `surface` / `ink` |
 | `muted` / `muted-foreground` | `surface-muted` / `ink-subtle` | `accent` / `accent-foreground` | `surface-subtle` / `ink` |
-| `secondary` / `secondary-foreground` | `surface-muted` / `ink` | `primary-foreground` | `surface` |
+| `secondary` / `secondary-foreground` | `surface-muted` / `ink` | `primary-foreground` | its own token (see Dark theme) |
 | `destructive` | `error` | `input` / `ring` | `border-strong` / `primary` |
 | `--radius` | `control` (10px) | | |
+
+In code, each alias is a raw variable on `:root` (`--background: var(--color-surface)`), because shadcn components also read `var(--secondary)` directly, plus a Tailwind color in `@theme inline` (`--color-background: var(--background)`). The shadcn radius scale (`rounded-sm` … `rounded-4xl`) derives from `--radius`. `cn()` knows the custom `text-*`, `rounded-*`, and `shadow-*` token classes, read from `tokens.ts`.
 
 ## Data visualization
 

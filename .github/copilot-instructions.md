@@ -60,8 +60,6 @@ Three environments (DEC-021); infrastructure starts at the lowest tiers and scal
 <!-- agent-os:managed:begin commands -->
 ### web (web-react), from `apps/web`:
 
-After the skeleton spec (`2026-11-27-web-skeleton`):
-
 ```bash
 npm run lint && npm run typecheck && npm run format:check && npm test && npm run build && npm run test:e2e
 ```

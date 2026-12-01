@@ -7,6 +7,7 @@
 - i18n without a library: typed dictionaries `src/data/{es,en}` with key parity tests; `Intl` for numbers, currency, dates
 - Vitest + Testing Library + `vitest-axe`, Playwright + axe; MSW for `dev:mock` and tests; coverage ≥ 80%
 - oxlint, Prettier; Vercel (prebuilt), `vercel.json` headers, Routing Middleware for `/api`
+- Installed (spec 01, 2026-11-30): React 19.3, React Router 8.5, Vite 8.4, TypeScript 7.0, Tailwind CSS 4.3, `radix-ui` 1.8 (shadcn CLI 4.23, style `radix-nova`), lucide-react 1.84, tailwind-merge 3.7, web-vitals 6.2; Vitest 5.1, Testing Library 16, vitest-axe 0.1, MSW 3.0, Playwright 1.65, `@axe-core/playwright` 4.14, oxlint 1.96, Prettier 3.10. CI runs Node 24
 
 ## gateway (`java-remote`) at `apps/gateway`
 
