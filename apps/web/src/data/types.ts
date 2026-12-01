@@ -60,10 +60,27 @@ export type NotFoundCopy = {
   homeLink: string
 }
 
+export type ServiceIcon = 'code' | 'sparkles' | 'workflow' | 'compass'
+
+export type ServiceItem = {
+  id: string
+  icon: ServiceIcon
+  title: string
+  outcome: string
+  /** 3 to 5 concrete things the service covers. */
+  offerings: readonly string[]
+}
+
+export type ServicesCopy = {
+  items: readonly ServiceItem[]
+  cta: CallToAction
+}
+
 export type Dictionary = {
   site: SiteInfo
   navigation: readonly NavItem[]
   footerNavigation: readonly NavItem[]
+  services: ServicesCopy
   sectionIntros: Record<ContentSectionId, SectionIntro>
   contactChannels: readonly ContactChannel[]
   uiLabels: UiLabels
