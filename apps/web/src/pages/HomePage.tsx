@@ -1,17 +1,12 @@
+import { AboutSection } from '@/components/sections/about/AboutSection'
+import { FaqSection } from '@/components/sections/faq/FaqSection'
 import { Hero } from '@/components/sections/hero/Hero'
 import { HowWeWorkSection } from '@/components/sections/how-we-work/HowWeWorkSection'
 import { ServicesSection } from '@/components/sections/services/ServicesSection'
 import { UseCasesSection } from '@/components/sections/use-cases/UseCasesSection'
 import { Section } from '@/components/ui/Section'
-import { CONTENT_SECTION_IDS, SECTION_IDS } from '@/data/sectionIds'
+import { SECTION_IDS } from '@/data/sectionIds'
 import { useCopy } from '@/hooks/useCopy'
-
-// Sections built by their own components; the rest still render their intro until their task lands.
-const BUILT_SECTIONS: readonly string[] = [
-  SECTION_IDS.services,
-  SECTION_IDS.process,
-  SECTION_IDS.useCases,
-]
 
 export function HomePage() {
   const { sectionIntros } = useCopy()
@@ -22,14 +17,10 @@ export function HomePage() {
       <ServicesSection />
       <HowWeWorkSection />
       <UseCasesSection />
-      {CONTENT_SECTION_IDS.filter((id) => !BUILT_SECTIONS.includes(id)).map((id, index) => (
-        <Section
-          key={id}
-          id={id}
-          intro={sectionIntros[id]}
-          tone={index % 2 === 0 ? 'muted' : 'default'}
-        />
-      ))}
+      <AboutSection />
+      <FaqSection />
+      {/* The contact form arrives with its own spec; until then the section shows its intro. */}
+      <Section id={SECTION_IDS.contact} intro={sectionIntros.contact} tone="muted" />
     </>
   )
 }

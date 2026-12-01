@@ -106,6 +106,31 @@ export type UseCasesCopy = {
   items: readonly UseCase[]
 }
 
+export type AboutValue = {
+  id: string
+  title: string
+  description: string
+}
+
+export type AboutCopy = {
+  philosophyTitle: string
+  philosophy: readonly string[]
+  approachTitle: string
+  approach: readonly string[]
+  valuesTitle: string
+  values: readonly AboutValue[]
+}
+
+export type FaqItem = {
+  id: string
+  question: string
+  answer: string
+}
+
+export type FaqCopy = {
+  items: readonly FaqItem[]
+}
+
 export type Dictionary = {
   site: SiteInfo
   navigation: readonly NavItem[]
@@ -113,6 +138,8 @@ export type Dictionary = {
   services: ServicesCopy
   process: ProcessCopy
   useCases: UseCasesCopy
+  about: AboutCopy
+  faq: FaqCopy
   sectionIntros: Record<ContentSectionId, SectionIntro>
   contactChannels: readonly ContactChannel[]
   uiLabels: UiLabels

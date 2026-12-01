@@ -4,6 +4,8 @@ import { notFound } from '@/data/en/notFound'
 import { services } from '@/data/en/services'
 import { howWeWork } from '@/data/en/process'
 import { useCases } from '@/data/en/useCases'
+import { about } from '@/data/en/about'
+import { faq } from '@/data/en/faq'
 import { sectionIntros } from '@/data/en/sectionIntros'
 import { site } from '@/data/en/site'
 import { uiLabels } from '@/data/en/uiLabels'
@@ -16,6 +18,8 @@ export const en: Dictionary = {
   services,
   process: howWeWork,
   useCases,
+  about,
+  faq,
   sectionIntros,
   contactChannels,
   uiLabels,
