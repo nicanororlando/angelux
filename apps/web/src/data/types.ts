@@ -76,11 +76,43 @@ export type ServicesCopy = {
   cta: CallToAction
 }
 
+export type ProcessStep = {
+  id: string
+  title: string
+  description: string
+  deliverable: string
+}
+
+export type ProcessCopy = {
+  deliverableLabel: string
+  steps: readonly ProcessStep[]
+}
+
+export type UseCase = {
+  /** Id of the service (in `services.items`) this example belongs to. */
+  serviceId: string
+  title: string
+  problem: string
+  solution: string
+  benefit: string
+}
+
+export type UseCasesCopy = {
+  badge: string
+  note: string
+  problemLabel: string
+  solutionLabel: string
+  benefitLabel: string
+  items: readonly UseCase[]
+}
+
 export type Dictionary = {
   site: SiteInfo
   navigation: readonly NavItem[]
   footerNavigation: readonly NavItem[]
   services: ServicesCopy
+  process: ProcessCopy
+  useCases: UseCasesCopy
   sectionIntros: Record<ContentSectionId, SectionIntro>
   contactChannels: readonly ContactChannel[]
   uiLabels: UiLabels
