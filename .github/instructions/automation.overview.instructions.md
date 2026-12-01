@@ -15,7 +15,8 @@ npm ci && npx playwright install chromium
 npx playwright test                                   # local: everything; needs the stack running with real APIs (web: npm run dev)
 TARGET_ENV=n2a npx playwright test --grep "@smoke|@regression"
 TARGET_ENV=prod npx playwright test                   # prod: only @readonly tests run (enforced by config)
-npx playwright test --project=api                     # one project
+npx playwright test --project=guards                  # local only: unit-level proof of the read-only guards (fixtures/guards.spec.ts)
+node explore/crawl.ts > explore-findings.json      # exploratory crawl + axe (n2a or local; refuses prod); used by ai-explore.yml
 npm run lint && npm run typecheck && npm run format:check && npx playwright test --list   # gate
 ```
 
@@ -60,7 +61,7 @@ Every test has at least one tag: `test('...', { tag: ['@smoke', '@readonly'] }, 
 
 Enforced in code, never by convention:
 
-1. **Filter:** when `readonly`, the config defaults to `grep: /@readonly/`, and `automation.yml` always passes `@readonly` for prod (a CLI `--grep` replaces the config filter, so rule 2 catches mistakes)
+1. **Filter:** when `readonly`, the config sets `grep: /@readonly/`, and `automation.yml` always passes `@readonly` for prod (measured: a CLI `--grep` is combined with the config filter, not a replacement, so an untagged test can't be selected in prod; rule 2 stays as the second layer)
 2. **Auto fixture:** fails any test without `@readonly` before its body runs
 3. **Traffic guard:** the browser context (`context.route('**/*')`) and the `request`/`apiClient` fixtures abort every non-GET/HEAD request, except the authentication endpoints listed in `READONLY_AUTH_ALLOWLIST` (the identity provider's login and token URLs)
 4. **Data:** `dataFactory` throws when called
@@ -75,6 +76,7 @@ Never weaken these guards. A test that needs a write isn't a prod test.
 - **UI:** role-based locators; web-first assertions; no `waitForTimeout`, CSS or XPath selectors, or copy that varies per environment. Run an axe scan (`@axe-core/playwright`, WCAG 2.2 AA) on every new page or state
 - **API:** assert the status, the envelope (`content` / `errors[].code`), and the shape from `.github/playbooks/architecture/api-conventions.md`. Every protected endpoint gets `401` (no token) and `403`/`404` (another user's resource) checks
 - **Version:** smoke checks that `GET /api/health` returns `{ "status": "UP", "version": "{expected}" }` when `EXPECTED_VERSION` is set
+- **Static site (no API yet):** check `GET /version.json` returns `{ "version": "{expected}" }` instead of `/api/health`; the `setup` and `api` projects are omitted until the system has authentication or an HTTP API
 - **Security specs:** every header in `.github/playbooks/security.md` (HSTS except local, `noindex` on n2a), plus `Secure; HttpOnly; SameSite` on auth cookies
 - Never log or attach credentials or tokens; scrub them from traces. Await every Playwright call. Known product bugs get `test.fixme` with an issue link, never a deleted test
 

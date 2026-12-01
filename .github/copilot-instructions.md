@@ -66,10 +66,9 @@ npm run lint && npm run typecheck && npm run format:check && npm test && npm run
 
 ### automation (automation-playwright), from `automation`:
 
-After the skeleton spec (`2026-11-27-automation-skeleton`):
-
 ```bash
 npm run lint && npm run typecheck && npm run format:check && npx playwright test --list
+npx playwright test --project=guards   # local only: proves the read-only guards
 ```
 
 ### infra (infra-terraform), from `infra`:
