@@ -75,6 +75,7 @@ Never weaken these guards. A test that needs a write isn't a prod test.
 - **UI:** role-based locators; web-first assertions; no `waitForTimeout`, CSS or XPath selectors, or copy that varies per environment. Run an axe scan (`@axe-core/playwright`, WCAG 2.2 AA) on every new page or state
 - **API:** assert the status, the envelope (`content` / `errors[].code`), and the shape from `.github/playbooks/architecture/api-conventions.md`. Every protected endpoint gets `401` (no token) and `403`/`404` (another user's resource) checks
 - **Version:** smoke checks that `GET /api/health` returns `{ "status": "UP", "version": "{expected}" }` when `EXPECTED_VERSION` is set
+- **Static site (no API yet):** check `GET /version.json` returns `{ "version": "{expected}" }` instead of `/api/health`; the `setup` and `api` projects are omitted until the system has authentication or an HTTP API
 - **Security specs:** every header in `.github/playbooks/security.md` (HSTS except local, `noindex` on n2a), plus `Secure; HttpOnly; SameSite` on auth cookies
 - Never log or attach credentials or tokens; scrub them from traces. Await every Playwright call. Known product bugs get `test.fixme` with an issue link, never a deleted test
 
