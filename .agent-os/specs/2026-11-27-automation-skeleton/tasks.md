@@ -9,5 +9,5 @@
 - [x] 3. Specs & k6
   - [x] 3.1 Write `ui/home`, `ui/version`, `security/headers`; add `perf/home.js`
   - [x] 3.2 Verify against `apps/web` `npm run dev`; `TARGET_ENV=prod ... --list` shows only `@readonly`; `k6 inspect` parses the script
-- [ ] 4. Workflows & test agents: add `automation-ci.yml`, `automation.yml`, `ai-explore.yml` (schedule commented), pin actions; run `init-agents` and add `seed.spec.ts`; generate one plan + spec for the home page with the agents to prove the loop; verify with `actionlint` and a green run
+- [x] 4. Workflows & test agents: add `automation-ci.yml`, `automation.yml`, `ai-explore.yml` (schedule commented), pin actions; run `init-agents` and add `seed.spec.ts`; generate one plan + spec for the home page with the agents to prove the loop; verify with `actionlint` and a green run
 - [ ] 5. Update instructions with measured facts (technical spec, instruction impact "after")

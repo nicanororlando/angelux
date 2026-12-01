@@ -1,0 +1,51 @@
+# Nightly exploratory run on n2a (DEC-023). Non-blocking: it files GitHub issues and never gates a deploy.
+# Current implementation is the scripted fallback (crawl + axe in automation/explore/crawl.ts). Switching to the
+# planner agent through the Copilot CLI with the Playwright MCP is a follow-up once the headless invocation is verified.
+name: ai-explore
+
+on:
+  workflow_dispatch:
+  # Enabled by spec 05 (needs the automation-n2a environment and its secrets):
+  # schedule:
+  #   - cron: '30 3 * * *'
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  explore:
+    name: explore n2a
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: automation-n2a
+    env:
+      TARGET_ENV: n2a # never prod
+      EDGE_ACCESS_HEADER: ${{ secrets.EDGE_ACCESS_HEADER }}
+      EDGE_ACCESS_TOKEN: ${{ secrets.EDGE_ACCESS_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        working-directory: automation
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: automation/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Crawl
+        run: node explore/crawl.ts > explore-findings.json
+      - name: File issues (deduplicated by title)
+        run: |
+          gh label create ai-explore --color BFD4F2 --description "Found by the nightly exploratory run" 2>/dev/null || true
+          jq -c '.[]' explore-findings.json | while read -r finding; do
+            title=$(jq -r '.title' <<<"$finding")
+            jq -r '.body' <<<"$finding" > body.md
+            existing=$(gh issue list --label ai-explore --state open --json title --jq '.[].title' | grep -cFx -- "$title" || true)
+            if [ "$existing" = "0" ]; then
+              gh issue create --label ai-explore --title "$title" --body-file body.md
+            fi
+          done
