@@ -15,7 +15,8 @@ npm ci && npx playwright install chromium
 npx playwright test                                   # local: everything; needs the stack running with real APIs (web: npm run dev)
 TARGET_ENV=n2a npx playwright test --grep "@smoke|@regression"
 TARGET_ENV=prod npx playwright test                   # prod: only @readonly tests run (enforced by config)
-npx playwright test --project=api                     # one project
+npx playwright test --project=guards                  # local only: unit-level proof of the read-only guards (fixtures/guards.spec.ts)
+node explore/crawl.ts > explore-findings.json      # exploratory crawl + axe (n2a or local; refuses prod); used by ai-explore.yml
 npm run lint && npm run typecheck && npm run format:check && npx playwright test --list   # gate
 ```
 
@@ -60,7 +61,7 @@ Every test has at least one tag: `test('...', { tag: ['@smoke', '@readonly'] }, 
 
 Enforced in code, never by convention:
 
-1. **Filter:** when `readonly`, the config defaults to `grep: /@readonly/`, and `automation.yml` always passes `@readonly` for prod (a CLI `--grep` replaces the config filter, so rule 2 catches mistakes)
+1. **Filter:** when `readonly`, the config sets `grep: /@readonly/`, and `automation.yml` always passes `@readonly` for prod (measured: a CLI `--grep` is combined with the config filter, not a replacement, so an untagged test can't be selected in prod; rule 2 stays as the second layer)
 2. **Auto fixture:** fails any test without `@readonly` before its body runs
 3. **Traffic guard:** the browser context (`context.route('**/*')`) and the `request`/`apiClient` fixtures abort every non-GET/HEAD request, except the authentication endpoints listed in `READONLY_AUTH_ALLOWLIST` (the identity provider's login and token URLs)
 4. **Data:** `dataFactory` throws when called

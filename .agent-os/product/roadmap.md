@@ -38,7 +38,7 @@ Run `/agent tasks-execute .agent-os/specs/{folder}` in this order (Claude Sonnet
 ## Stage 0: Foundation
 
 - [x] Skeleton: web: snapshot rebuilt as Angelux, shadcn/ui, React Router, **dark mode + es/en** (spec 01) `M`
-- [ ] Skeleton: automation: environment-aware suite, guards, Playwright Test Agents (spec 02) `S`
+- [x] Skeleton: automation: environment-aware suite, guards, Playwright Test Agents (spec 02) `S`
 - [ ] Security CI (spec 03) `S`
 - [ ] Domain: buy `angelux.io` after an availability and trademark check; n2a uses `n2a.angelux.io` (developer action; DEC-027) `XS`
 - [ ] Infrastructure: Vercel `angelux-n2a`, `angelux-prod` (spec 04) `M`
