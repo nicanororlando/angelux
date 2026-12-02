@@ -20,10 +20,10 @@
   - [x] 3.4 Open it from the hero primary CTA (or `IntroPanel` if spec 10 hasn't run)
   - [x] 3.5 Verify all tests pass
 
-- [ ] 4. End-to-end check (web)
-  - [ ] 4.1 Write `e2e/hero-inquiry.spec.ts` (desktop and mobile, es and en, a full path and the `unsure` path, no `wa.me` request on load, no console errors; copy imported from `src/data`)
-  - [ ] 4.2 Check 360, 390, 1440, and 1920px in light and dark, with touch emulation and the keyboard
-  - [ ] 4.3 Verify the web gate passes
+- [x] 4. End-to-end check (web)
+  - [x] 4.1 Write `e2e/hero-inquiry.spec.ts` (desktop and mobile, es and en, a full path and the `unsure` path, no `wa.me` request on load, no console errors; copy imported from `src/data`)
+  - [x] 4.2 Check 360, 390, 1440, and 1920px in light and dark, with touch emulation and the keyboard
+  - [x] 4.3 Verify the web gate passes
 
 - [ ] 5. Update instructions with measured facts
   - [ ] 5.1 Record the baseline: test counts and durations from the gate
