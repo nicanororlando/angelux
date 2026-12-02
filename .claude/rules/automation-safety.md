@@ -14,7 +14,7 @@ These files enforce production safety. Changing them needs a PR call-out and a t
 - `playwright.config.ts`
   - fails on an unknown `TARGET_ENV`
   - sets `grep: /@readonly/` when the environment is read-only
-  - `retries: 2` in CI only, `trace: 'on-first-retry'`
+  - `retries: 2` in CI only; `trace: 'off'` while `EDGE_ACCESS_TOKEN` is set, else `'on-first-retry'`
   - sets no `extraHTTPHeaders`: the edge-access secret stays scoped to the environment origin (see `fixtures/test.ts`)
 - `BASE_URL` replaces `web` and `api` (`api` = `BASE_URL` + `/api`) for per-PR preview deployments; it throws when `TARGET_ENV=prod`, and `readonly` is never derived from the URL
 - `EDGE_ACCESS_HEADER` doubles as the platform's bypass header (`x-vercel-protection-bypass`); never log it or attach it to traces and reports

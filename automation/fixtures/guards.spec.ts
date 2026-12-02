@@ -104,6 +104,18 @@ test.describe('apiClient origin scoping', () => {
     expect(seen).toHaveLength(0)
   })
 
+  test('a failed request does not print the secret', async () => {
+    const api = createApiClient(await request.newContext(), {
+      origin: 'http://127.0.0.1:1',
+      readonly: false,
+      header: 'x-edge-access',
+      token: 'secret-token',
+    })
+    const error = await api.get('/x').catch((e: Error) => e)
+    expect(String((error as Error).stack)).toContain('***')
+    expect(String((error as Error).stack)).not.toContain('secret-token')
+  })
+
   test('a readonly client refuses writes', async () => {
     const api = createApiClient(await request.newContext(), { origin: originUrl, readonly: true })
     await expect(api.post('/x')).rejects.toThrow(WRITE_BLOCKED)

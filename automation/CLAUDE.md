@@ -47,7 +47,7 @@ Projects follow what the system has: `ui-desktop` + `ui-mobile`, `security`, and
 ## Environments
 
 - `config/environments.ts` holds the web and API URL of each environment, copied from `.agent-os/product/delivery.md`; `readonly` is true only for prod. `n1` entries exist only in standard mode
-- `playwright.config.ts` resolves `TARGET_ENV` (failing on unknown values), sets `baseURL` per project, `retries: 2` in CI only, and `trace: 'on-first-retry'`
+- `playwright.config.ts` resolves `TARGET_ENV` (failing on unknown values), sets `baseURL` per project, `retries: 2` in CI only, and `trace: 'on-first-retry'` (`'off'` while `EDGE_ACCESS_TOKEN` is set)
 - `BASE_URL` overrides web and API for a per-PR preview deployment (for example a Vercel preview); it is ignored and rejected when `TARGET_ENV=prod`, and `readonly` always comes from `TARGET_ENV`, never from the URL
 - When `EDGE_ACCESS_HEADER` and `EDGE_ACCESS_TOKEN` are set (n2a, previews), the secret never leaves the target origin: API calls go through the origin-checked `apiClient` (adds the header, `maxRedirects: 0`), and browsers get Vercel's host-scoped bypass cookie (obtained once with `x-vercel-set-bypass-cookie`). Never use `extraHTTPHeaders` or `route.continue({ headers })` for it: both follow absolute URLs and redirects to third parties. Guard tests cover other origins and cross-origin redirects. Set the header name to the platform's bypass header (for example `x-vercel-protection-bypass`)
 - Secrets come only from environment variables, listed by name in `delivery.md` and `.env.example`

@@ -25,7 +25,8 @@ if (__ENV.EDGE_ACCESS_HEADER && __ENV.EDGE_ACCESS_TOKEN) {
 
 export default function () {
   for (const path of ['/', '/version.json']) {
-    const res = http.get(`${BASE_URL}${path}`, { headers })
+    // redirects: 0 so the edge secret never follows a redirect to another host
+    const res = http.get(`${BASE_URL}${path}`, { headers, redirects: 0 })
     check(res, { [`${path} is 200`]: (r) => r.status === 200 })
   }
 }
