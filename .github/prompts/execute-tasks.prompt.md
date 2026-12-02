@@ -41,7 +41,16 @@ Input: the spec folder (default: the newest in `.agent-os/specs/`) and optionall
 - Check off a roadmap item only if this spec certainly completes it
 - **Drift check** (`workflow.instructions.md`, "Instructions are code"): list the proposed instruction changes; apply them only after approval
 
-## 4. Summary
+## 4. Pull request and merge
+
+Only when every parent task of the spec is checked (a partial run stops after step 3):
+
+1. Open a PR into `main` with the description `workflow.instructions.md` › Merging requires; list anything for the developer (public-facing copy, security, money, personal data, open questions, instruction changes) under **Call-outs**
+2. Wait for the CI checks and the Copilot code review without polling in a loop (use the host's PR monitor or `gh pr checks --watch`); fix failures and real findings, push, and repeat
+3. Run `/code-review` on the PR and fix its important findings
+4. Merge with a merge commit if every condition in `workflow.instructions.md` › Who merges holds; otherwise leave the PR open and say what the developer must decide
+
+## 5. Summary
 
 ```markdown
 ## ✅ Done
