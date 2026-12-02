@@ -109,7 +109,7 @@ Core rules are always on; the full checklist (OWASP Top 10:2025, API Top 10, ASV
 
 ## Things to know
 
-- **Git:** Conventional Commits, one branch per spec, a commit per parent task, pushed automatically. No PRs unless you ask, and no AI attribution (`ai-disclosure.md` is the single disclosure)
+- **Git:** Conventional Commits, one branch per spec, a commit per parent task, pushed automatically. A spec's PR is opened, reviewed (Copilot + `/code-review`), and merged by the agent when nothing is left for you (DEC-031), and no AI attribution (`ai-disclosure.md` is the single disclosure)
 - **Self-modification:** init rewrites the managed sections. Specs declare their *Instruction Impact* (approving the spec approves it); other drift is proposed and applied only after you approve. Core files change only when you ask
 - **Pruned stacks** are regenerated from `stacks/KEY-CHOICES.md`. To start another project, copy the **original** `.github/`, not an initialized one
 - **Components always live in folders** (`apps/`, `services/`, `automation/`, `infra/`), so scoped rules never overlap

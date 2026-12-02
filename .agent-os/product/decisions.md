@@ -571,13 +571,13 @@ The owner wants the app to get to know each user and add skills and context auto
 - Positive: agents fit each user from day one; skills are portable and easy to write
 - Negative: more personal data to protect (private context, retention, export and deletion); memory needs evals against poisoning
 
-## 2026-12-01: The agent may merge spec PRs that need no developer decision
+## 2026-12-01: The agent opens, reviews, and merges spec PRs that need no developer decision
 
 **ID:** DEC-031 · **Status:** Accepted · **Category:** process
 
 ### Decision
 
-The agent may merge a spec PR into `main` (merge commit) when every CI check is green, every task in the spec's `tasks.md` is checked, `/code-review` found no important findings, and nothing in the PR or spec is left for the developer (public-facing copy, security, money, personal data, open questions, instruction changes). Everything else is still merged by the developer. The agent never approves PRs, bypasses checks or protection, deletes branches, or promotes to prod: `promote.yml` keeps the developer's approval. Rule: `workflow.instructions.md` › Git.
+When a spec's last parent task is pushed, the agent opens its PR, waits for CI and the automatic Copilot code review (repository ruleset, set up with branch protection in spec 05), runs `/code-review`, and fixes what they find. It may then merge the PR into `main` (merge commit) when every CI check is green, every task in the spec's `tasks.md` is checked, `/code-review` found no important findings, and nothing in the PR or spec is left for the developer (public-facing copy, security, money, personal data, open questions, instruction changes). Everything else is still merged by the developer. The agent never approves PRs, bypasses checks or protection, deletes branches, or promotes to prod: `promote.yml` keeps the developer's approval. Rule: `workflow.instructions.md` › Git.
 
 ### Context
 
