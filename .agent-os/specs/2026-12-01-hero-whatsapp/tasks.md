@@ -1,11 +1,11 @@
 # Tasks: Hero WhatsApp
 
-- [ ] 1. WhatsApp link and copy (web)
-  - [ ] 1.1 Write tests: `whatsapp.test.ts`; data tests (es/en parity of `inquiry`, detail counts, unique ids, `WHATSAPP_NUMBER` valid, the `whatsapp` channel has a `wa.me` href in both locales)
-  - [ ] 1.2 Add `src/data/contact.ts` (`WHATSAPP_NUMBER`) and `src/lib/whatsapp.ts` (`buildWhatsAppUrl`)
-  - [ ] 1.3 Add `src/data/{es,en}/inquiry.ts` and its types; change `primaryCta` in `site.ts`
-  - [ ] 1.4 Set the `whatsapp` channel `href` in `contactChannels.ts`
-  - [ ] 1.5 Verify all tests pass
+- [x] 1. WhatsApp link and copy (web)
+  - [x] 1.1 Write tests: `whatsapp.test.ts`; data tests (es/en parity of `inquiry`, detail counts, unique ids, `WHATSAPP_NUMBER` valid, the `whatsapp` channel has a `wa.me` href in both locales)
+  - [x] 1.2 Add `src/data/contact.ts` (`WHATSAPP_NUMBER`) and `src/lib/whatsapp.ts` (`buildWhatsAppUrl`)
+  - [x] 1.3 Add `src/data/{es,en}/inquiry.ts` and its types; change `primaryCta` in `site.ts`
+  - [x] 1.4 Set the `whatsapp` channel `href` in `contactChannels.ts`
+  - [x] 1.5 Verify all tests pass
 
 - [ ] 2. Form logic (web)
   - [ ] 2.1 Write `inquiryReducer.test.ts` and `buildInquiryMessage.test.ts`

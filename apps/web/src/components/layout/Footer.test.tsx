@@ -55,8 +55,16 @@ describe('Footer', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
-  it('omits the contact channel list when no channel is live', () => {
+  it('says that the WhatsApp channel opens in a new tab', () => {
     renderWithProviders(<Footer />)
+    const { inquiry } = dictionaries.es
+    const link = screen.getByRole('link', { name: `WhatsApp ${inquiry.newTabHint}` })
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
+  it('omits the contact channel list when no channel is live', () => {
+    renderWithProviders(<Footer channels={[{ kind: 'whatsapp', label: 'WhatsApp' }]} />)
     expect(screen.queryByRole('list', { name: uiLabels.contactChannels })).not.toBeInTheDocument()
     expect(screen.getAllByRole('link').length).toBe(footerNavigation.length + 1)
   })

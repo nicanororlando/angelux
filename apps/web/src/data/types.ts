@@ -131,6 +131,57 @@ export type FaqCopy = {
   items: readonly FaqItem[]
 }
 
+export type InquiryOption = {
+  id: string
+  label: string
+}
+
+export type InquiryNeedId =
+  'automate' | 'improve' | 'sell-online' | 'custom-software' | 'ai-assistant' | 'unsure'
+
+export type InquiryNeed = InquiryOption & {
+  id: InquiryNeedId
+  /** Follow-up question; absent for `unsure`, which skips that step. */
+  question?: string
+  details: readonly InquiryOption[]
+}
+
+export type InquiryCopy = {
+  openLabel: string
+  title: string
+  closeLabel: string
+  /** `{current}` and `{total}` are replaced. */
+  progress: string
+  progressLabel: string
+  back: string
+  continue: string
+  restart: string
+  send: string
+  newTabHint: string
+  direct: string
+  directMessage: string
+  needQuestion: string
+  needs: readonly InquiryNeed[]
+  detailsHint: string
+  detailsError: string
+  sizeQuestion: string
+  sizes: readonly InquiryOption[]
+  timelineQuestion: string
+  timelines: readonly InquiryOption[]
+  finalQuestion: string
+  nameLabel: string
+  noteLabel: string
+  previewLabel: string
+  /** `{name}`, `{need}`, `{size}`, and `{timeline}` are replaced. */
+  message: {
+    greeting: string
+    greetingWithName: string
+    need: string
+    team: string
+    timeline: string
+  }
+}
+
 export type Dictionary = {
   site: SiteInfo
   navigation: readonly NavItem[]
@@ -144,4 +195,5 @@ export type Dictionary = {
   contactChannels: readonly ContactChannel[]
   uiLabels: UiLabels
   notFound: NotFoundCopy
+  inquiry: InquiryCopy
 }

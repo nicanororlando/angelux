@@ -1,4 +1,5 @@
 import { AboutSection } from '@/components/sections/about/AboutSection'
+import { ContactChannels } from '@/components/sections/contact/ContactChannels'
 import { FaqSection } from '@/components/sections/faq/FaqSection'
 import { Hero } from '@/components/sections/hero/Hero'
 import { HowWeWorkSection } from '@/components/sections/how-we-work/HowWeWorkSection'
@@ -20,7 +21,9 @@ export function HomePage() {
       <AboutSection />
       <FaqSection />
       {/* The contact form arrives with its own spec; until then the section shows its intro. */}
-      <Section id={SECTION_IDS.contact} intro={sectionIntros.contact} tone="muted" />
+      <Section id={SECTION_IDS.contact} intro={sectionIntros.contact} tone="muted">
+        <ContactChannels />
+      </Section>
     </>
   )
 }

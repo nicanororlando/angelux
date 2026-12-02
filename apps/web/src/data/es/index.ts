@@ -1,6 +1,7 @@
 import { contactChannels } from '@/data/es/contactChannels'
 import { footerNavigation, navigation } from '@/data/es/navigation'
 import { notFound } from '@/data/es/notFound'
+import { inquiry } from '@/data/es/inquiry'
 import { services } from '@/data/es/services'
 import { howWeWork } from '@/data/es/process'
 import { useCases } from '@/data/es/useCases'
@@ -24,4 +25,5 @@ export const es: Dictionary = {
   contactChannels,
   uiLabels,
   notFound,
+  inquiry,
 }
