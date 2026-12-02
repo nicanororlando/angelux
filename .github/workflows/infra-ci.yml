@@ -1,0 +1,72 @@
+# Gate for the infra component: format, lint, tests, validate, IaC scan. No cloud credentials.
+# Plans per environment on PRs are added once the HCP Terraform bootstrap is done.
+name: infra
+
+on:
+  push:
+    branches-ignore: [main] # main is reached through PRs; deploy.yml re-runs every gate before deploying
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: infra changes
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.diff.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PATHS: '^(infra/|\.github/workflows/infra-ci\.yml$)'
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] \
+             || git diff --name-only "$BASE" HEAD | grep -qE "$PATHS"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  validate:
+    name: infra gate
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: '~1.17'
+          terraform_wrapper: false
+      - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
+        with:
+          tflint_version: v0.66.0
+      - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
+        with:
+          version: v0.77.0
+      - run: terraform fmt -check -recursive
+      - run: tflint --init && tflint --recursive
+      - run: |
+          for m in modules/*/; do
+            terraform -chdir="$m" init -backend=false
+            terraform -chdir="$m" test
+          done
+      - run: |
+          for e in envs/*/; do
+            terraform -chdir="$e" init -backend=false -lockfile=readonly
+            terraform -chdir="$e" validate
+          done
+      - run: trivy config --severity HIGH,CRITICAL --exit-code 1 .
