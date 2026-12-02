@@ -60,10 +60,86 @@ export type NotFoundCopy = {
   homeLink: string
 }
 
+export type ServiceIcon = 'code' | 'sparkles' | 'workflow' | 'compass'
+
+export type ServiceItem = {
+  id: string
+  icon: ServiceIcon
+  title: string
+  outcome: string
+  /** 3 to 5 concrete things the service covers. */
+  offerings: readonly string[]
+}
+
+export type ServicesCopy = {
+  items: readonly ServiceItem[]
+  cta: CallToAction
+}
+
+export type ProcessStep = {
+  id: string
+  title: string
+  description: string
+  deliverable: string
+}
+
+export type ProcessCopy = {
+  deliverableLabel: string
+  steps: readonly ProcessStep[]
+}
+
+export type UseCase = {
+  /** Id of the service (in `services.items`) this example belongs to. */
+  serviceId: string
+  title: string
+  problem: string
+  solution: string
+  benefit: string
+}
+
+export type UseCasesCopy = {
+  badge: string
+  note: string
+  problemLabel: string
+  solutionLabel: string
+  benefitLabel: string
+  items: readonly UseCase[]
+}
+
+export type AboutValue = {
+  id: string
+  title: string
+  description: string
+}
+
+export type AboutCopy = {
+  philosophyTitle: string
+  philosophy: readonly string[]
+  approachTitle: string
+  approach: readonly string[]
+  valuesTitle: string
+  values: readonly AboutValue[]
+}
+
+export type FaqItem = {
+  id: string
+  question: string
+  answer: string
+}
+
+export type FaqCopy = {
+  items: readonly FaqItem[]
+}
+
 export type Dictionary = {
   site: SiteInfo
   navigation: readonly NavItem[]
   footerNavigation: readonly NavItem[]
+  services: ServicesCopy
+  process: ProcessCopy
+  useCases: UseCasesCopy
+  about: AboutCopy
+  faq: FaqCopy
   sectionIntros: Record<ContentSectionId, SectionIntro>
   contactChannels: readonly ContactChannel[]
   uiLabels: UiLabels

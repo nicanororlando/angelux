@@ -7,6 +7,7 @@ export const SECTION_IDS = {
   process: 'how-we-work',
   useCases: 'use-cases',
   about: 'about',
+  faq: 'faq',
   contact: 'contact',
 } as const
 
@@ -15,6 +16,7 @@ export const CONTENT_SECTION_IDS = [
   SECTION_IDS.process,
   SECTION_IDS.useCases,
   SECTION_IDS.about,
+  SECTION_IDS.faq,
   SECTION_IDS.contact,
 ] as const
 
