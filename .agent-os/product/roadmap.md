@@ -53,7 +53,7 @@ Run `/agent tasks-execute .agent-os/specs/{folder}` in this order (Claude Sonnet
 - [ ] Azure platform: Container Apps, ACR, Key Vault, Storage, Entra, Atlas, routing, pipeline images (spec 08) `L`
 - [ ] Business foundation: private area, onboarding with CRM template, settings (spec 09) `M`
 - [ ] Public sections: hero, services, how we work, use cases, about + FAQ (spec 10) `M`
-- [ ] Public contact end to end: Turnstile, inbox (spec 11) `M`
+- [ ] Public contact end to end: Turnstile, guided diagnostic with WhatsApp, inbox (spec 11) `M`
 - [ ] Public site polish (roadmap only): motion, SEO, performance, accessibility audit, privacy notice and terms `M`
 
 ## Stage 2: Notes & ideas
