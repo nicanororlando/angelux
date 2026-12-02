@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 import { LocaleProvider } from '@/app/locale/LocaleProvider'
+import { InquiryProvider } from '@/components/sections/hero/inquiry/InquiryProvider'
 import { dictionaries, LOCALES } from '@/data/dictionaries'
 import { HomePage } from '@/pages/HomePage'
 
@@ -10,7 +11,9 @@ describe.each(LOCALES)('HomePage (%s)', (locale) => {
   const renderPage = () =>
     render(
       <LocaleProvider locale={locale}>
-        <HomePage />
+        <InquiryProvider>
+          <HomePage />
+        </InquiryProvider>
       </LocaleProvider>,
     )
 

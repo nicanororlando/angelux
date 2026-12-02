@@ -1,5 +1,4 @@
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
-import { useReducer } from 'react'
 import {
   Dialog,
   DialogClose,
@@ -7,11 +6,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/shadcn/dialog'
-import {
-  initialInquiry,
-  inquiryReducer,
-  INQUIRY_STEPS,
-} from '@/components/sections/hero/inquiry/inquiryReducer'
+import { INQUIRY_STEPS } from '@/components/sections/hero/inquiry/inquiryReducer'
+import { useInquiryState } from '@/components/sections/hero/inquiry/InquiryStateContext'
 import { InquiryStepContent } from '@/components/sections/hero/inquiry/InquiryStepContent'
 import { Button } from '@/components/ui/Button'
 import { useCopy } from '@/hooks/useCopy'
@@ -23,7 +19,7 @@ const contentClasses =
 /** The hero's primary CTA and the guided form it opens. Answers last until a reload. */
 export function InquiryDialog() {
   const { inquiry } = useCopy()
-  const [state, dispatch] = useReducer(inquiryReducer, initialInquiry)
+  const [state, dispatch] = useInquiryState()
   const progressText = inquiry.progress
     .replace('{current}', String(state.step))
     .replace('{total}', String(INQUIRY_STEPS))
