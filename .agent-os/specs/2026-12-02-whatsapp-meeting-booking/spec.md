@@ -1,6 +1,6 @@
 # Spec: WhatsApp Auto-Reply and Meeting Booking
 
-> Created: 2026-12-02 · Status: Planning · Order: 26 · Roadmap: Stage 8 - WhatsApp subagent (requires spec 25)
+> Created: 2026-12-02 · Status: Approved · Order: 26 · Roadmap: Stage 8 - WhatsApp subagent (requires spec 25)
 
 ## Overview
 

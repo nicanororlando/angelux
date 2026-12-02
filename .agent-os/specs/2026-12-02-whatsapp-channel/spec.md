@@ -1,6 +1,6 @@
 # Spec: WhatsApp Channel
 
-> Created: 2026-12-02 · Status: Planning · Order: 25 · Roadmap: Stage 8 - WhatsApp subagent
+> Created: 2026-12-02 · Status: Approved · Order: 25 · Roadmap: Stage 8 - WhatsApp subagent
 
 ## Overview
 
