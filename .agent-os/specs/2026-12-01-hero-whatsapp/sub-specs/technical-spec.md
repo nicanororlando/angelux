@@ -99,5 +99,6 @@
 ## Implementation notes
 
 - `site.primaryCta` is unchanged because the header and mobile menu also use it; the hero label is `inquiry.openLabel`.
+- The answers live in `InquiryProvider`, in a pathless route above the locale routes, so a language switch keeps them (developer, 2026-12-02).
 - The reducer also has an `edit` action for the optional name and note.
 - The automation skeleton was already built, so `automation/ui/hero-inquiry.spec.ts` (`@smoke @readonly`) is written, not only listed.

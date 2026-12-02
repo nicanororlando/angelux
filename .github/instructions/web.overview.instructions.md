@@ -42,7 +42,7 @@ Always check `package.json` for exact installed versions before using a library 
 
 ## Commands
 
-Run from `apps/web`. Durations are approximate; use them to spot a hung command, not as limits. Measured in `2026-12-01-hero-whatsapp` (Windows, Node 26; CI uses Node 24): lint + format check ~4 s, typecheck ~2 s, `npm test` ~22 s (36 files, 323 tests), `test:coverage` ~20 s (lines 94%, functions 88%), build ~2 s, `test:e2e` ~28 s including the build (79 passed, 7 skipped by viewport: desktop and mobile Chromium).
+Run from `apps/web`. Durations are approximate; use them to spot a hung command, not as limits. Measured in `2026-12-01-hero-whatsapp` (Windows, Node 26; CI uses Node 24): lint + format check ~4 s, typecheck ~2 s, `npm test` ~22 s (36 files, 324 tests), `test:coverage` ~20 s (lines 94%, functions 88%), build ~2 s, `test:e2e` ~28 s including the build (83 passed, 7 skipped by viewport: desktop and mobile Chromium).
 
 ```bash
 npm install              # Add packages with --save / --save -D

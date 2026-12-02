@@ -100,6 +100,25 @@ for (const locale of LOCALES) {
       expect(requests).toEqual([])
     })
 
+    test('keeps the answers after switching language', async ({ page, isMobile }) => {
+      const otherLocale = locale === 'es' ? 'en' : 'es'
+      const other = dictionaries[otherLocale]
+      const { uiLabels } = dictionaries[locale]
+      const dialog = await openForm(page)
+      await dialog.getByRole('button', { name: inquiry.needs.at(-1)!.label }).click()
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+
+      if (isMobile) await page.getByRole('button', { name: uiLabels.openMenu }).click()
+      await page
+        .getByRole('button', { name: `${uiLabels.language} ${locale.toUpperCase()}` })
+        .click()
+      await page.getByRole('menuitemradio', { name: uiLabels.languageNames[otherLocale] }).click()
+
+      await page.getByRole('button', { name: other.inquiry.openLabel }).click()
+      await expect(page.getByRole('heading', { name: other.inquiry.sizeQuestion })).toBeVisible()
+    })
+
     test('closes with Escape and returns focus to the hero button', async ({ page }) => {
       const dialog = await openForm(page)
       await page.keyboard.press('Escape')
