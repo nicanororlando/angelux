@@ -7,11 +7,11 @@
   - [x] 1.4 Set the `whatsapp` channel `href` in `contactChannels.ts`
   - [x] 1.5 Verify all tests pass
 
-- [ ] 2. Form logic (web)
-  - [ ] 2.1 Write `inquiryReducer.test.ts` and `buildInquiryMessage.test.ts`
-  - [ ] 2.2 Implement `inquiryReducer.ts`
-  - [ ] 2.3 Implement `buildInquiryMessage.ts`
-  - [ ] 2.4 Verify all tests pass
+- [x] 2. Form logic (web)
+  - [x] 2.1 Write `inquiryReducer.test.ts` and `buildInquiryMessage.test.ts`
+  - [x] 2.2 Implement `inquiryReducer.ts`
+  - [x] 2.3 Implement `buildInquiryMessage.ts`
+  - [x] 2.4 Verify all tests pass
 
 - [ ] 3. Guided form UI and hero CTA (web)
   - [ ] 3.1 Write `InquiryDialog` tests: keyboard flow, focus per step, error, final link attributes, axe on every step in both themes and locales
