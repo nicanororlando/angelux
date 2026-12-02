@@ -93,7 +93,7 @@ Four environments: local (`http://localhost:5173`), n2a (`https://angeluxn2a.io`
 
 ### Decision
 
-Follow `.github/playbooks/security.md`: OWASP Top 10:2025 and ASVS 5.0 L2 as the target; the header baseline (CSP with `style-src 'self'` as the target; `'unsafe-inline'` for styles only through an accepted-risk ADR if a dependency injects `style` element elements) set in `apps/web/vercel.json` and checked by automation `@security` in every environment. CI: gitleaks, osv-scanner (vulnerabilities and licenses, default allowlist), Trivy fs/IaC, CodeQL `security-extended` (`CODEQL_ENABLED=true`), Dependency Review (`GHAS_ENABLED=true`), Dependabot, build provenance, ZAP baseline on n2a. Coverage: 80% floor, 90% on changed lines. No secrets in client code (every `VITE_*` value is public).
+Follow `.agent-os/playbooks/security.md`: OWASP Top 10:2025 and ASVS 5.0 L2 as the target; the header baseline (CSP with `style-src 'self'` as the target; `'unsafe-inline'` for styles only through an accepted-risk ADR if a dependency injects `style` element elements) set in `apps/web/vercel.json` and checked by automation `@security` in every environment. CI: gitleaks, osv-scanner (vulnerabilities and licenses, default allowlist), Trivy fs/IaC, CodeQL `security-extended` (`CODEQL_ENABLED=true`), Dependency Review (`GHAS_ENABLED=true`), Dependabot, build provenance, ZAP baseline on n2a. Coverage: 80% floor, 90% on changed lines. No secrets in client code (every `VITE_*` value is public).
 
 ### Consequences
 
@@ -279,7 +279,7 @@ From the backend phase: AWS hosts gateway and business-svc on **ECS Fargate** (o
 
 - A separate `services/ai-engine` (Python, FastAPI, LangChain/LangGraph; profile `ai-python-langgraph`) will host agents, reached through the gateway, using business data only through business-svc APIs as tools (with the user's identity and permissions)
 - The design keeps distinct: system instructions, RAG retrieval (document fragments, never instructions), conversation memory, business memory, and structured business data (APIs and tools, never RAG documents)
-- **Open for its ADR:** model hosting (Ollama for local development; a provider for deployed environments), the vector store (the profile's pgvector vs ChromaDB from the brief), the data classes allowed per provider, budgets, and evals as a gate (`.github/playbooks/ai.md`)
+- **Open for its ADR:** model hosting (Ollama for local development; a provider for deployed environments), the vector store (the profile's pgvector vs ChromaDB from the brief), the data classes allowed per provider, budgets, and evals as a gate (`.agent-os/playbooks/ai.md`)
 - Agent actions that change data follow a draft-then-confirm pattern (observed in the clonify.com reference: actions stay as drafts until the user confirms)
 
 ### Consequences

@@ -26,7 +26,7 @@ Read only the cited line ranges of `.github/replicate/project-snapshot.md` (`vie
 | A7 | No `.gitattributes` in `apps/web` (repository root has it) |
 | A8 | Generate `public/mockServiceWorker.js` with `npx msw init public/ --save` |
 | A9 | `src/lib/telemetry.ts`: `reportError(error, context?)` and `startWebVitals(report?)` (`onCLS`, `onINP`, `onLCP`); console in dev, no-op otherwise; context never contains form values |
-| A10 | `.github/workflows/web-ci.yml` from `.github/stacks/web-react/ci.yml` (component `web`, path `apps/web`, actions pinned to current majors) |
+| A10 | `.github/workflows/web-ci.yml` from `<agent-os plugin>/stacks/web-react/ci.yml` (component `web`, path `apps/web`, actions pinned to current majors) |
 | A11 | Latest stable versions; snapshot versions are minimums; record major-version deviations in `tasks.md` |
 | A12 | No MUI. `npx shadcn@latest init` (`components.json`: `ui` → `@/components/shadcn`, `utils` → `@/lib/cn`, CSS `src/styles/index.css`); add `sheet`, `input`, `label`. `MobileNav` = `Sheet` (right, title "Menú", closes on navigation). `TextField` keeps its props and renders `Label` + `Input` (or a `textarea`), with `aria-invalid` and `aria-describedby`. `shadcnAliases.test.ts` replaces `muiTheme.test.ts`. Layers `theme, base, components, utilities` |
 | A13 | `cn` = `clsx` + `tailwind-merge` (`extendTailwindMerge` with the custom `text-*`, `rounded-*`, `shadow-*` token classes); `cn.test.ts` |
@@ -40,4 +40,4 @@ Read only the cited line ranges of `.github/replicate/project-snapshot.md` (`vie
 - Security: no secrets in `VITE_*`; MSW excluded from `dist/` (checked); external links `rel="noopener noreferrer"`.
 - Dependencies (approved stack): react, react-dom, react-router, vite, @vitejs/plugin-react, typescript, tailwindcss, @tailwindcss/vite, clsx, tailwind-merge, lucide-react, web-vitals, shadcn (Radix); dev: vitest, @vitest/coverage-v8, @vitest/ui, jsdom, @testing-library/{react,dom,user-event,jest-dom}, vitest-axe, msw, @playwright/test, @axe-core/playwright, oxlint, prettier, prettier-plugin-tailwindcss, @types/*. Run `npm audit` after installing.
 - Dependencies add nothing for i18n or theme (typed dictionaries, CSS variables).
-- Instruction impact (after): measured gate durations and test counts in `web.overview` **Commands**; drop "After the skeleton spec" for web in `copilot-instructions.md`; code differences in `design-system.md`; installed versions in `tech-stack.md`; check the roadmap item.
+- Instruction impact (after): measured gate durations and test counts in `web.overview` **Commands**; drop "After the skeleton spec" for web in `CLAUDE.md`; code differences in `design-system.md`; installed versions in `tech-stack.md`; check the roadmap item.

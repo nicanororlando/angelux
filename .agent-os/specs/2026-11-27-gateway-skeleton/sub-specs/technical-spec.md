@@ -1,6 +1,6 @@
 # Technical Spec: Gateway Skeleton
 
-Follow `.github/stacks/java-remote/profile.md` › Skeleton and the `gateway.*` instructions (no cache, single consumer). Security: `security.md` §1. **Project deviation (DEC-020):** the gateway stores sessions (MongoDB `gateway`, technical data only) and acts as an OAuth2 **client**, not only a resource server.
+Follow `<agent-os plugin>/stacks/java-remote/profile.md` › Skeleton and the `gateway.*` instructions (no cache, single consumer). Security: `security.md` §1. **Project deviation (DEC-020):** the gateway stores sessions (MongoDB `gateway`, technical data only) and acts as an OAuth2 **client**, not only a resource server.
 
 ## Authentication
 
@@ -67,4 +67,4 @@ Root `compose.yaml` + `.env.example`:
 
 ## Instruction impact (after)
 
-`gateway.overview` project specifics (OAuth2 client + session store deviation, filters, compose); the `copilot-instructions.md` commands; the roadmap.
+`gateway.overview` project specifics (OAuth2 client + session store deviation, filters, compose); the `CLAUDE.md` commands; the roadmap.

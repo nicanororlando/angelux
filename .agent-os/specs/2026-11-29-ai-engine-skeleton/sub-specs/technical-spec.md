@@ -1,6 +1,6 @@
 # Technical Spec: AI Engine Skeleton
 
-Follow `.github/stacks/ai-python-langgraph/profile.md` › Skeleton and `ai-engine.*` instructions (project specifics: MongoDB instead of Postgres). **Rules, limits, tool classes: `.agent-os/product/security.md` §5 (normative).**
+Follow `<agent-os plugin>/stacks/ai-python-langgraph/profile.md` › Skeleton and `ai-engine.*` instructions (project specifics: MongoDB instead of Postgres). **Rules, limits, tool classes: `.agent-os/product/security.md` §5 (normative).**
 
 ## Service
 
@@ -74,4 +74,4 @@ Follow `.github/stacks/ai-python-langgraph/profile.md` › Skeleton and `ai-engi
 
 ## Instruction impact (after)
 
-`ai-engine.overview` (commands, durations, tiers), `copilot-instructions.md` (component, commands), `delivery.md` (variables), the roadmap.
+`ai-engine.overview` (commands, durations, tiers), `CLAUDE.md` (component, commands), `delivery.md` (variables), the roadmap.

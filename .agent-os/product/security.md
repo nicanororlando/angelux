@@ -1,6 +1,6 @@
 # Security & Privacy
 
-> Product-level security model for Angelux. Generic rules and checklists live in `.github/playbooks/security.md` (OWASP Top 10:2025, API Top 10, ASVS 5.0 L2, LLM/Agentic Top 10 2026); this file records **our** threats, controls, limits, and where each one is built (spec number) and verified. Specs cite sections of this file instead of repeating them.
+> Product-level security model for Angelux. Generic rules and checklists live in `.agent-os/playbooks/security.md` (OWASP Top 10:2025, API Top 10, ASVS 5.0 L2, LLM/Agentic Top 10 2026); this file records **our** threats, controls, limits, and where each one is built (spec number) and verified. Specs cite sections of this file instead of repeating them.
 
 ## 1. External threats (attackers outside the company)
 

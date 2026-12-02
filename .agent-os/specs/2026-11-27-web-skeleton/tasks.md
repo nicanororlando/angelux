@@ -76,4 +76,4 @@
     - GitHub Actions `web` run #1 on `web-skeleton` (22ecd03): green in ~1.5 min, every step including e2e
 
 - [x] 7. Update instructions with measured facts (see the technical spec's Notes)
-  - `web.overview` Commands: measured durations and test counts; `copilot-instructions.md`: "After the skeleton spec" removed for web; `design-system.md`: dark theme confirmed, `primary-foreground`/`lime-foreground` tokens, alias implementation, updated AA pairs; `tech-stack.md`: installed versions; roadmap item checked
+  - `web.overview` Commands: measured durations and test counts; `CLAUDE.md`: "After the skeleton spec" removed for web; `design-system.md`: dark theme confirmed, `primary-foreground`/`lime-foreground` tokens, alias implementation, updated AA pairs; `tech-stack.md`: installed versions; roadmap item checked

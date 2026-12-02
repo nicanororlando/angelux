@@ -161,4 +161,4 @@ Decision: DEC-025. Security: `security.md` §1 (support access row) and §2. Bui
   `ui/internal.spec.ts`: console pages, banner, exit. prod: `@smoke @readonly` `GET /api/v1/platform/health/summary` with a platform identity only if one is approved for automation (else n2a only).
 - **Instruction impact:**
   - **before:** `gateway.critical-rules` exception adds `/api/v1/platform/**`; `web.overview` adds the `src/internal` area and the boundary rule
-  - **after:** `business-svc.overview` (the `SupportAccess` convention and the Platform module), `security.md`, `delivery.md` (variables and identities), `copilot-instructions.md`, the roadmap
+  - **after:** `business-svc.overview` (the `SupportAccess` convention and the Platform module), `security.md`, `delivery.md` (variables and identities), `CLAUDE.md`, the roadmap
