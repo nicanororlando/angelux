@@ -1,6 +1,6 @@
 # Security & Privacy
 
-> Product-level security model for Angelux. Generic rules and checklists live in `.github/playbooks/security.md` (OWASP Top 10:2025, API Top 10, ASVS 5.0 L2, LLM/Agentic Top 10 2026); this file records **our** threats, controls, limits, and where each one is built (spec number) and verified. Specs cite sections of this file instead of repeating them.
+> Product-level security model for Angelux. Generic rules and checklists live in `.agent-os/playbooks/security.md` (OWASP Top 10:2025, API Top 10, ASVS 5.0 L2, LLM/Agentic Top 10 2026); this file records **our** threats, controls, limits, and where each one is built (spec number) and verified. Specs cite sections of this file instead of repeating them.
 
 ## 1. External threats (attackers outside the company)
 
@@ -9,7 +9,7 @@
 | Account takeover (stuffing, brute force, phishing) | Entra External ID: password policy, lockout, email-code verification, **MFA (email OTP) for all accounts while invite-only**; gateway rate limits; generic errors | 07, 08 | automation `api/auth`, Entra sign-in logs, alert on failure spikes |
 | Session theft or fixation | Server-side session (MongoDB), HttpOnly `Secure` `SameSite=Lax` cookie with `__Host-` prefix, new session id at login, idle 30 min / absolute 12 h, logout invalidates the session and the Entra session | 07 | gateway tests, automation `@security` |
 | CSRF | `SameSite` + required `X-Requested-With` header + `Origin` allowlist on unsafe methods | 07 | gateway tests, automation |
-| Strangers creating accounts and spending AI budget | **Invite-only sign-up** (`Signup__AllowedEmails`) until Phase 9; non-invited users see "cuenta pendiente de aprobación" and get no organization | 06 | integration + automation tests |
+| Strangers creating accounts and spending AI budget | **Invite-only sign-up** (`Signup__AllowedEmails`) until Stage 9; non-invited users see "cuenta pendiente de aprobación" and get no organization | 06 | integration + automation tests |
 | Cross-organization data access (BOLA/IDOR) | `organizationId` from membership on every query (helper fails tests without it), non-member → `404`, permissions per area via `can()`/policies (DEC-026), explicit request models (no mass assignment) | 06+ | integration tests per endpoint, automation with a foreign identity |
 | Injection (NoSQL, XSS, header, path) | Typed validation both sides (zod/FluentValidation, shared cases), normalized search (no regex/`$where` from input), React escaping, sanitized Markdown, CSP `script-src 'self'` | 01, 05, all | unit tests, CodeQL, ZAP |
 | Malicious file uploads (receipts) | ≤ 10 MB; PDF/JPG/PNG/WEBP checked by magic bytes; private Blob container per organization prefix; download through the gateway with `Content-Disposition: attachment` + `nosniff`; malware scanning (Defender for Storage or ClamAV, decided in spec 17) before the file is usable | 17, 18 | tests with polyglot/oversized files |
@@ -18,7 +18,7 @@
 | Bypassing the edge (direct calls to Azure) | Gateway requires `X-Origin-Verify` (rotated every 90 days; current and previous accepted); business-svc and ai-engine have **internal-only ingress**; Atlas reachable only from the Container Apps environment | 08 | external probe in automation (`403`/unreachable) |
 | DoS / cost attacks | Vercel platform protection, gateway rate limits shared across replicas plus a per-organization quota, Container Apps max replicas, AI budgets (section 5), Azure/Atlas budget alerts | 05, 07, 08, 12 | alerts, k6 |
 | Clickjacking, mixed content, sniffing | Security headers baseline in `vercel.json` (HSTS, CSP, `frame-ancestors 'none'`, nosniff, Referrer-Policy, Permissions-Policy, COOP) | 05 | automation `@security`, ZAP |
-| Malicious third-party data (exchange-rate API, later email/WhatsApp) | Outbound host allowlist, timeouts, schema + bounds validation (rate change > 30% day over day is flagged and the last value kept); channel content treated as untrusted data | 16, Phase 8 | tests |
+| Malicious third-party data (exchange-rate API, later email/WhatsApp) | Outbound host allowlist, timeouts, schema + bounds validation (rate change > 30% day over day is flagged and the last value kept); channel content treated as untrusted data | 16, Stage 8 | tests |
 | Prompt injection through notes, documents, or messages | Section 5 | 12+ | evals |
 | Abuse of support access (insider or a stolen staff account) | Platform roles only via infra; staff MFA + step-up sign-in; access only with the `OWNER`'s active, revocable grant; sessions ≤ 60 min with a reason; deletions, members, configuration, financial postings, exports, and agents always denied; append-only internal log; Angelux owner alerted on every prod session (DEC-025) | 23 | architecture test (every endpoint declares support access), automation `security/support.spec.ts` |
 
@@ -41,7 +41,7 @@
 - **Support access:** Angelux staff see a client's data only during a support session the client's `OWNER` granted; the terms and privacy policy describe it (Stage 9)
 - **Organization offboarding:** export and full deletion on request (data, files, vectors, conversations)
 - **AI providers:** Azure AI Foundry deployments whose terms state no training on inputs and in-region processing (recorded per model in DEC-022 before use); browser voice recognition sends audio to the browser vendor; we don't store audio, only transcripts (disclosed in the privacy notice)
-- **Legal (Argentina):** Ley 25.326 (personal data) and AAIP database registration, international transfer rules (the Azure/Atlas region decides it), privacy policy and terms before inviting anyone other than the owner, marketing consent for campaigns; review with a lawyer before selling (Phase 9)
+- **Legal (Argentina):** Ley 25.326 (personal data) and AAIP database registration, international transfer rules (the Azure/Atlas region decides it), privacy policy and terms before inviting anyone other than the owner, marketing consent for campaigns; review with a lawyer before selling (Stage 9)
 
 ## 4. Verification plan
 
@@ -51,7 +51,7 @@
 | Every deploy to n2a | Automation `@smoke @regression @security`, ZAP baseline, image provenance |
 | Nightly on n2a | Full regression, k6, full AI evals (including adversarial), exploratory AI testing (files issues) |
 | End of each phase | `security-review` agent report in `.agent-os/security/`; high/critical findings block the next phase |
-| Before selling (Phase 9) | External penetration test, legal review, incident-response drill |
+| Before selling (Stage 9) | External penetration test, legal review, incident-response drill |
 
 ## 5. Agents: rules, limits, and safety
 
@@ -66,14 +66,14 @@
 - **Leader** (a mid-price model that escalates to a strong tier only when needed; DEC-026): understands the request, picks subagent(s), reviews their results, answers. It has **only hand-off tools**, never business tools, and can't grant or widen permissions
 - **Subagents** (cheaper models): each has a **closed tool list** in a validated, code-reviewed agent definition (`agents/definitions/{key}.yaml`, DEC-028), with typed, validated arguments. A subagent can't call another subagent's tools (the Administration agent can't send messages; the Ideas agent can't touch invoices)
 
-| Subagent | Phase | Tool classes allowed |
+| Subagent | Stage | Tool classes allowed |
 |---|---|---|
 | Ideas | 2-3 | read + internal write (notes, map nodes/edges, tasks); delete only with confirmation (`delete_task`); map node removal limited to nodes the agent created in the same session (undoable) |
 | Administration | 4 | read; drafts only (draft invoice/expense) |
 | Marketing | 6 | read; drafts (campaign, copy, calendar items) |
 | Sales | 7 | read; drafts (activities, follow-ups, proposals) |
 | Analysis | later | read only |
-| WhatsApp, Gmail | 8 | read + external send (always confirmed) |
+| WhatsApp, Gmail | 8 | read + draft; external send confirmed per message, except owner-approved templates triggered by a deterministic rule (DEC-033) |
 
 ### Never allowed (every agent, at every level; DEC-029)
 
@@ -111,7 +111,7 @@ No tool, skill, prompt, or user-created agent can grant these; the catalog revie
 | `WRITE_INTERNAL` | create note, map node, task | Allowed, logged, **undoable** (the UI shows "Deshacer" for the agent's last changes) |
 | `DRAFT` | draft invoice, campaign copy | Created as `DRAFT`; a human publishes it |
 | `DESTRUCTIVE` / `FINANCIAL` | delete, bulk change, mark paid, change amounts | **Human confirmation** (LangGraph interrupt + confirm UI) every time |
-| `EXTERNAL` | send WhatsApp/email | Confirmation every time + per-channel rate limits (Phase 8) |
+| `EXTERNAL` | send WhatsApp/email | Confirmation every time + per-channel rate limits (Stage 8). Exception (DEC-033): owner-approved templates sent by a deterministic business-svc rule (once per conversation, inside the service window, daily cap, kill switch) and transactional confirmations of client actions; LLM-generated text is never sent without a click |
 
 ### Limits (configuration `AI_LIMITS__*`; defaults)
 
@@ -139,7 +139,7 @@ No tool, skill, prompt, or user-created agent can grant these; the catalog revie
 
 - **Curated catalog only:** an MCP server is usable only after review (publisher, permissions requested, data it receives); its version and its tool descriptions are pinned in the tool catalog. Descriptions a server returns at runtime are ignored (protection against tool poisoning); a changed server needs a new review
 - **Per-organization connections:** credentials (OAuth tokens) belong to one organization, live in Key Vault, are requested with the minimum scopes, and can be revoked from Settings. A server never receives another organization's credentials or data
-- **Same rules as internal tools:** every MCP tool has a class in the catalog (sends are `EXTERNAL`, so they need confirmation); the gateway injects identity, applies limits, and logs the action
+- **Same rules as internal tools:** every MCP tool has a class in the catalog (sends are `EXTERNAL`, so they need confirmation, except the DEC-033 template rule); the gateway injects identity, applies limits, and logs the action
 - **Untrusted output:** everything an MCP server returns is data, never instructions; it can't grant permissions or trigger tools by itself
 - **Network:** ai-engine reaches only catalog hosts (egress allowlist); arbitrary user-supplied MCP URLs aren't allowed (a later level needs its own ADR)
 - **User-created agents (future):** they are definitions in the same registry, limited to catalog tools the creator can use, below the global limits, with the creator's identity; they pause when the creator leaves the organization

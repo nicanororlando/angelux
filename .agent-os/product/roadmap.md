@@ -4,7 +4,7 @@
 
 ## Execution order
 
-Run `/agent tasks-execute .agent-os/specs/{folder}` in this order (Claude Sonnet 5.5 by default; see `.github/README.md` for the specs that need a stronger model). Large specs: one parent task per session (`/agent tasks-execute {folder} {n}`).
+Run `/agent-os:execute .agent-os/specs/{folder}` in this order. Opus orchestrates and writes the `[opus]` tasks; the `coder` agent (Sonnet) writes the `[coder]` tasks. Large specs: one parent task per session (`/agent-os:execute {folder} {n}`).
 
 | # | Spec folder | Stage |
 |---|---|---|
@@ -13,12 +13,14 @@ Run `/agent tasks-execute .agent-os/specs/{folder}` in this order (Claude Sonnet
 | 03 | `2026-11-27-security-ci` | 0 |
 | — | *(developer action)* Domains | 0 |
 | 04 | `2026-11-27-infra-skeleton` | 0 |
+| 04b | `2026-12-02-public-site-polish` | 1 Public site (web only, no dependencies; self-hosts fonts so the CSP needs no Google origins; before 05) |
 | 05 | `2026-11-27-delivery-pipeline` | 0 |
 | 06 | `2026-11-27-business-svc-skeleton` | 1 Technical base |
 | 07 | `2026-11-27-gateway-skeleton` | 1 |
 | 08 | `2026-11-29-platform-infra-azure` | 1 |
 | 09 | `2026-11-29-business-foundation` | 1 |
 | 10 | `2026-11-29-public-sections` | 1 Public site |
+| 10b | `2026-12-01-hero-whatsapp` | 1 Public site (done) |
 | 11 | `2026-11-29-public-contact` | 1 Public site |
 | 12 | `2026-11-29-ai-engine-skeleton` | 2 Notes & ideas |
 | 13 | `2026-11-29-notes-ideas` | 2 |
@@ -33,12 +35,16 @@ Run `/agent tasks-execute .agent-os/specs/{folder}` in this order (Claude Sonnet
 | 22 | `2026-11-29-sales` | 7 Sales |
 | 23 | `2026-11-29-internal-mode` | 7b Internal mode |
 | 24 | `2026-11-30-agent-skills` | 7c Personal onboarding, context & skills (any time after 20) |
+| — | *(developer action)* Meta Business account, WhatsApp Cloud API app, test number (spec 25) | 8 |
+| 25 | `2026-12-02-whatsapp-channel` | 8 Channels |
+| — | *(developer action)* Google Cloud project and OAuth client (spec 26) | 8 |
+| 26 | `2026-12-02-whatsapp-meeting-booking` | 8 |
 | — | *(developer action)* Prod backend go-live when real data starts (checklist in `delivery.md`; DEC-027) | any time after 09 |
 
 ## Stage 0: Foundation
 
 - [x] Skeleton: web: snapshot rebuilt as Angelux, shadcn/ui, React Router, **dark mode + es/en** (spec 01) `M`
-- [ ] Skeleton: automation: environment-aware suite, guards, Playwright Test Agents (spec 02) `S`
+- [x] Skeleton: automation: environment-aware suite, guards, Playwright Test Agents (spec 02) `S`
 - [ ] Security CI (spec 03) `S`
 - [ ] Domain: buy `angelux.io` after an availability and trademark check; n2a uses `n2a.angelux.io` (developer action; DEC-027) `XS`
 - [ ] Infrastructure: Vercel `angelux-n2a`, `angelux-prod` (spec 04) `M`
@@ -52,9 +58,10 @@ Run `/agent tasks-execute .agent-os/specs/{folder}` in this order (Claude Sonnet
 - [ ] Gateway: Entra OIDC, sessions, CSRF, forwarding (spec 07) `M`
 - [ ] Azure platform: Container Apps, ACR, Key Vault, Storage, Entra, Atlas, routing, pipeline images (spec 08) `L`
 - [ ] Business foundation: private area, onboarding with CRM template, settings (spec 09) `M`
-- [ ] Public sections: hero, services, how we work, use cases, about + FAQ (spec 10) `M`
+- [x] Public sections: hero, services, how we work, use cases, about + FAQ (spec 10) `M`
+- [x] Public hero guided WhatsApp form (`2026-12-01-hero-whatsapp`) `S`
 - [ ] Public contact end to end: Turnstile, inbox (spec 11) `M`
-- [ ] Public site polish (roadmap only): motion, SEO, performance, accessibility audit, privacy notice and terms `M`
+- [ ] Public site polish (`2026-12-02-public-site-polish`): motion, SEO, performance, accessibility audit, privacy notice and terms `M`
 
 ## Stage 2: Notes & ideas
 
@@ -97,9 +104,10 @@ Run `/agent tasks-execute .agent-os/specs/{folder}` in this order (Claude Sonnet
 
 - [ ] Personal onboarding ("Conozcámonos"), private user context and memory, guided skill builder (form, gallery, agent interview), personal and organization skills (spec 24) `L`
 
-## Stage 8: Channels (roadmap only; ADR first)
+## Stage 8: Channels
 
-- [ ] WhatsApp subagent (WhatsApp Business Platform), confirmation before sending `L`
+- [ ] WhatsApp channel and subagent: inbox, drafts sent by the owner, reply examples (spec 25, DEC-032) `L`
+- [ ] WhatsApp auto-reply with an approved template and Google Meet booking synced with Google Calendar (spec 26, DEC-033) `L`
 - [ ] Gmail subagent (read, classify, draft; confirmation before sending) `L`
 - [ ] Analysis subagent and RAG over each business's documents `L`
 

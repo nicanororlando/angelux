@@ -1,10 +1,10 @@
 # Spec: Security CI
 
-> Created: 2026-11-27 · Status: Planning · Order: 03 · Roadmap: Phase 0 - Security CI
+> Created: 2026-11-27 · Status: Planning · Order: 03 · Roadmap: Stage 0 - Security CI
 
 ## Overview
 
-Add `security.yml`, `dependabot.yml`, and `.zap/rules.tsv` from `.github/templates/`, and turn on GitHub Code Security for the private repository, so high or critical findings block merges and deploys.
+Add `security.yml`, `dependabot.yml`, and `.zap/rules.tsv` from `<agent-os plugin>/templates/`, and turn on GitHub Code Security for the private repository, so high or critical findings block merges and deploys.
 
 ## User Stories
 

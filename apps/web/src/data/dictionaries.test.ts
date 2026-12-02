@@ -4,6 +4,7 @@ import { dictionaries } from '@/data/dictionaries'
 type Shape = string | Shape[] | { [key: string]: Shape }
 
 // Strings become a marker; links and kinds keep their value because they must match across locales.
+// A link's query is excluded: it carries translated text (the WhatsApp message).
 const shapeOf = (value: unknown, key = ''): Shape => {
   if (Array.isArray(value)) return value.map((item) => shapeOf(item))
   if (value && typeof value === 'object') {
@@ -13,7 +14,8 @@ const shapeOf = (value: unknown, key = ''): Shape => {
         .map(([k, v]) => [k, shapeOf(v, k)]),
     )
   }
-  return key === 'href' || key === 'kind' ? String(value) : typeof value
+  if (key === 'href') return String(value).split('?')[0]!
+  return key === 'kind' ? String(value) : typeof value
 }
 
 const strings = (value: unknown): string[] => {

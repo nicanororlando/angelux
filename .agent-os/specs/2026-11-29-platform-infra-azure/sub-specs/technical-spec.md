@@ -49,4 +49,4 @@ Security: `security.md` §1-2. Variables: `delivery.md`.
 ## Instruction impact
 
 - **Before:** update DEC-024 with the region and the answers.
-- **After:** `infra.overview` (modules, OIDC, manual Entra steps), `delivery.md` (resources, costs, hostnames), `copilot-instructions.md` environments, runbooks (API availability, revision failures), the roadmap.
+- **After:** `infra/CLAUDE.md` (modules, OIDC, manual Entra steps), `delivery.md` (resources, costs, hostnames), `CLAUDE.md` environments, runbooks (API availability, revision failures), the roadmap.

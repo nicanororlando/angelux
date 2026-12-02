@@ -58,6 +58,28 @@ describe('routes', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('keeps the inquiry answers and step across a locale switch', async () => {
+    const user = userEvent.setup()
+    renderAt('/')
+    const { es, en } = { es: dictionaries.es.inquiry, en: dictionaries.en.inquiry }
+    const click = (name: string) => user.click(screen.getByRole('button', { name }))
+
+    await click(es.openLabel)
+    await click(es.needs[0]!.label)
+    await user.click(screen.getByRole('checkbox', { name: es.needs[0]!.details[0]!.label }))
+    await click(es.continue)
+    await click(es.closeLabel)
+    screen.getByRole('button', { name: 'Idioma ES' }).focus()
+    await user.keyboard('{Enter}')
+    screen.getByRole('menuitemradio', { name: 'English' }).focus()
+    await user.keyboard('{Enter}')
+
+    await user.click(await screen.findByRole('button', { name: en.openLabel }))
+    expect(screen.getByRole('heading', { level: 3, name: en.sizeQuestion })).toBeInTheDocument()
+    await click(en.back)
+    expect(screen.getByRole('checkbox', { name: en.needs[0]!.details[0]!.label })).toBeChecked()
+  })
+
   it('closes the language menu after switching locale', async () => {
     const user = userEvent.setup()
     renderAt('/')

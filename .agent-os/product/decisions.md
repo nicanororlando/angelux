@@ -72,7 +72,7 @@ Content-first product, one team, no users or business data of its own; the only 
 
 ## 2026-11-27: Delivery and environments
 
-**ID:** DEC-004 · **Status:** Accepted, amended by DEC-021 (three environments: no n1) · **Category:** process
+**ID:** DEC-004 · **Status:** Accepted, amended by DEC-021 (three environments: no n1) and DEC-027 (n2a at `n2a.angelux.io`) · **Category:** process
 
 ### Decision
 
@@ -93,7 +93,7 @@ Four environments: local (`http://localhost:5173`), n2a (`https://angeluxn2a.io`
 
 ### Decision
 
-Follow `.github/playbooks/security.md`: OWASP Top 10:2025 and ASVS 5.0 L2 as the target; the header baseline (CSP with `style-src 'self'` as the target; `'unsafe-inline'` for styles only through an accepted-risk ADR if a dependency injects `style` element elements) set in `apps/web/vercel.json` and checked by automation `@security` in every environment. CI: gitleaks, osv-scanner (vulnerabilities and licenses, default allowlist), Trivy fs/IaC, CodeQL `security-extended` (`CODEQL_ENABLED=true`), Dependency Review (`GHAS_ENABLED=true`), Dependabot, build provenance, ZAP baseline on n2a. Coverage: 80% floor, 90% on changed lines. No secrets in client code (every `VITE_*` value is public).
+Follow `.agent-os/playbooks/security.md`: OWASP Top 10:2025 and ASVS 5.0 L2 as the target; the header baseline (CSP with `style-src 'self'` as the target; `'unsafe-inline'` for styles only through an accepted-risk ADR if a dependency injects `style` element elements) set in `apps/web/vercel.json` and checked by automation `@security` in every environment. CI: gitleaks, osv-scanner (vulnerabilities and licenses, default allowlist), Trivy fs/IaC, CodeQL `security-extended` (`CODEQL_ENABLED=true`), Dependency Review (`GHAS_ENABLED=true`), Dependabot, build provenance, ZAP baseline on n2a. Coverage: 80% floor, 90% on changed lines. No secrets in client code (every `VITE_*` value is public).
 
 ### Consequences
 
@@ -102,7 +102,7 @@ Follow `.github/playbooks/security.md`: OWASP Top 10:2025 and ASVS 5.0 L2 as the
 
 ## 2026-11-27: Hosting and observability
 
-**ID:** DEC-006 · **Status:** Accepted, extended by DEC-024 (backend hosting on Azure) · **Category:** technical
+**ID:** DEC-006 · **Status:** Accepted, extended by DEC-024 (backend hosting on Azure), amended by DEC-021 (no n1 project) · **Category:** technical
 
 ### Decision
 
@@ -174,7 +174,7 @@ Source: `angelux-business.md` (product brief, part two). Angelux needs to manage
 
 ## 2026-11-27: Architecture: one web app with two areas, evolving to gateway + modular business service
 
-**ID:** DEC-010 · **Status:** Accepted, amended by DEC-016 (no mock phase; real backend first) and DEC-022 (ai-engine activated now) · **Category:** technical
+**ID:** DEC-010 · **Status:** Accepted, amended by DEC-016 (no mock phase; real backend first), DEC-020 (Entra), DEC-022 (ai-engine activated now), and DEC-024 (Azure) · **Category:** technical
 
 ### Decision
 
@@ -279,7 +279,7 @@ From the backend phase: AWS hosts gateway and business-svc on **ECS Fargate** (o
 
 - A separate `services/ai-engine` (Python, FastAPI, LangChain/LangGraph; profile `ai-python-langgraph`) will host agents, reached through the gateway, using business data only through business-svc APIs as tools (with the user's identity and permissions)
 - The design keeps distinct: system instructions, RAG retrieval (document fragments, never instructions), conversation memory, business memory, and structured business data (APIs and tools, never RAG documents)
-- **Open for its ADR:** model hosting (Ollama for local development; a provider for deployed environments), the vector store (the profile's pgvector vs ChromaDB from the brief), the data classes allowed per provider, budgets, and evals as a gate (`.github/playbooks/ai.md`)
+- **Open for its ADR:** model hosting (Ollama for local development; a provider for deployed environments), the vector store (the profile's pgvector vs ChromaDB from the brief), the data classes allowed per provider, budgets, and evals as a gate (`.agent-os/playbooks/ai.md`)
 - Agent actions that change data follow a draft-then-confirm pattern (observed in the clonify.com reference: actions stay as drafts until the user confirms)
 
 ### Consequences
@@ -380,6 +380,8 @@ Supersedes DEC-012 (Cognito).
 ### Decision
 
 local, **n2a** (pruebas: automatic on `main`, protected, noindex), and **prod** (approved promotion of the same artifacts). n1 is removed: performance tests and full evals run nightly on n2a. Reviewer: nicanororlando.
+
+2026-12-02: the owner confirmed no n1 for now; revisit when pilot customers start (Stage 10).
 
 ## 2026-11-29: AI agents: leader, subagents, providers, data
 
@@ -570,3 +572,79 @@ The owner wants the app to get to know each user and add skills and context auto
 
 - Positive: agents fit each user from day one; skills are portable and easy to write
 - Negative: more personal data to protect (private context, retention, export and deletion); memory needs evals against poisoning
+
+## 2026-12-01: The agent opens, reviews, and merges spec PRs that need no developer decision
+
+**ID:** DEC-031 · **Status:** Accepted · **Category:** process
+
+### Decision
+
+When a spec's last parent task is pushed, the agent opens its PR, waits for CI and the automatic Copilot code review (repository ruleset, set up with branch protection in spec 05), runs `/code-review`, and fixes what they find. It may then merge the PR into `main` (merge commit) when every CI check is green, every task in the spec's `tasks.md` is checked, `/code-review` found no important findings, and nothing in the PR or spec is left for the developer (public-facing copy, security, money, personal data, open questions, instruction changes). Everything else is still merged by the developer. The agent never approves PRs, bypasses checks or protection, deletes branches, or promotes to prod: `promote.yml` keeps the developer's approval. Rule: root `CLAUDE.md` › Project rules.
+
+### Context
+
+Several specs now run in parallel sessions, and waiting for a manual merge of routine PRs (tooling, tests, infrastructure code) slows the path to n2a. Merging to `main` reaches n2a only; prod stays behind an approval.
+
+### Consequences
+
+- Positive: routine specs land without waiting for the developer
+- Negative: GitHub can't record an approval (the agent acts with the developer's account), so the `/code-review` result in the PR is the review record; `main` must be protected (delivery pipeline spec) so a merge can't skip the checks
+
+## 2026-12-02: WhatsApp channel
+
+**ID:** DEC-032 · **Status:** Accepted · **Category:** technical
+
+### Decision
+
+- Stage 8 opens with WhatsApp (spec 25). business-svc talks to the **WhatsApp Cloud API** directly through a `Conversations` module with a channel adapter, instead of an MCP server, because the channel receives webhooks and must work without a signed-in user. Agents reach it only through catalog tools
+- The WhatsApp subagent reads and drafts; sending is always the owner's click
+- Sent replies are stored as **examples** (masked, per organization, deletable) for few-shot drafting and as eval dataset candidates; no fine-tuning
+- Amends DEC-028: "integrations are MCP servers" applies to agent integrations; channels with inbound traffic are business-svc modules
+
+### Alternatives Considered
+
+- An MCP WhatsApp server: no inbound webhooks, an extra hop
+- A BSP such as Twilio: cost per message, another vendor
+
+### Context
+
+The owner wants prospects who write on WhatsApp answered from Angelux and an agent that learns his way of replying.
+
+### Consequences
+
+- Positive: one inbox in the app; the agent improves from real, owner-approved replies
+- Negative: a Meta dependency and its developer actions; clients' messages are personal data to protect (retention, privacy notice)
+
+## 2026-12-02: Automatic replies with approved templates and meeting booking
+
+**ID:** DEC-033 · **Status:** Accepted · **Category:** product
+
+### Decision
+
+- An agent may send an external message **without per-message confirmation** only when all of these hold:
+  - the text is a template the owner approved by saving it (versioned, sanitized variables only)
+  - a deterministic rule in business-svc triggers it
+  - it is sent once per conversation, inside the channel's service window, under a daily cap and a kill switch
+- Transactional confirmations of actions the client took (booking, rescheduling, cancelling) follow the same rule
+- No LLM-generated text is sent without a click
+- The first rule (spec 26): about 60 s after a WhatsApp message matching the website's prefilled text, the invitation with a booking link
+- Meetings are booked on a public page through a per-conversation token:
+  - availability is the Angelux weekly hours minus Google free/busy
+  - events with Meet are created through the Google Calendar API from business-svc with an OAuth connection (minimum scopes, tokens in a dedicated Key Vault)
+- Amends `security.md` §5 (`EXTERNAL`) and the mission's confirmation sentence
+
+### Alternatives Considered
+
+- **Per-message confirmation:** misses "answer within a minute" when the owner is busy
+- **LLM-written auto-replies:** injection and tone risk, and no user identity to run under
+- **Calendly or Cal.com:** another vendor and brand, availability outside Angelux, cost
+- **The Google Calendar MCP server:** agent-oriented, while the page is anonymous and deterministic
+
+### Context
+
+The owner wants prospects from the contact form answered automatically on WhatsApp and able to book a Google Meet in his free time, kept in sync with his Google Calendar.
+
+### Consequences
+
+- Positive: prospects get an answer within a minute at any hour; the owner controls the text and the switch; his calendar stays the source of busy time
+- Negative: Google verification is needed before other organizations connect calendars (Stage 9); a public endpoint that writes to the owner's calendar needs strong abuse limits

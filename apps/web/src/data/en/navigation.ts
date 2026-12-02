@@ -10,5 +10,6 @@ export const navigation: readonly NavItem[] = [
 
 export const footerNavigation: readonly NavItem[] = [
   ...navigation,
+  { label: 'FAQ', href: toAnchor(SECTION_IDS.faq) },
   { label: 'Contact', href: toAnchor(SECTION_IDS.contact) },
 ]

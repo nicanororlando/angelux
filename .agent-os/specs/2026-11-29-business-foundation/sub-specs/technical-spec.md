@@ -59,4 +59,4 @@ The same editor powers Settings → Plantilla. Spec 14 adds "Configurar hablando
 
 - Dependencies: `@tanstack/react-query`, `react-hook-form`, `zod`, `@hookform/resolvers`, `react-error-boundary`; shadcn `form`, `dropdown-menu`, `alert-dialog`, `select`, `table`, `tabs`, `switch`, `skeleton`, `tooltip`, `sonner`.
 - Automation: `ui/business.spec.ts` (`@smoke @readonly`: sign-in via `storageState`, layout renders, axe) and `ui/onboarding.spec.ts` (`@regression`, n2a writer, against a fresh organization created by `grant-membership --create-organization` and cleaned with `--reset`).
-- Instruction impact (after): `web.overview` › Key Conventions gets the new-module checklist (module key, navigation entry, repository, copy es/en, `can()`, MSW handlers, axe in both themes, e2e); `design-system.md` patterns as built; the roadmap.
+- Instruction impact (after): `apps/web/CLAUDE.md` › Key Conventions gets the new-module checklist (module key, navigation entry, repository, copy es/en, `can()`, MSW handlers, axe in both themes, e2e); `design-system.md` patterns as built; the roadmap.

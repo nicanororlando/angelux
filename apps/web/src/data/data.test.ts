@@ -15,9 +15,10 @@ describe.each(LOCALES)('content data integrity (%s)', (locale) => {
     }
   })
 
-  it('links the footer to every main section plus contact', () => {
+  it('links the footer to every main section plus the FAQ and contact', () => {
     expect(footerNavigation.map((item) => item.href)).toEqual([
       ...navigation.map((item) => item.href),
+      toAnchor(SECTION_IDS.faq),
       toAnchor(SECTION_IDS.contact),
     ])
   })

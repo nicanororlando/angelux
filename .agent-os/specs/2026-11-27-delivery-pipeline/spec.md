@@ -1,6 +1,6 @@
 # Spec: Delivery Pipeline
 
-> Created: 2026-11-27 · Status: Planning · Order: 05 · Roadmap: Phase 0 - Delivery pipeline
+> Created: 2026-11-27 · Status: Planning · Order: 05 · Roadmap: Stage 0 - Delivery pipeline
 
 ## Overview
 

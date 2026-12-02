@@ -38,4 +38,4 @@ Module enabled by the organization's configuration (`MARKETING`). Agent rules: `
 ## Notes
 
 - **Automation:** `ui/marketing.spec.ts`; `api/marketing-agent.spec.ts` (`@regression` nightly on n2a).
-- **Instruction impact (after):** `ai-engine.overview` (subagent list), the roadmap.
+- **Instruction impact (after):** `services/ai-engine/CLAUDE.md` (subagent list), the roadmap.
