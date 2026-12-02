@@ -13,12 +13,12 @@
   - [x] 2.3 Implement `buildInquiryMessage.ts`
   - [x] 2.4 Verify all tests pass
 
-- [ ] 3. Guided form UI and hero CTA (web)
-  - [ ] 3.1 Write `InquiryDialog` tests: keyboard flow, focus per step, error, final link attributes, axe on every step in both themes and locales
-  - [ ] 3.2 Add shadcn `dialog` (fix the `cn` import)
-  - [ ] 3.3 Implement `InquiryDialog` and the step components (option cards, progress, live region, preview, direct link)
-  - [ ] 3.4 Open it from the hero primary CTA (or `IntroPanel` if spec 10 hasn't run)
-  - [ ] 3.5 Verify all tests pass
+- [x] 3. Guided form UI and hero CTA (web)
+  - [x] 3.1 Write `InquiryDialog` tests: keyboard flow, focus per step, error, final link attributes, axe on every step in both themes and locales
+  - [x] 3.2 Add shadcn `dialog` (fix the `cn` import)
+  - [x] 3.3 Implement `InquiryDialog` and the step components (option cards, progress, live region, preview, direct link)
+  - [x] 3.4 Open it from the hero primary CTA (or `IntroPanel` if spec 10 hasn't run)
+  - [x] 3.5 Verify all tests pass
 
 - [ ] 4. End-to-end check (web)
   - [ ] 4.1 Write `e2e/hero-inquiry.spec.ts` (desktop and mobile, es and en, a full path and the `unsure` path, no `wa.me` request on load, no console errors; copy imported from `src/data`)
