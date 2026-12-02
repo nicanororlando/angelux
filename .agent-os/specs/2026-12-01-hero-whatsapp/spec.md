@@ -1,6 +1,6 @@
 # Spec: Hero WhatsApp
 
-> Created: 2026-12-01 · Status: Planning · Roadmap: Stage 1 - Public site (new item, after spec 10)
+> Created: 2026-12-01 · Status: Implemented · Roadmap: Stage 1 - Public site (new item, after spec 10)
 
 ## Overview
 
