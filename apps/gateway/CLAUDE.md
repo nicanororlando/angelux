@@ -1,6 +1,6 @@
 # gateway (`java-remote`)
 
-`gateway` is a reactive Spring Boot WebFlux remote (Backend-for-Frontend) between `web` and `business-svc, ai-engine` (see `.agent-os/product/architecture.md`). It authenticates every request (OAuth2/JWT), orchestrates and aggregates downstream calls, maps downstream models to the frontend contract, and exposes a documented REST API. It owns no database: a change that needs a table, collection, or stored field belongs in a downstream service.
+`gateway` is a reactive Spring Boot WebFlux remote (Backend-for-Frontend) between `web` and `business-svc, ai-engine` (see `.agent-os/product/architecture.md`). It authenticates every request (Entra External ID sign-in and cookie session; DEC-020), orchestrates and aggregates downstream calls, maps downstream models to the frontend contract, and exposes a documented REST API. It owns no business data: its only persistence is the Spring Session store in MongoDB (database `gateway`, technical data only; DEC-020), and a change that needs a business table, collection, or stored field belongs in a downstream service.
 
 
 Trust this file; fix it through `/agent-os:sync` when wrong. Code patterns: `.agent-os/stacks/gateway/patterns.md`.
@@ -12,7 +12,7 @@ Trust this file; fix it through `/agent-os:sync` when wrong. Code patterns: `.ag
 | Language / runtime | Java 21 (Gradle toolchain) |
 | Framework | Spring Boot 3.x WebFlux on Netty, Project Reactor (`Mono` / `Flux`) end to end |
 | Routing | Functional `RouterFunction` beans, documented inline with `SpringdocRouteBuilder` (springdoc-openapi WebFlux) |
-| Auth | Spring Security OAuth2 Resource Server (JWT), one `SecurityWebFilterChain` |
+| Auth | Spring Security OAuth2 Client (OIDC code + PKCE, confidential client), tokens server-side in Spring Session stored in MongoDB, HttpOnly `__Host-` session cookie, one `SecurityWebFilterChain` (DEC-020) |
 | Downstream | One `WebClient` bean per downstream, built from the injected `WebClient.Builder`; Resilience4j (`resilience4j-reactor`) |
 | Validation | Jakarta Bean Validation, invoked explicitly in handlers |
 | Code generation | Lombok, MapStruct |
@@ -79,7 +79,7 @@ Status mapping: invalid input `400`; no or invalid token `401` (Spring Security)
 | `@RestController`, `@GetMapping`, Spring MVC | `RouterFunction` beans with `SpringdocRouteBuilder` |
 | `RestTemplate`, `new WebClient` per call | The injected `WebClient` bean of that downstream |
 | `@Operation` / `@ApiResponse` on handlers | Inline OpenAPI metadata in the router |
-| A database, ORM, or message broker | A downstream service that owns the data |
+| A business database, ORM, or message broker (the Spring Session store is the only exception) | A downstream service that owns the data |
 | Maven, a global Gradle install | The `./gradlew` wrapper |
 
 ## Done
@@ -88,6 +88,7 @@ Gate passes (build plus static analysis); required tests exist (`.claude/rules/g
 
 ## Known deviations
 
+- Spring Session in MongoDB (database `gateway`, technical data only; DEC-020)
 - No caching layer and a single consumer (`web`, no internal/external profiles) — not needed in this project
 - Resource-level authorization is not done in the gateway for the Business pass-through routes — business-svc owns organization membership (`IOrganizationAccess`); see the pass-through exception in Rules
 
@@ -96,7 +97,7 @@ Gate passes (build plus static analysis); required tests exist (`.claude/rules/g
 - New or changed routes: `sub-specs/api-spec.md` per `.agent-os/playbooks/architecture/api-conventions.md`: route, verb, authorization rule (scopes and resource-level check), parameters with limits, every status code, and the downstream call(s) behind it
 - A few routes: a route table in `technical-spec.md` may replace `sub-specs/api-spec.md`
 - New downstream: `WebClient` bean, timeouts, circuit breaker, error mapping, configuration properties, and its contract recorded in `.agent-os/product/architecture.md`
-- Persistence requests: push back; data belongs to a downstream service (`.agent-os/playbooks/architecture/microservices.md`)
+- Persistence requests beyond the session store: push back; business data belongs to a downstream service (`.agent-os/playbooks/architecture/microservices.md`)
 - New or changed routes get `automation` API specs with tags (`@regression`, `@smoke` for the critical path, `401`/`403` checks)
 
 ## Common issues

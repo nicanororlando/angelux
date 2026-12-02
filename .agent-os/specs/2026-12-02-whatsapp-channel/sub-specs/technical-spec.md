@@ -80,7 +80,7 @@ Role defaults (`permissions.json`): `OWNER`/`ADMIN` read+write, `MEMBER` read+wr
 
 ## Existing Pattern Reuse
 
-- Searched `.agent-os`, `.github/instructions` for "whatsapp", "webhook", "conversation": only roadmap and enum mentions. Following spec 11 (public intake through the gateway, app-only token, `Modules/Inbox`) and spec 14 (outbox + app-only ingestion into ai-engine).
+- Searched `.agent-os`, the component `CLAUDE.md` files, and `.claude/rules` for "whatsapp", "webhook", "conversation": only roadmap and enum mentions. Following spec 11 (public intake through the gateway, app-only token, `Modules/Inbox`) and spec 14 (outbox + app-only ingestion into ai-engine).
 - **Abstraction:** Gmail (Stage 8) is the next channel, so the module is `Conversations` with a `channel` field and a channel adapter interface (`IChannelSender`); only WhatsApp is implemented.
 
 ## Security

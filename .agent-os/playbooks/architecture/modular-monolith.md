@@ -50,7 +50,7 @@ Unit tests per module, integration tests per module over HTTP with a real databa
 
 ## Instruction scoping
 
-One stack profile applies to the whole application. Module rules live in `core.instructions.md` (Architecture); module-specific notes go into `architecture.md`, not into new instruction files.
+One stack profile applies to the whole application. Module rules live in the root `CLAUDE.md` › Core rules (Architecture); module-specific notes go into `architecture.md`, not into new instruction files.
 
 ## Evolution
 

@@ -64,7 +64,7 @@ npx playwright test --project=guards   # local only: proves the read-only guards
 After the skeleton spec (`2026-11-27-infra-skeleton`):
 
 ```bash
-terraform fmt -check -recursive && tflint --recursive && terraform -chdir=envs/n2a init -backend=false && terraform -chdir=envs/n2a validate && trivy config --severity HIGH,CRITICAL --exit-code 1 .
+terraform fmt -check -recursive && tflint --recursive && terraform -chdir=envs/n2a init -backend=false && terraform -chdir=envs/n2a validate && terraform -chdir=envs/prod init -backend=false && terraform -chdir=envs/prod validate && trivy config --severity HIGH,CRITICAL --exit-code 1 .
 ```
 
 ### gateway (java-remote), from `apps/gateway`
@@ -110,7 +110,7 @@ Three environments (DEC-021); infrastructure starts at the lowest tiers and scal
 - Two areas, one app: the public site is for everyone; Angelux Business (`/business/*`) requires an Entra session (through the gateway) and organization membership. Public code never imports `src/business` (DEC-010, DEC-020)
 - Sign-up is invite-only until Stage 9; no payments, subscriptions, plans, or self-service sign-up before their ADR (DEC-009, DEC-020)
 - Every business record carries `organizationId`; authorization uses permissions per area (`{area}:read|write|delete`, DEC-026) through `can()` (web), `IOrganizationAccess` and policies (business-svc), and the verified `UserContext` (ai-engine). Metrics are computed on the server from records, never hard-coded (DEC-013, DEC-019)
-- AI agents act only with the signed-in user's identity and organization; each subagent has a closed tool list; destructive, financial, and external actions need human confirmation; limits and budgets per `security.md` §5. AI output is untrusted content (DEC-022)
+- AI agents act only with the signed-in user's identity and organization; each subagent has a closed tool list; destructive, financial, and external actions need human confirmation; external sends without per-message confirmation only under DEC-033 (owner-approved templates triggered by deterministic rules; never LLM-generated text); limits and budgets per `security.md` §5. AI output is untrusted content (DEC-022)
 - Angelux staff never have standing access to client data: they enter an organization only through a support session backed by the `OWNER`'s active grant, with sensitive endpoints denied by default (every organization endpoint declares its support access; DEC-025)
 - Money is `ARS`/`USD` with the day's blue-dollar rate stored on each record; dates are UTC on the wire and shown in the organization's time zone (DEC-017)
 - UI copy in Spanish (default, voseo) and English, light and dark themes; code, identifiers, enums, and data models always in English (DEC-018)
@@ -153,7 +153,7 @@ New or changed behavior gets tests first: success, error paths, edge cases. Cove
 ## Workflow
 
 - **Gate:** before every commit, run the gate of every component the change touches (Commands above). Never commit failing tests or lint/type errors; report failures that were already there
-- **Git:** one branch per spec (spec folder name without its date). Conventional Commits `{type}[({component})]: {description}`, one commit per completed parent task, pushed right after. Never force-push, rewrite history, or open PRs unless asked
+- **Git:** one branch per spec (spec folder name without its date). Conventional Commits `{type}[({component})]: {description}`, one commit per completed parent task, pushed right after. Never force-push or rewrite history unless asked; PRs follow DEC-031 (Project rules)
 - **Delivery:** only through the pipeline (`.agent-os/product/delivery.md`). Never deploy or change environment config or secrets by hand
 - **Instructions are code:** when a change adds or removes a component, command, data store, CI workflow, environment, or recurring issue, propose the update via `/agent-os:sync`. Never weaken a rule to make a change pass
 
@@ -161,6 +161,7 @@ New or changed behavior gets tests first: success, error paths, edge cases. Cove
 
 The main session (Opus) plans, decides, reviews, and commits. Delegate with the user-level agents:
 - `explorer` (Haiku): find and summarize code before planning
+- `architect` (Opus): design non-trivial features and write specs
 - `coder` (Sonnet): parent tasks marked `[coder]` in `tasks.md`, with a complete brief
 - Opus writes tasks marked `[opus]` (auth, authorization, money, migrations, agents and their tools, concurrency, cross-cutting changes) and any task the `coder` failed once
 

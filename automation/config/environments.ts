@@ -11,7 +11,7 @@ export interface Environment {
 
 export const environments: Record<EnvName, Omit<Environment, 'name'>> = {
   local: { web: 'http://localhost:5173', api: 'http://localhost:5173/api', readonly: false },
-  n2a: { web: `https://${app}n2a.io`, api: `https://${app}n2a.io/api`, readonly: false },
+  n2a: { web: `https://n2a.${app}.io`, api: `https://n2a.${app}.io/api`, readonly: false },
   prod: { web: `https://${app}.io`, api: `https://${app}.io/api`, readonly: true },
 }
 

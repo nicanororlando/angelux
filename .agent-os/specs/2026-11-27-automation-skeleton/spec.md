@@ -1,6 +1,6 @@
 # Spec: Automation Skeleton
 
-> Created: 2026-11-27 · Status: Planning · Order: 02 · Roadmap: Phase 0 - Skeleton: automation
+> Created: 2026-11-27 · Status: Implemented · Order: 02 · Roadmap: Stage 0 - Skeleton: automation
 
 ## Overview
 

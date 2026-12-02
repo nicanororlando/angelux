@@ -8,7 +8,7 @@ URLs come from `.agent-os/product/delivery.md`. API-only systems drop `web`.
 
 ```ts
 // config/environments.ts
-export type TargetEnv = 'local' | 'n2a' | 'n1' | 'prod';
+export type TargetEnv = 'local' | 'n2a' | 'prod';
 
 export interface Environment {
   web: string;

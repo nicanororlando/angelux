@@ -36,7 +36,7 @@ Frontend(s) → BFF / remote (auth, orchestration, mapping, resilience, no datab
 
 ## Instruction scoping
 
-Each component gets its stack profile activated with `applyTo` scoped to its folder, for example `services/orders-svc/**`. Rules that span components (contracts, events) stay in the core instructions and in `architecture.md`.
+Each component gets its stack profile activated with path-scoped `.claude/rules/` files (`paths:`) scoped to its folder, for example `services/orders-svc/**`. Rules that span components (contracts, events) stay in the root `CLAUDE.md` and in `architecture.md`.
 
 ## Evolution
 

@@ -16,7 +16,7 @@
 - **Bootstrap:** HCP organization and workspaces (remote execution, auto-apply off); `VERCEL_API_TOKEN` (team-scoped, sensitive workspace variable); `TF_API_TOKEN` in the GitHub environments `n2a`, `prod`.
 - **CI:** `infra-ci.yml` from `<agent-os plugin>/stacks/infra-terraform/ci.yml` with `cli_config_credentials_token: secrets.TF_API_TOKEN`; third-party actions pinned by SHA. Dependabot `terraform` for `/infra`.
 - **Open questions** (resolve in task 1):
-  1. Vercel plan: protecting all deployments on custom domains likely needs Pro
+  1. Vercel plan: Vercel Pro (DEC-027, `delivery.md`)
   2. Domains not bought yet → apply with `domain = null`
   3. HCP free tier without team tokens → a no-reviewer `infra-plan` environment for PR plans
   4. DNS at Vercel (`vercel_dns_record`) or at the registrar (documented records)

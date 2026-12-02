@@ -1,6 +1,6 @@
 # Playbook: Testing
 
-Read when planning a spec's tests, setting up a component's skeleton, or when a gate, coverage, contract, or performance check fails. The always-on rule is in `core.instructions.md` (Tests); each stack's `testing`/`definition-of-done` files say *how* in that stack.
+Read when planning a spec's tests, setting up a component's skeleton, or when a gate, coverage, contract, or performance check fails. The always-on rule is in the root `CLAUDE.md` › Core rules (Tests); each component's `CLAUDE.md` (Done section) and `.claude/rules/` say *how* in that stack.
 
 ## Layers and where they run
 

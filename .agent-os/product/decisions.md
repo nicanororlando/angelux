@@ -72,7 +72,7 @@ Content-first product, one team, no users or business data of its own; the only 
 
 ## 2026-11-27: Delivery and environments
 
-**ID:** DEC-004 · **Status:** Accepted, amended by DEC-021 (three environments: no n1) · **Category:** process
+**ID:** DEC-004 · **Status:** Accepted, amended by DEC-021 (three environments: no n1) and DEC-027 (n2a at `n2a.angelux.io`) · **Category:** process
 
 ### Decision
 
@@ -102,7 +102,7 @@ Follow `.agent-os/playbooks/security.md`: OWASP Top 10:2025 and ASVS 5.0 L2 as t
 
 ## 2026-11-27: Hosting and observability
 
-**ID:** DEC-006 · **Status:** Accepted, extended by DEC-024 (backend hosting on Azure) · **Category:** technical
+**ID:** DEC-006 · **Status:** Accepted, extended by DEC-024 (backend hosting on Azure), amended by DEC-021 (no n1 project) · **Category:** technical
 
 ### Decision
 
@@ -174,7 +174,7 @@ Source: `angelux-business.md` (product brief, part two). Angelux needs to manage
 
 ## 2026-11-27: Architecture: one web app with two areas, evolving to gateway + modular business service
 
-**ID:** DEC-010 · **Status:** Accepted, amended by DEC-016 (no mock phase; real backend first) and DEC-022 (ai-engine activated now) · **Category:** technical
+**ID:** DEC-010 · **Status:** Accepted, amended by DEC-016 (no mock phase; real backend first), DEC-020 (Entra), DEC-022 (ai-engine activated now), and DEC-024 (Azure) · **Category:** technical
 
 ### Decision
 
@@ -381,6 +381,8 @@ Supersedes DEC-012 (Cognito).
 
 local, **n2a** (pruebas: automatic on `main`, protected, noindex), and **prod** (approved promotion of the same artifacts). n1 is removed: performance tests and full evals run nightly on n2a. Reviewer: nicanororlando.
 
+2026-12-02: the owner confirmed no n1 for now; revisit when pilot customers start (Stage 10).
+
 ## 2026-11-29: AI agents: leader, subagents, providers, data
 
 **ID:** DEC-022 · **Status:** Accepted, amended by DEC-026 (mid-price leader with escalation, prompt caching, global AI cap) · **Category:** technical
@@ -577,7 +579,7 @@ The owner wants the app to get to know each user and add skills and context auto
 
 ### Decision
 
-When a spec's last parent task is pushed, the agent opens its PR, waits for CI and the automatic Copilot code review (repository ruleset, set up with branch protection in spec 05), runs `/code-review`, and fixes what they find. It may then merge the PR into `main` (merge commit) when every CI check is green, every task in the spec's `tasks.md` is checked, `/code-review` found no important findings, and nothing in the PR or spec is left for the developer (public-facing copy, security, money, personal data, open questions, instruction changes). Everything else is still merged by the developer. The agent never approves PRs, bypasses checks or protection, deletes branches, or promotes to prod: `promote.yml` keeps the developer's approval. Rule: `workflow.instructions.md` › Git.
+When a spec's last parent task is pushed, the agent opens its PR, waits for CI and the automatic Copilot code review (repository ruleset, set up with branch protection in spec 05), runs `/code-review`, and fixes what they find. It may then merge the PR into `main` (merge commit) when every CI check is green, every task in the spec's `tasks.md` is checked, `/code-review` found no important findings, and nothing in the PR or spec is left for the developer (public-facing copy, security, money, personal data, open questions, instruction changes). Everything else is still merged by the developer. The agent never approves PRs, bypasses checks or protection, deletes branches, or promotes to prod: `promote.yml` keeps the developer's approval. Rule: root `CLAUDE.md` › Project rules.
 
 ### Context
 

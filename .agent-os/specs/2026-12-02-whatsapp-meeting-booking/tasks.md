@@ -4,7 +4,7 @@
 
 - [ ] 1. Prepare architecture docs, contracts, and infrastructure `[opus]`
   - [ ] 1.1 Record the baseline: `terraform plan` for n2a shows no changes; the contract tests pass
-  - [ ] 1.2 `security.md` §5: the `EXTERNAL` row ("except approved templates, DEC-033") and the public booking threat row; `mission-lite.md`: the confirmation sentence; `architecture.md`: the Scheduling module, Google as a business-svc downstream, the tokens vault, the public booking path
+  - [ ] 1.2 `security.md`: the public booking threat row (the `EXTERNAL` row, `mission-lite.md`, and `mission.md` were already updated by the instructions sync); `architecture.md` (the Channels line was already aligned with DEC-032 and DEC-033 by the sync): the Scheduling module, Google as a business-svc downstream, the tokens vault, the public booking path
   - [ ] 1.3 `delivery.md` and `.env.example`: the Google developer actions, variables, secrets (names only), and `features.booking`
   - [ ] 1.4 `packages/contracts`: OpenAPI for the public booking routes, scheduling, auto-reply, the Google integration, meetings, the booking link, and the additive `ref` in `POST /api/v1/contact`; `permissions.json` area `meetings` with `configure`
   - [ ] 1.5 infra: Key Vault `kv-angelux-tokens-{env}` with Secrets Officer for the business-svc identity only, `Google__ClientSecret`, variables, egress `oauth2.googleapis.com` and `www.googleapis.com`, app role `Bookings.Write`; plan summary for n2a and prod with the rollback

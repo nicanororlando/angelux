@@ -46,7 +46,7 @@ Projects follow what the system has: `ui-desktop` + `ui-mobile`, `security`, and
 
 ## Environments
 
-- `config/environments.ts` holds the web and API URL of each environment, copied from `.agent-os/product/delivery.md`; `readonly` is true only for prod. `n1` entries exist only in standard mode
+- `config/environments.ts` holds the web and API URL of each environment, copied from `.agent-os/product/delivery.md`; `readonly` is true only for prod. There is no `n1` (DEC-021)
 - `playwright.config.ts` resolves `TARGET_ENV` (failing on unknown values), sets `baseURL` per project, `retries: 2` in CI only, and `trace: 'on-first-retry'` (`'off'` while `EDGE_ACCESS_TOKEN` is set)
 - `BASE_URL` overrides web and API for a per-PR preview deployment (for example a Vercel preview); it is ignored and rejected when `TARGET_ENV=prod`, and `readonly` always comes from `TARGET_ENV`, never from the URL
 - When `EDGE_ACCESS_HEADER` and `EDGE_ACCESS_TOKEN` are set (n2a, previews), the secret never leaves the target origin: API calls go through the origin-checked `apiClient` (adds the header, `maxRedirects: 0`), and browsers get Vercel's host-scoped bypass cookie (obtained once with `x-vercel-set-bypass-cookie`). Never use `extraHTTPHeaders` or `route.continue({ headers })` for it: both follow absolute URLs and redirects to third parties. Guard tests cover other origins and cross-origin redirects. Set the header name to the platform's bypass header (for example `x-vercel-protection-bypass`)
@@ -60,7 +60,7 @@ Every test has at least one tag: `test('...', { tag: ['@smoke', '@readonly'] }, 
 | Tag           | Meaning                                                                                       |
 | ------------- | --------------------------------------------------------------------------------------------- |
 | `@smoke`      | Critical path, fast; runs everywhere (in prod only if also `@readonly`)                       |
-| `@regression` | Full functional coverage; local, n2a, n1 (standard mode)                                      |
+| `@regression` | Full functional coverage; local and n2a                                                       |
 | `@readonly`   | No writes of business data; the only tests allowed in prod                                    |
 | `@security`   | Header and cookie baseline; always tagged `@smoke @security @readonly`, so it runs everywhere |
 
@@ -100,7 +100,6 @@ Gate passes; new or changed specs pass with `TARGET_ENV=local` against the runni
 - Extra project `guards` (local only) and `explore/crawl.ts` (nightly exploratory run, `ai-explore.yml`) — guard proof and AI exploration are not in the profile
 - Edge-access secret goes through `apiClient` and a Vercel bypass cookie, never `extraHTTPHeaders` — a header would leak to third parties on redirects
 - k6 runs nightly on n2a; there is no n1 (DEC-021)
-- `config/environments.ts` still has `angeluxn2a.io` and `angelux.io`; the recorded URLs are `n2a.angelux.io` and `angelux.io` (DEC-027) — update the config to match `delivery.md`
 
 ## Spec & task requirements
 

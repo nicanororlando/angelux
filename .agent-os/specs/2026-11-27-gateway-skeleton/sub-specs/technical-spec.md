@@ -1,6 +1,6 @@
 # Technical Spec: Gateway Skeleton
 
-Follow `<agent-os plugin>/stacks/java-remote/profile.md` › Skeleton and the `gateway.*` instructions (no cache, single consumer). Security: `security.md` §1. **Project deviation (DEC-020):** the gateway stores sessions (MongoDB `gateway`, technical data only) and acts as an OAuth2 **client**, not only a resource server.
+Follow `<agent-os plugin>/stacks/java-remote/profile.md` › Skeleton and `apps/gateway/CLAUDE.md` and `.claude/rules/gateway-*.md` (no cache, single consumer). Security: `security.md` §1. **Project deviation (DEC-020):** the gateway stores sessions (MongoDB `gateway`, technical data only) and acts as an OAuth2 **client**, not only a resource server.
 
 ## Authentication
 

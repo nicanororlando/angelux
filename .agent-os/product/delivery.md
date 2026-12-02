@@ -1,6 +1,6 @@
 # Delivery
 
-> App slug: angelux · Pipelines: `deploy.yml` (n2a), `promote.yml` (prod) · Decided: DEC-004, DEC-006, DEC-014, DEC-021, DEC-027
+> App slug: angelux · Pipelines: `deploy.yml` (n2a), `promote.yml` (prod) · Decided: DEC-004, DEC-006, DEC-021, DEC-024, DEC-027
 > Domains are provisional until bought (DEC-008): only `angelux.io` is bought; n2a is the subdomain `n2a.angelux.io` (DEC-027).
 
 | Env | Web | API | Hosting | Access | Promotion |

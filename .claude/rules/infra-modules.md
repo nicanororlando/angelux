@@ -13,6 +13,6 @@ paths:
 - Resource-generated secrets (Vercel bypass, Entra client secrets, Atlas passwords, `random_password` origin token) are allowed in HCP Terraform state only: expose them as `sensitive` outputs or write them to Key Vault
 - Data-store modules: private networking, encryption at rest, backup retention, and `prevent_destroy` or deletion protection driven by a variable that is on in prod
 - Compute modules take `min_replicas` and `size` as variables so n2a can scale to zero and run on the smallest tier
-- Database modules default to PostgreSQL and the lowest tier; larger tiers come from `envs/{env}` variables
+- Database modules default to MongoDB Atlas (DEC-022, DEC-024) and the lowest tier; larger tiers come from `envs/{env}` variables
 - Run `terraform fmt -recursive`, `tflint --recursive`, and `trivy config` before pushing; add a `moved` block when renaming or restructuring so the plan shows no destroy
 - Examples: `.agent-os/stacks/infra/patterns.md`

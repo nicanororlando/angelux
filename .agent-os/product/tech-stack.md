@@ -31,7 +31,7 @@ Terraform: `vercel/vercel`, `azurerm` + `azuread`/`azapi` (Container Apps, ACR, 
 
 ## Project
 
-- **Hosting:** Vercel (web) + Azure (backends, AI) + MongoDB Atlas on Azure, same region (DEC-014)
+- **Hosting:** Vercel (web) + Azure (backends, AI) + MongoDB Atlas on Azure, same region (DEC-024)
 - **Environments:** local, n2a (pruebas), prod (DEC-021)
 - **Observability:** Grafana Cloud (Faro, synthetic checks, OTLP) + Vercel Speed Insights; AI usage and cost metrics per organization
 - **CI:** GitHub Actions per component + `security.yml`, `deploy.yml`, `promote.yml`, `automation.yml`, `ai-explore.yml`; Dependabot

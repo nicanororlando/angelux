@@ -4,8 +4,9 @@
 
 - **`vercel.json`:**
   - headers for every path: HSTS, `nosniff`, `strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, COOP `same-origin`, `X-Frame-Options: DENY`
-  - CSP `default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' {faro-origin}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`
-  - `X-Robots-Tag: noindex, nofollow` on every host **missing** `angelux.io`
+  - CSP `default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' {faro-origin}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`
+  - `X-Robots-Tag: noindex, nofollow` on every host other than exactly `angelux.io` (a Vercel `missing` host condition with an anchored match, e.g. `^angelux\.io$`; `n2a.angelux.io` contains the string `angelux.io`, so an unanchored match would leave n2a indexable); the header test asserts `noindex` on `n2a.angelux.io`
+  - Fonts are self-hosted by `2026-12-02-public-site-polish`, which runs before this spec; if it has not shipped when this spec runs, stop and ask
   - SPA fallback to `/index.html` excluding `/api/`, `/assets/`, `/version.json`, `/config.json`
 - **`/version.json`:** a Vite plugin emits `{ "version": process.env.VERSION ?? "local" }`.
 - **Runtime config** (`src/app/runtimeConfig.ts` + `src/app/configDefaults.ts`):
@@ -53,7 +54,6 @@
 - XSS → `script-src 'self'`.
 - Clickjacking → `frame-ancestors`.
 - Indexing of n2a → noindex + protection.
-- **Accepted risk (ADR):** Google Fonts origins until Phase 4 self-hosts them.
 
 ## Open questions (task 1)
 

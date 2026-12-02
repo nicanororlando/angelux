@@ -1,6 +1,6 @@
 # Spec: Web Skeleton
 
-> Created: 2026-11-27 · Status: Planning · Order: 01 · Roadmap: Phase 0 - Skeleton: web
+> Created: 2026-11-27 · Status: Implemented · Order: 01 · Roadmap: Stage 0 - Skeleton: web
 
 ## Overview
 

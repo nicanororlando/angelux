@@ -58,37 +58,34 @@ module "budget" {
 # envs/n2a/n2a.auto.tfvars (no secrets)
 env              = "n2a"
 api_min_replicas = 0
-db_sku_name      = "B_Standard_B1ms"
+db_tier          = "flex"        # prod: "M10"
 monthly_budget   = 50
 ```
 
-## PostgreSQL Flexible Server (Burstable, private)
+## MongoDB Atlas cluster (one project per environment)
 
 ```hcl
-resource "azurerm_postgresql_flexible_server" "this" {
-  name                          = "${var.app}-${var.env}-pg"
-  resource_group_name           = var.resource_group_name
-  location                      = var.region
-  version                       = "16"
-  sku_name                      = var.db_sku_name # lowest tier: B_Standard_B1ms
-  storage_mb                    = var.db_storage_mb
-  backup_retention_days         = var.backup_retention_days
-  public_network_access_enabled = false
-  delegated_subnet_id           = var.db_subnet_id
-  private_dns_zone_id           = var.private_dns_zone_id
-  authentication {
-    active_directory_auth_enabled = true
-    password_auth_enabled         = false
-  }
-  tags = var.tags
+resource "mongodbatlas_advanced_cluster" "this" {
+  project_id                     = var.atlas_project_id
+  name                           = "${var.app}-${var.env}"
+  cluster_type                   = "REPLICASET"
+  termination_protection_enabled = var.db_deletion_protection # true in prod
 
-  lifecycle {
-    prevent_destroy = false # set true in prod through a wrapper module or a policy check
-  }
+  replication_specs = [{
+    region_configs = [{
+      provider_name = "AZURE"
+      region_name   = var.atlas_region # same region as the Container Apps
+      priority      = 7
+      electable_specs = {
+        instance_size = var.db_instance_size # prod: M10, autoscaling up to M30 (DEC-027)
+        node_count    = 3
+      }
+    }]
+  }]
 }
 ```
 
-Alternatives per `.agent-os/playbooks/data.md`: RDS or Aurora Serverless v2 (`aws_rds_cluster` with `serverlessv2_scaling_configuration`, min capacity at the lowest value), or Neon through its Terraform provider (one project per environment, branches for previews).
+n2a runs on the Flex tier (`mongodbatlas_flex_cluster`). Access is by private endpoint or an IP allowlist from `envs/{env}` variables; application users are created per environment with the least privilege and their passwords never appear in code (`## Secret container`).
 
 ## Secret container (no value)
 

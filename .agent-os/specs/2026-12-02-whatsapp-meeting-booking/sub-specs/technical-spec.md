@@ -180,7 +180,7 @@ Public routes are served by the gateway, which calls business-svc with the app-o
 
 ## Existing Pattern Reuse
 
-- **Precedent:** I searched `.agent-os` and `.github/instructions` for "calendar", "booking", "reserva", "agendar", and "meet" and found nothing. This spec follows:
+- **Precedent:** I searched `.agent-os`, the component `CLAUDE.md` files, and `.claude/rules` for "calendar", "booking", "reserva", "agendar", and "meet" and found nothing. This spec follows:
   - spec 11 for public routes (gateway, Turnstile, rate limits, app-only token);
   - spec 25 for the outbox sender;
   - DEC-028 for Key Vault tokens.
@@ -246,11 +246,8 @@ Public routes are served by the gateway, which calls business-svc with the app-o
 
 ### Before implementation
 
-- ADR **DEC-033** "Automatic replies with approved templates and meeting booking" (draft below).
-- `security.md` §5:
-  - the `EXTERNAL` row adds "except approved templates (DEC-033)";
-  - a new row in the threat table for public booking.
-- `mission-lite.md`: "keeps a human confirmation before any agent acts outside the app" becomes "...except replies whose text the owner approved in advance".
+- ADR **DEC-033** "Automatic replies with approved templates and meeting booking" (accepted in `decisions.md`).
+- `security.md` §5: the `EXTERNAL` row, `mission.md`, and `mission-lite.md` were already updated by the instructions sync; add a new row in the threat table for public booking.
 - `architecture.md`: the Scheduling module, Google as a downstream of business-svc, the tokens vault, and the public booking path.
 
 ### After implementation

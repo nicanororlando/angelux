@@ -89,14 +89,13 @@ graph.add_edge("generate", END)
 answer_graph = graph.compile(checkpointer=checkpointer)
 ```
 
-The Postgres checkpointer (`langgraph-checkpoint-postgres`) is opened once at startup; `setup()` creates its tables:
+The MongoDB checkpointer (`langgraph-checkpoint-mongodb`, database `ai`; DEC-022) is opened once at startup:
 
 ```python
 # main.py lifespan
-from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+from langgraph.checkpoint.mongodb.aio import AsyncMongoDBSaver
 
-async with AsyncPostgresSaver.from_conn_string(settings.database_url) as checkpointer:
-    await checkpointer.setup()
+async with AsyncMongoDBSaver.from_conn_string(settings.mongodb_uri, db_name="ai") as checkpointer:
     app.state.answer_graph = graph.compile(checkpointer=checkpointer)
     yield
 ```
@@ -145,20 +144,24 @@ result = await agent.ainvoke(Command(resume={"approved": True}), config=config)
 ## Retrieval
 
 ```python
-# retrieval/retriever.py: tenant and ACL filters live in the SQL, never after the fact
-SEARCH = """
-SELECT chunk_id, doc_id, text, 1 - (embedding <=> %(q)s) AS score
-FROM chunks
-WHERE tenant_id = %(tenant)s AND acl && %(groups)s
-ORDER BY embedding <=> %(q)s
-LIMIT %(k)s
-"""
+# retrieval/retriever.py: organization and ACL filters live in the vector query, never after the fact
+PIPELINE = [
+    {"$vectorSearch": {
+        "index": "chunks_vector",
+        "path": "embedding",
+        "queryVector": query_vector,
+        "numCandidates": k * 20,
+        "limit": k,
+        "filter": {"organizationId": organization_id, "acl": {"$in": groups}},
+    }},
+    {"$project": {"chunk_id": 1, "doc_id": 1, "text": 1, "score": {"$meta": "vectorSearchScore"}}},
+]
 ```
 
 ```python
 # retrieval/ingest.py: idempotent upsert with stable ids
 chunk_id = f"{doc_id}:{version}:{position}"
-# INSERT ... ON CONFLICT (chunk_id) DO UPDATE SET text = EXCLUDED.text, embedding = EXCLUDED.embedding, updated_at = now()
+# collection.update_one({"_id": chunk_id}, {"$set": {"text": text, "embedding": embedding, "updatedAt": now}}, upsert=True)
 ```
 
 ## Tests
@@ -203,8 +206,8 @@ async def test_refund_requires_approval():
 ```
 
 ```python
-# tests/retrieval: cross-tenant probe against the pgvector Testcontainer
-async def test_other_tenant_gets_nothing(pg_with_chunks):
+# tests/retrieval: cross-tenant probe against the MongoDB Testcontainer (Atlas Vector Search fake or local Atlas)
+async def test_other_tenant_gets_nothing(mongo_with_chunks):
     assert await retriever.search("secret plan", tenant="tenant-b", acl=["all"], k=6) == []
 ```
 
