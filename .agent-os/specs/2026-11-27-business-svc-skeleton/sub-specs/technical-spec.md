@@ -1,6 +1,6 @@
 # Technical Spec: Business Service Skeleton
 
-Follow `<agent-os plugin>/stacks/net-services/profile.md` › Skeleton and the `business-svc.*` instructions (no Redis, no outbound HTTP yet). Security: `.agent-os/product/security.md` §1-2.
+Follow `<agent-os plugin>/stacks/net-services/profile.md` › Skeleton and `services/business-svc/CLAUDE.md` and `.claude/rules/business-svc-*.md` (no Redis, no outbound HTTP yet). Security: `.agent-os/product/security.md` §1-2.
 
 ## Structure
 

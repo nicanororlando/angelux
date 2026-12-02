@@ -1,4 +1,4 @@
-// k6 load script: BASE_URL=https://angeluxn2a.io k6 run perf/home.js
+// k6 load script: BASE_URL=https://n2a.angelux.io k6 run perf/home.js
 // Optional EDGE_ACCESS_HEADER/EDGE_ACCESS_TOKEN are sent on every request (they never leave BASE_URL).
 import http from 'k6/http'
 import { check } from 'k6'

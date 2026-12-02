@@ -1,6 +1,6 @@
 # Playbook: Security
 
-Read when a spec touches authentication, authorization, personal data, input handling, files, external calls, payments, secrets, dependencies, CI, or infrastructure; when running `security-review`; and before setting up the security CI. Always-on essentials are in `core.instructions.md`.
+Read when a spec touches authentication, authorization, personal data, input handling, files, external calls, payments, secrets, dependencies, CI, or infrastructure; when running `security-review`; and before setting up the security CI. Always-on essentials are in the root `CLAUDE.md` › Core rules.
 
 **Baselines:** OWASP Top 10:2025 · OWASP API Security Top 10:2023 · OWASP ASVS 5.0 Level 2 (target) · OWASP Top 10 for LLM Applications 2026 and for Agentic Applications 2026 (AI components) · OWASP Cheat Sheet Series for implementation detail.
 

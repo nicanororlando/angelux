@@ -1,6 +1,6 @@
 # Spec: Public Sections
 
-> Created: 2026-11-29 · Status: Planning · Order: 10 · Roadmap: Stage 1 - Public site
+> Created: 2026-11-29 · Status: Implemented · Order: 10 · Roadmap: Stage 1 - Public site
 
 ## Overview
 

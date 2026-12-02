@@ -1,6 +1,6 @@
 # Technical Spec: AI Engine Skeleton
 
-Follow `<agent-os plugin>/stacks/ai-python-langgraph/profile.md` › Skeleton and `ai-engine.*` instructions (project specifics: MongoDB instead of Postgres). **Rules, limits, tool classes: `.agent-os/product/security.md` §5 (normative).**
+Follow `<agent-os plugin>/stacks/ai-python-langgraph/profile.md` › Skeleton and `services/ai-engine/CLAUDE.md` and `.claude/rules/ai-engine-*.md` (project specifics: MongoDB instead of Postgres). **Rules, limits, tool classes: `.agent-os/product/security.md` §5 (normative).**
 
 ## Service
 

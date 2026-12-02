@@ -13,12 +13,14 @@ Run `/agent-os:execute .agent-os/specs/{folder}` in this order. Opus orchestrate
 | 03 | `2026-11-27-security-ci` | 0 |
 | — | *(developer action)* Domains | 0 |
 | 04 | `2026-11-27-infra-skeleton` | 0 |
+| 04b | `2026-12-02-public-site-polish` | 1 Public site (web only, no dependencies; self-hosts fonts so the CSP needs no Google origins; before 05) |
 | 05 | `2026-11-27-delivery-pipeline` | 0 |
 | 06 | `2026-11-27-business-svc-skeleton` | 1 Technical base |
 | 07 | `2026-11-27-gateway-skeleton` | 1 |
 | 08 | `2026-11-29-platform-infra-azure` | 1 |
 | 09 | `2026-11-29-business-foundation` | 1 |
 | 10 | `2026-11-29-public-sections` | 1 Public site |
+| 10b | `2026-12-01-hero-whatsapp` | 1 Public site (done) |
 | 11 | `2026-11-29-public-contact` | 1 Public site |
 | 12 | `2026-11-29-ai-engine-skeleton` | 2 Notes & ideas |
 | 13 | `2026-11-29-notes-ideas` | 2 |
@@ -59,7 +61,7 @@ Run `/agent-os:execute .agent-os/specs/{folder}` in this order. Opus orchestrate
 - [x] Public sections: hero, services, how we work, use cases, about + FAQ (spec 10) `M`
 - [x] Public hero guided WhatsApp form (`2026-12-01-hero-whatsapp`) `S`
 - [ ] Public contact end to end: Turnstile, inbox (spec 11) `M`
-- [ ] Public site polish (roadmap only): motion, SEO, performance, accessibility audit, privacy notice and terms `M`
+- [ ] Public site polish (`2026-12-02-public-site-polish`): motion, SEO, performance, accessibility audit, privacy notice and terms `M`
 
 ## Stage 2: Notes & ideas
 

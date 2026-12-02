@@ -6,7 +6,7 @@ Read when building a component's skeleton, adding an endpoint, job, or integrati
 
 | Signal | Standard |
 |---|---|
-| **Logs** | Structured JSON to stdout; fields `timestamp` (UTC ISO 8601), `level`, `service`, `version`, `env`, `traceId`, `spanId`, `message`, plus labeled values. No personal data, tokens, or bodies (`core.instructions.md`) |
+| **Logs** | Structured JSON to stdout; fields `timestamp` (UTC ISO 8601), `level`, `service`, `version`, `env`, `traceId`, `spanId`, `message`, plus labeled values. No personal data, tokens, or bodies (root `CLAUDE.md` › Core rules) |
 | **Traces** | W3C `traceparent` propagated edge → web → BFF → services → DB/broker/LLM. Spans for every inbound request, outbound call, query, message, and LLM/tool call. `X-Correlation-Id` is kept and also set as a span attribute |
 | **Metrics** | RED per endpoint (request rate, error rate, duration histogram), resource saturation, queue depth/lag, and business KPIs named in `mission.md`. AI components add tokens, cost, and eval scores (`ai.md`) |
 | **Frontend (RUM)** | Core Web Vitals and unhandled JS errors, with consent when required; no personal data in URLs or payloads |

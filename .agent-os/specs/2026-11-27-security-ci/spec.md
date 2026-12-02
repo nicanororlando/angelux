@@ -1,6 +1,6 @@
 # Spec: Security CI
 
-> Created: 2026-11-27 · Status: Planning · Order: 03 · Roadmap: Phase 0 - Security CI
+> Created: 2026-11-27 · Status: Planning · Order: 03 · Roadmap: Stage 0 - Security CI
 
 ## Overview
 

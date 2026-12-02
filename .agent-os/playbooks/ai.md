@@ -40,7 +40,7 @@ Start with one model call; add retrieval, tools, or agents only when evals show 
 - Metrics: retrieval **recall@k / MRR**, answer **faithfulness** (grounded in context), **answer relevance/correctness**, refusal correctness, format validity, latency, tokens, and cost per request
 - Thresholds live in `evals/thresholds.yaml`; the eval job fails below them
 - Deterministic unit tests use a **fake model** (no network) for graph logic, tools, parsing, and guards; evals use the real model
-- Eval runs: on PRs that touch `prompts/`, `graph/`, `retrieval/`, or model config (small set); nightly on n1, or n2a in solo/lean mode (full set); results traced and stored for comparison
+- Eval runs: on PRs that touch `prompts/`, `graph/`, `retrieval/`, or model config (small set); nightly on n2a (full set); results traced and stored for comparison
 - LLM-as-judge is allowed for faithfulness/relevance with a pinned judge model and spot-checked by humans
 
 ## Cost, latency, and token budgets (runtime)
@@ -74,7 +74,7 @@ Start with one model call; add retrieval, tools, or agents only when evals show 
 
 ## Delivery
 
-- Model ids, temperature, and limits are environment configuration; changing them follows the same promotion (n2a → n1 → prod) with evals passing on n1 (n2a in solo/lean mode)
+- Model ids, temperature, and limits are environment configuration; changing them follows the same promotion (n2a → prod) with evals passing on n2a
 - Provider keys live in the secret store per environment; prefer providers with zero data retention / no training on inputs (record in DEC)
 - Tracing of prompts/completions: LangSmith or Langfuse (self-hosted when data must stay in-house), with PII redaction before export
 - Automation: `@smoke @readonly` question with a known answer in every environment (bounded tokens)
