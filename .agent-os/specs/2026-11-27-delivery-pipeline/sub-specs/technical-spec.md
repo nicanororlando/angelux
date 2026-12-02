@@ -64,3 +64,7 @@
 
 - **Before:** ADR "CSP for the static site" (next DEC number).
 - **After:** `delivery.md` (artifact, durations, ids, dashboards); `web.overview` (`vercel.json`, runtime config); the roadmap.
+
+## Follow-up from `2026-12-01-hero-whatsapp`
+
+- With Faro, add a `trackEvent` API to `src/lib/telemetry.ts` for the guided form's steps and the WhatsApp link clicks, with no personal data (never the name, note, or message).

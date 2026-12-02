@@ -49,3 +49,8 @@ Security: `security.md` §1 (bots, injection). Contract: `api-conventions.md`.
 
 - **Before:** ADR "Turnstile on the contact form" (next DEC).
 - **After:** `web.overview` (service result convention), `gateway.overview` (public intake, app-token cache), `delivery.md`, the roadmap.
+
+## Later changes
+
+- `2026-12-01-hero-whatsapp`: WhatsApp is a live link (not "Próximamente"). `components/sections/contact/ContactChannels.tsx` already renders the live channels in the contact section; extend it.
+- The privacy notice must say that the guided form stores nothing and that WhatsApp (Meta) processes what the visitor sends.

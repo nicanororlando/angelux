@@ -95,3 +95,9 @@
 
 - **WhatsApp number:** `5493435074655` (developer, 2026-12-01).
 - **Options and copy:** the table above, from the prototype the developer approved on 2026-12-01; English copy is confirmed during implementation review.
+
+## Implementation notes
+
+- `site.primaryCta` is unchanged because the header and mobile menu also use it; the hero label is `inquiry.openLabel`.
+- The reducer also has an `edit` action for the optional name and note.
+- The automation skeleton was already built, so `automation/ui/hero-inquiry.spec.ts` (`@smoke @readonly`) is written, not only listed.

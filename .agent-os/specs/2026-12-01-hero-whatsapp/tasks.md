@@ -25,9 +25,9 @@
   - [x] 4.2 Check 360, 390, 1440, and 1920px in light and dark, with touch emulation and the keyboard
   - [x] 4.3 Verify the web gate passes
 
-- [ ] 5. Update instructions with measured facts
-  - [ ] 5.1 Record the baseline: test counts and durations from the gate
-  - [ ] 5.2 Roadmap: add and check "Public hero guided WhatsApp form" (Stage 1, after spec 10)
-  - [ ] 5.3 Specs 10, 11, and 05: the notes listed in the technical spec's Instruction Impact, and `automation/ui/hero-inquiry.spec.ts` (`@smoke`) for the automation skeleton
-  - [ ] 5.4 `web.overview.instructions.md`: measured test counts
-  - [ ] 5.5 Verify the docs match the code
+- [x] 5. Update instructions with measured facts
+  - [x] 5.1 Record the baseline: test counts and durations from the gate
+  - [x] 5.2 Roadmap: add and check "Public hero guided WhatsApp form" (Stage 1, after spec 10)
+  - [x] 5.3 Specs 10, 11, and 05: the notes listed in the technical spec's Instruction Impact, and `automation/ui/hero-inquiry.spec.ts` (`@smoke`) for the automation skeleton
+  - [x] 5.4 `web.overview.instructions.md`: measured test counts
+  - [x] 5.5 Verify the docs match the code
