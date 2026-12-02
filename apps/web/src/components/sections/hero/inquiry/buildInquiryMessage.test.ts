@@ -50,6 +50,11 @@ describe('buildInquiryMessage', () => {
     expect(result[0]).toBe('Hola Angelux.')
   })
 
+  it('never cuts an emoji in half, which would break the link', () => {
+    const [greeting] = lines({ name: `${'n'.repeat(59)}🚀` })
+    expect(greeting).toBe(`Hola Angelux, soy ${'n'.repeat(59)}.`)
+  })
+
   it('bounds the name and note, and keeps replacement patterns literal', () => {
     expect(lines({ name: '$&{need}' })[0]).toBe('Hola Angelux, soy $&{need}.')
     expect(lines({ note: 'x'.repeat(500) })[3]).toHaveLength(280)

@@ -4,7 +4,7 @@ import { expect, test } from '../fixtures/test.ts'
 test.describe('hero inquiry', () => {
   test(
     'opens from the hero and ends in a WhatsApp link',
-    { tag: ['@smoke', '@readonly'] },
+    { tag: ['@smoke', '@regression', '@readonly'] },
     async ({ page }) => {
       await page.goto('/')
       await page.getByRole('button', { name: 'Contanos qué necesitás' }).click()

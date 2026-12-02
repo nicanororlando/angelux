@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
@@ -77,6 +77,16 @@ describe('InquiryDialog', () => {
       expect.stringContaining(inquiry.detailsError),
     )
     expect(heading(inquiry.needs[0]!.question!)).toBeInTheDocument()
+  })
+
+  it('does not let the second click of a double click answer the next question', async () => {
+    const { user, inquiry } = await openForm()
+    await user.click(screen.getByRole('button', { name: inquiry.needs.at(-1)!.label }))
+    await user.click(screen.getByRole('button', { name: inquiry.sizes[0]!.label }))
+    fireEvent.click(screen.getByRole('button', { name: inquiry.timelines[0]!.label }), {
+      detail: 2,
+    })
+    expect(heading(inquiry.timelineQuestion)).toBeInTheDocument()
   })
 
   it('offers the direct WhatsApp link on the first step', async () => {

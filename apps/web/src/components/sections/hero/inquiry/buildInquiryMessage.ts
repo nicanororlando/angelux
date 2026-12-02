@@ -6,7 +6,13 @@ import {
 import type { InquiryCopy, InquiryOption } from '@/data/types'
 
 const clean = (value: string, maxLength: number) =>
-  value.replace(/\s+/g, ' ').trim().slice(0, maxLength).trim()
+  value
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLength)
+    // A cut inside an emoji leaves half of it, which `encodeURIComponent` rejects.
+    .replace(/[\uD800-\uDBFF]$/, '')
+    .trim()
 
 // A replacer function keeps `$&` and friends in user input literal.
 const fill = (template: string, token: string, value: string) =>

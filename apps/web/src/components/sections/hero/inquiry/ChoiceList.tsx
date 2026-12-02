@@ -28,7 +28,8 @@ export function ChoiceList<Option extends InquiryOption>({
             <button
               type="button"
               aria-pressed={option.id === selected}
-              onClick={() => onSelect(option.id)}
+              // The second click of a double click would land on the next step.
+              onClick={(event) => event.detail <= 1 && onSelect(option.id)}
               className={cn(
                 optionCardClasses,
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:border-primary aria-pressed:bg-primary-soft',
