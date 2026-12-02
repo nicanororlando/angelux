@@ -12,6 +12,7 @@ One Vercel project for the Angelux web app, named `angelux-{env}`. Vercel projec
 Outputs: `project_id`, `url`, `automation_bypass_secret` (sensitive).
 
 - No Git integration: the pipeline deploys.
+- The roots load this module from `../../modules`, so each HCP workspace needs its Terraform Working Directory set to `infra/envs/{env}`; otherwise a remote run does not upload the module.
 - The bypass secret lives in HCP Terraform state. Rotate it by replacing `module.web_project.vercel_project_protection_bypass.automation[0]`.
 - DNS records for a custom domain are not managed here.
 - `url` assumes the `angelux-{env}.vercel.app` alias is free.
