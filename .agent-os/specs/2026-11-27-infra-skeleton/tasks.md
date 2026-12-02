@@ -1,6 +1,6 @@
 # Tasks: Infra Skeleton (Order 04)
 
-- [ ] 1. Prepare: resolve the open questions with the developer, add the known deviation to `infra.overview`, verify links `[opus]`
+- [ ] 1. Prepare: resolve the open questions with the developer, add the known deviation to `infra/CLAUDE.md`, verify links `[opus]`
 - [ ] 2. Module & roots (offline) `[coder]`
   - [ ] 2.1 Write `modules/web-project/tests/*.tftest.hcl` (mocked provider): protection and bypass only when `protected`; no Git integration; variable validations
   - [ ] 2.2 Implement the module and `envs/{n2a,prod}`

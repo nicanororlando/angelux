@@ -57,4 +57,4 @@ Rules: `security.md` §5. Framework: spec 12. Boards and notes: spec 13.
 ## Notes
 
 - **Automation:** `api/ideas.spec.ts` (`@regression` on n2a: text utterance → ops applied; undo).
-- **Instruction impact (after):** `ai-engine.overview` (the subagent pattern as built), `security.md` (if limits change), the roadmap.
+- **Instruction impact (after):** `services/ai-engine/CLAUDE.md` (the subagent pattern as built), `security.md` (if limits change), the roadmap.

@@ -74,4 +74,4 @@ Follow `<agent-os plugin>/stacks/ai-python-langgraph/profile.md` › Skeleton an
 
 ## Instruction impact (after)
 
-`ai-engine.overview` (commands, durations, tiers), `CLAUDE.md` (component, commands), `delivery.md` (variables), the roadmap.
+`services/ai-engine/CLAUDE.md` (commands, durations, tiers), `CLAUDE.md` (component, commands), `delivery.md` (variables), the roadmap.

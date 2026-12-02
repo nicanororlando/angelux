@@ -90,4 +90,4 @@ A code catalog `Templates/*.json`: `GENERIC`, `SERVICES_B2B`, `AGENCY`, `RETAIL_
 
 ## Instruction impact (after)
 
-`business-svc.overview` (durations, modules, auth rules); the `CLAUDE.md` commands; the roadmap.
+`services/business-svc/CLAUDE.md` (durations, modules, auth rules); the `CLAUDE.md` commands; the roadmap.

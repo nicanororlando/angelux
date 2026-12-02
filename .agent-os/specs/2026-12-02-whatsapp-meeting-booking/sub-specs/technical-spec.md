@@ -41,7 +41,7 @@ Builds on spec 25 (`Modules/Conversations`, the outbox sender, the WhatsApp suba
   - `templates { es, en }`, each ≤ 1,024 characters, plain text;
   - `matchPatterns`, `version`, `approvedBy`, `approvedAt`.
 
-  Saving a new text is the approval (DEC-032). Defaults shipped in `src/data`: es "¡Hola {firstName}! Gracias por escribirnos. Nos encantaría conocerte y entender qué necesitás. Elegí el horario que te quede mejor para una videollamada de 30 minutos por Google Meet:"; en equivalent.
+  Saving a new text is the approval (DEC-033). Defaults shipped in `src/data`: es "¡Hola {firstName}! Gracias por escribirnos. Nos encantaría conocerte y entender qué necesitás. Elegí el horario que te quede mejor para una videollamada de 30 minutos por Google Meet:"; en equivalent.
 
 ### 3. Scheduling module (business-svc `Modules/Scheduling`, permission area `meetings`)
 
@@ -214,7 +214,7 @@ Public routes are served by the gateway, which calls business-svc with the app-o
     - minimum scopes: `calendar.events` + `calendar.freebusy`, not full `calendar` (A02).
   - **Calendar data exposure:** only busy intervals reach the public page; event titles never leave Google (A01).
   - **Header or HTML injection in the name and email:** validation, output encoding, and plain text in the Google summary (A03).
-- **Automatic external send:** DEC-032 limits it to the approved template plus the transactional confirmation. It is covered by a test proving that no LLM output reaches `AGENT_AUTO`.
+- **Automatic external send:** DEC-033 limits it to the approved template plus the transactional confirmation. It is covered by a test proving that no LLM output reaches `AGENT_AUTO`.
 
 ## Delivery
 
@@ -246,21 +246,21 @@ Public routes are served by the gateway, which calls business-svc with the app-o
 
 ### Before implementation
 
-- ADR **DEC-032** "Automatic replies with approved templates and meeting booking" (draft below).
+- ADR **DEC-033** "Automatic replies with approved templates and meeting booking" (draft below).
 - `security.md` §5:
-  - the `EXTERNAL` row adds "except approved templates (DEC-032)";
+  - the `EXTERNAL` row adds "except approved templates (DEC-033)";
   - a new row in the threat table for public booking.
 - `mission-lite.md`: "keeps a human confirmation before any agent acts outside the app" becomes "...except replies whose text the owner approved in advance".
 - `architecture.md`: the Scheduling module, Google as a downstream of business-svc, the tokens vault, and the public booking path.
 
 ### After implementation
 
-- `business-svc.overview`: the scheduled worker pattern with leases, and OAuth tokens in the vault.
-- `web.overview`: public token pages.
+- `services/business-svc/CLAUDE.md`: the scheduled worker pattern with leases, and OAuth tokens in the vault.
+- `apps/web/CLAUDE.md`: public token pages.
 - `delivery.md`: the developer actions and variables.
 - Measured test counts.
 
-### Draft DEC-032: Automatic replies with approved templates and meeting booking
+### Draft DEC-033: Automatic replies with approved templates and meeting booking
 
 - **Decision:**
   - An agent may send an external message without per-message confirmation only when:

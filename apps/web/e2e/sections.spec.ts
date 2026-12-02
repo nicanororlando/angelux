@@ -5,7 +5,7 @@ import { expect, test } from './fixtures'
 const homePaths = { es: '/', en: '/en/' } as const
 
 for (const locale of LOCALES) {
-  const { faq, footerNavigation, process, services, site, useCases } = dictionaries[locale]
+  const { faq, footerNavigation, inquiry, process, services, site, useCases } = dictionaries[locale]
   const faqLink = footerNavigation.find((link) => link.href === `#${SECTION_IDS.faq}`)!
 
   for (const colorScheme of ['light', 'dark'] as const) {
@@ -30,10 +30,12 @@ for (const locale of LOCALES) {
         await expect(page.locator(`#${SECTION_IDS.faq} h3`)).toHaveCount(faq.items.length)
       })
 
-      test('hero calls to action scroll to contact and services', async ({ page }) => {
+      test('hero calls to action open the form and scroll to services', async ({ page }) => {
         const hero = page.locator(`#${SECTION_IDS.home}`)
-        await hero.getByRole('link', { name: site.primaryCta.label }).click()
-        await expect(page.locator(site.primaryCta.href)).toBeInViewport()
+        await hero.getByRole('button', { name: inquiry.openLabel }).click()
+        await expect(page.getByRole('dialog', { name: inquiry.title })).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(page.getByRole('dialog')).toBeHidden()
 
         await hero.getByRole('link', { name: site.secondaryCta.label }).click()
         await expect(page.locator(site.secondaryCta.href)).toBeInViewport()

@@ -587,3 +587,62 @@ Several specs now run in parallel sessions, and waiting for a manual merge of ro
 
 - Positive: routine specs land without waiting for the developer
 - Negative: GitHub can't record an approval (the agent acts with the developer's account), so the `/code-review` result in the PR is the review record; `main` must be protected (delivery pipeline spec) so a merge can't skip the checks
+
+## 2026-12-02: WhatsApp channel
+
+**ID:** DEC-032 · **Status:** Accepted · **Category:** technical
+
+### Decision
+
+- Stage 8 opens with WhatsApp (spec 25). business-svc talks to the **WhatsApp Cloud API** directly through a `Conversations` module with a channel adapter, instead of an MCP server, because the channel receives webhooks and must work without a signed-in user. Agents reach it only through catalog tools
+- The WhatsApp subagent reads and drafts; sending is always the owner's click
+- Sent replies are stored as **examples** (masked, per organization, deletable) for few-shot drafting and as eval dataset candidates; no fine-tuning
+- Amends DEC-028: "integrations are MCP servers" applies to agent integrations; channels with inbound traffic are business-svc modules
+
+### Alternatives Considered
+
+- An MCP WhatsApp server: no inbound webhooks, an extra hop
+- A BSP such as Twilio: cost per message, another vendor
+
+### Context
+
+The owner wants prospects who write on WhatsApp answered from Angelux and an agent that learns his way of replying.
+
+### Consequences
+
+- Positive: one inbox in the app; the agent improves from real, owner-approved replies
+- Negative: a Meta dependency and its developer actions; clients' messages are personal data to protect (retention, privacy notice)
+
+## 2026-12-02: Automatic replies with approved templates and meeting booking
+
+**ID:** DEC-033 · **Status:** Accepted · **Category:** product
+
+### Decision
+
+- An agent may send an external message **without per-message confirmation** only when all of these hold:
+  - the text is a template the owner approved by saving it (versioned, sanitized variables only)
+  - a deterministic rule in business-svc triggers it
+  - it is sent once per conversation, inside the channel's service window, under a daily cap and a kill switch
+- Transactional confirmations of actions the client took (booking, rescheduling, cancelling) follow the same rule
+- No LLM-generated text is sent without a click
+- The first rule (spec 26): about 60 s after a WhatsApp message matching the website's prefilled text, the invitation with a booking link
+- Meetings are booked on a public page through a per-conversation token:
+  - availability is the Angelux weekly hours minus Google free/busy
+  - events with Meet are created through the Google Calendar API from business-svc with an OAuth connection (minimum scopes, tokens in a dedicated Key Vault)
+- Amends `security.md` §5 (`EXTERNAL`) and the mission's confirmation sentence
+
+### Alternatives Considered
+
+- **Per-message confirmation:** misses "answer within a minute" when the owner is busy
+- **LLM-written auto-replies:** injection and tone risk, and no user identity to run under
+- **Calendly or Cal.com:** another vendor and brand, availability outside Angelux, cost
+- **The Google Calendar MCP server:** agent-oriented, while the page is anonymous and deterministic
+
+### Context
+
+The owner wants prospects from the contact form answered automatically on WhatsApp and able to book a Google Meet in his free time, kept in sync with his Google Calendar.
+
+### Consequences
+
+- Positive: prospects get an answer within a minute at any hour; the owner controls the text and the switch; his calendar stays the source of busy time
+- Negative: Google verification is needed before other organizations connect calendars (Stage 9); a public endpoint that writes to the owner's calendar needs strong abuse limits

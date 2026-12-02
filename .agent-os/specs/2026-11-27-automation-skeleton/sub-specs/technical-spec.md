@@ -34,5 +34,5 @@ Follow `automation/CLAUDE.md` (environments, tags, guards, writing rules).
   - turns failures, console errors, and axe violations into GitHub issues labeled `ai-explore` (deduplicated by title)
   - `permissions: issues: write, contents: read`; timeout 30 min; never runs against prod
 - **Instruction impact:**
-  - before: in `automation.overview`, add "static site: `/version.json` instead of `/api/health`" and "`setup`/`api` omitted until there's auth or an API" (the origin-scoped header rule was already applied at planning)
+  - before: in `automation/CLAUDE.md`, add "static site: `/version.json` instead of `/api/health`" and "`setup`/`api` omitted until there's auth or an API" (the origin-scoped header rule was already applied at planning)
   - after: measured **Commands**, the `CLAUDE.md` commands section, and the roadmap

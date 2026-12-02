@@ -1,0 +1,58 @@
+# Tasks: WhatsApp Auto-Reply and Meeting Booking (Order 26)
+
+> Requires spec 25 and the Google developer actions in `sub-specs/technical-spec.md` › Developer actions before task 2. DEC-033 and the roadmap entry were added with the spec.
+
+- [ ] 1. Prepare architecture docs, contracts, and infrastructure `[opus]`
+  - [ ] 1.1 Record the baseline: `terraform plan` for n2a shows no changes; the contract tests pass
+  - [ ] 1.2 `security.md` §5: the `EXTERNAL` row ("except approved templates, DEC-033") and the public booking threat row; `mission-lite.md`: the confirmation sentence; `architecture.md`: the Scheduling module, Google as a business-svc downstream, the tokens vault, the public booking path
+  - [ ] 1.3 `delivery.md` and `.env.example`: the Google developer actions, variables, secrets (names only), and `features.booking`
+  - [ ] 1.4 `packages/contracts`: OpenAPI for the public booking routes, scheduling, auto-reply, the Google integration, meetings, the booking link, and the additive `ref` in `POST /api/v1/contact`; `permissions.json` area `meetings` with `configure`
+  - [ ] 1.5 infra: Key Vault `kv-angelux-tokens-{env}` with Secrets Officer for the business-svc identity only, `Google__ClientSecret`, variables, egress `oauth2.googleapis.com` and `www.googleapis.com`, app role `Bookings.Write`; plan summary for n2a and prod with the rollback
+  - [ ] 1.6 Eval cases for `get_booking_link` added to `evals/datasets/whatsapp.jsonl`
+  - [ ] 1.7 Verify: infra gate passes, contract tests pass
+- [ ] 2. Scheduling module and Google Calendar (business-svc) `[opus]`
+  - [ ] 2.1 Write tests:
+    - **Availability and slots:** the availability validator; the slot computation (time zone and DST, minimum notice, horizon, buffer, `maxPerDay`, free/busy merge, cache) with the fake clock.
+    - **OAuth:** PKCE, single-use `state` bound to the user, missing scope, `invalid_grant` → `REVOKED`, revoke on disconnect.
+    - **Booking:** fresh free/busy re-check; unique-index `409 slot_taken` under concurrent requests; deterministic event id on retry; compensation on Google failure → `503`.
+    - **Reschedule and cancel:** `too_late`; sync on read marks events deleted in Google as `CANCELLED`.
+    - **Public access:** uniform `404` for unknown and expired tokens; BOLA `404`.
+    - **Support access:** support sessions are denied configuration, the connection, and cancel.
+    - **Clients:** a WireMock Google API stands in for `freeBusy`, `events`, and `token`.
+  - [ ] 2.2 Collections and indexes (`availabilitySettings`, `calendarConnections`, `oauthStates`, `bookingRequests`, `meetings`); the Google client with the resilience handler and the vault-backed token store
+  - [ ] 2.3 Availability, Google integration, meetings, and the internal public-booking endpoints (`Bookings.Write`); outbox events `MeetingBooked`/`MeetingRescheduled`/`MeetingCancelled`; lifecycle
+  - [ ] 2.4 Metrics, spans, and alerts (connection `REVOKED`/`ERROR`, booking `503` rate)
+  - [ ] 2.5 Verify: business-svc gate passes
+- [ ] 3. Automatic reply and the public booking routes (business-svc + gateway) `[opus]`
+  - [ ] 3.1 Write tests:
+    - **Inbox:** `ref` generation and uniqueness; `IInquiryLookup` organization check.
+    - **Matching:** normalization (accents, punctuation, es/en), an unknown ref still replies without linking, a non-matching message schedules nothing.
+    - **Scheduling the reply:** "once per conversation" under concurrent events; skips when disabled, window closed, or daily cap reached.
+    - **Worker:** a lease prevents double sends with two workers.
+    - **Message content:** `{firstName}` sanitization; `cta_url` payload with the booking link; no LLM output can reach `AGENT_AUTO`; the booking confirmation is sent only while the window is open.
+    - **Settings:** the auto-reply settings `If-Match`.
+    - **gateway routes:** rate limits per IP and per token, Turnstile reuse, CSRF/origin on writes, and the OAuth callback forwarding with the session.
+  - [ ] 3.2 Inbox: the `ref` field and index, the additive `ref` in the contact response
+  - [ ] 3.3 Conversations: `autoReplySettings`, the matcher, `scheduledMessages` and the leased worker, the booking-link endpoint, and the transactional confirmations
+  - [ ] 3.4 gateway: the `/api/v1/public/booking/**` routes and `/api/v1/integrations/google/callback`
+  - [ ] 3.5 Verify: business-svc and gateway gates pass
+- [ ] 4. Agent tool and web (ai-engine + web) `[opus]`
+  - [ ] 4.1 Write tests:
+    - **ai-engine:** `get_booking_link` with fake models (uses the context conversation and ignores ids in arguments); run the evals against the thresholds.
+    - **web (MSW):**
+      - contact success with "Seguir por WhatsApp" and the encoded prefilled text in es/en;
+      - the live WhatsApp channel and its "Próximamente" fallback;
+      - the booking page in every state (loading, no slots, expired, `409` refresh, `503` retry, booked with reschedule and cancel) and both time zone labels;
+      - `/business/reuniones`;
+      - Settings → "Agenda" (connect and disconnect, hours editor, auto-reply editor with preview and toggle);
+      - the "Respuesta automática" label in the thread.
+    - **Accessibility and e2e:** axe in es/en, light/dark; mocked e2e.
+  - [ ] 4.2 ai-engine: the tool in `whatsapp.yaml` and the prompt rule
+  - [ ] 4.3 web: `src/services/booking.ts` and `src/business/services/scheduling.ts`, copy in `src/data/*`, `runtimeConfig.whatsappNumber`
+  - [ ] 4.4 web: the public lazy route `/agendar/:token` and `/en/book/:token` (`noindex`, no `src/business` import), the contact changes, `/business/reuniones`, and Settings → "Agenda"
+  - [ ] 4.5 Verify: ai-engine and web gates pass; smoke-tested at mobile and desktop widths with the keyboard and no console errors
+- [ ] 5. Automation, n2a verification, and instructions with measured facts `[coder]`
+  - [ ] 5.1 Write `ui/booking.spec.ts`, `api/booking.spec.ts`, `api/whatsapp-autoreply.spec.ts` (deadline polling, no sleeps), extend `ui/contact.spec.ts`, and `perf/booking-slots.js` (p95 < 800 ms at 20 rps)
+  - [ ] 5.2 Deploy to n2a; with Meta's test number and the test Google account, check every Expected Deliverable
+  - [ ] 5.3 `services/business-svc/CLAUDE.md` (leased scheduled worker, OAuth tokens in the vault), `apps/web/CLAUDE.md` (public token pages), `delivery.md`, measured test counts; tick the roadmap item
+  - [ ] 5.4 Verify: automation gate passes locally and on n2a

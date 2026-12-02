@@ -6,24 +6,24 @@ Trust this file; fix it through `/agent-os:sync` when wrong. Code patterns: `.ag
 
 ## Stack
 
-| Area | Choice |
-|---|---|
-| UI / build | React, Vite, TypeScript strict (`tsc -b`) |
-| Styling | Tailwind CSS 4+ (tokens in `src/styles/theme.css`) plus custom components |
-| Components | shadcn/ui (Radix, copied into `src/components/shadcn`) plus branded primitives in `src/components/ui` |
-| Routing | React Router: public routes (`/`, `/en/...`) and lazy private `/business/*` behind `RequireAuth` |
-| Charts | Recharts, only `chart-*` tokens; each chart has an accessible name and a text/table alternative |
-| Icons | `lucide-react` |
-| Quality | oxlint, Prettier 3 + `prettier-plugin-tailwindcss` (enforce style) |
-| Unit / a11y tests | Vitest, Testing Library, jsdom, `vitest-axe`, `@vitest/coverage-v8` |
-| E2E | Playwright + `@axe-core/playwright` (desktop and mobile Chromium, production build) |
-| API mocking | MSW (`src/mocks/`): Node server in tests; browser worker only in `npm run dev:mock` |
+| Area              | Choice                                                                                                |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| UI / build        | React, Vite, TypeScript strict (`tsc -b`)                                                             |
+| Styling           | Tailwind CSS 4+ (tokens in `src/styles/theme.css`) plus custom components                             |
+| Components        | shadcn/ui (Radix, copied into `src/components/shadcn`) plus branded primitives in `src/components/ui` |
+| Routing           | React Router: public routes (`/`, `/en/...`) and lazy private `/business/*` behind `RequireAuth`      |
+| Charts            | Recharts, only `chart-*` tokens; each chart has an accessible name and a text/table alternative       |
+| Icons             | `lucide-react`                                                                                        |
+| Quality           | oxlint, Prettier 3 + `prettier-plugin-tailwindcss` (enforce style)                                    |
+| Unit / a11y tests | Vitest, Testing Library, jsdom, `vitest-axe`, `@vitest/coverage-v8`                                   |
+| E2E               | Playwright + `@axe-core/playwright` (desktop and mobile Chromium, production build)                   |
+| API mocking       | MSW (`src/mocks/`): Node server in tests; browser worker only in `npm run dev:mock`                   |
 
 Tailwind 4 is CSS-first (`@theme`). For HTML/CSS/browser JS work, use the `modern-web-guidance` skill first.
 
 ## Commands
 
-Run from `apps/web`. Durations are approximate; use them to spot a hung command, not as limits. Measured in `2026-12-01-hero-whatsapp` (Windows, Node 26; CI uses Node 24): lint + format check ~4 s, typecheck ~2 s, `npm test` ~22 s (36 files, 323 tests), `test:coverage` ~20 s (lines 94%, functions 88%), build ~2 s, `test:e2e` ~28 s including the build (79 passed, 7 skipped by viewport: desktop and mobile Chromium).
+Run from `apps/web`. Durations are approximate; use them to spot a hung command, not as limits. Measured in `2026-12-01-hero-whatsapp` (Windows, Node 26; CI uses Node 24): lint + format check ~4 s, typecheck ~2 s, `npm test` ~22 s (36 files, 324 tests), `test:coverage` ~20 s (lines 94%, functions 88%), build ~2 s, `test:e2e` ~28 s including the build (83 passed, 7 skipped by viewport: desktop and mobile Chromium).
 
 ```bash
 npm run dev              # Vite against the real API (/api proxy)
@@ -55,6 +55,7 @@ src/
 e2e/             Playwright specs and fixtures.ts
 public/          Static assets
 ```
+
 `vercel.json`: static host config.
 
 Flow: event handler or effect → `src/services` (relative `/api` URL) → backend.
@@ -84,9 +85,9 @@ Flow: event handler or effect → `src/services` (relative `/api` URL) → backe
 
 ## Don't use
 
-| Don't use | Use instead |
-|---|---|
-| Raw colors, arbitrary Tailwind values | Design tokens and utilities |
+| Don't use                                         | Use instead                         |
+| ------------------------------------------------- | ----------------------------------- |
+| Raw colors, arbitrary Tailwind values             | Design tokens and utilities         |
 | `fetch` outside `src/services`, absolute API URLs | `src/services`, relative `/api/...` |
 
 ## Done
@@ -110,13 +111,13 @@ Gate passes; Core Web Vitals budget respected (`.agent-os/playbooks/testing.md`)
 
 ## Common issues
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| `npm install {package}` doesn't update `package.json` | A user-level npm config sets `save=false` | `npm install --save {package}` (or `--save -D`) |
-| Prettier fails on line endings | A file was saved with CRLF | `npm run format`; keep the editor on LF |
-| Unit test fails with "unhandled request" | The MSW test server errors on unhandled requests | Add a handler in `src/mocks/handlers.ts` or a per-test `server.use(...)` |
-| A unit test needs scrolling, canvas, or contrast | jsdom has none of these (the first two are stubbed in `src/test/setup.ts`) | Assert the call in the unit test; cover real behavior and contrast in an e2e spec |
-| `npx playwright install chromium` fails with `UNABLE_TO_GET_ISSUER_CERT_LOCALLY` | A TLS-inspecting corporate proxy | Trust the OS store for that command only: `$env:NODE_OPTIONS='--use-system-ca'; npx playwright install chromium` (Node 22.15+). Never disable TLS verification |
-| `npm run test:e2e` fails with "Executable doesn't exist" | Browser missing, or `@playwright/test` upgraded | `npx playwright install chromium` |
-| E2E results don't reflect the latest change | A stale server on port 4173 is reused locally | Stop it and rerun `npm run test:e2e` |
-| Passes locally, fails in CI | Different Node version, `npm install` instead of `npm ci`, timing-dependent assertions | Use the CI Node version and `npm ci`, use web-first assertions, inspect the `playwright-report` artifact |
+| Symptom                                                                          | Cause                                                                                  | Fix                                                                                                                                                            |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm install {package}` doesn't update `package.json`                            | A user-level npm config sets `save=false`                                              | `npm install --save {package}` (or `--save -D`)                                                                                                                |
+| Prettier fails on line endings                                                   | A file was saved with CRLF                                                             | `npm run format`; keep the editor on LF                                                                                                                        |
+| Unit test fails with "unhandled request"                                         | The MSW test server errors on unhandled requests                                       | Add a handler in `src/mocks/handlers.ts` or a per-test `server.use(...)`                                                                                       |
+| A unit test needs scrolling, canvas, or contrast                                 | jsdom has none of these (the first two are stubbed in `src/test/setup.ts`)             | Assert the call in the unit test; cover real behavior and contrast in an e2e spec                                                                              |
+| `npx playwright install chromium` fails with `UNABLE_TO_GET_ISSUER_CERT_LOCALLY` | A TLS-inspecting corporate proxy                                                       | Trust the OS store for that command only: `$env:NODE_OPTIONS='--use-system-ca'; npx playwright install chromium` (Node 22.15+). Never disable TLS verification |
+| `npm run test:e2e` fails with "Executable doesn't exist"                         | Browser missing, or `@playwright/test` upgraded                                        | `npx playwright install chromium`                                                                                                                              |
+| E2E results don't reflect the latest change                                      | A stale server on port 4173 is reused locally                                          | Stop it and rerun `npm run test:e2e`                                                                                                                           |
+| Passes locally, fails in CI                                                      | Different Node version, `npm install` instead of `npm ci`, timing-dependent assertions | Use the CI Node version and `npm ci`, use web-first assertions, inspect the `playwright-report` artifact                                                       |

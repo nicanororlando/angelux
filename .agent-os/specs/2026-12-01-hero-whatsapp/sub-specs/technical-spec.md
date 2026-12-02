@@ -89,9 +89,16 @@
 - `2026-11-29-public-sections`: the hero primary CTA opens the guided form.
 - `2026-11-29-public-contact`: WhatsApp is a live link, not "Próximamente".
 - `2026-11-27-delivery-pipeline`: add the `trackEvent` follow-up (wizard steps and WhatsApp clicks, no personal data) with Faro.
-- `web.overview` test counts.
+- `apps/web/CLAUDE.md` test counts.
 
 ## Decided Values
 
 - **WhatsApp number:** `5493435074655` (developer, 2026-12-01).
 - **Options and copy:** the table above, from the prototype the developer approved on 2026-12-01; English copy is confirmed during implementation review.
+
+## Implementation notes
+
+- `site.primaryCta` is unchanged because the header and mobile menu also use it; the hero label is `inquiry.openLabel`.
+- The answers live in `InquiryProvider`, in a pathless route above the locale routes, so a language switch keeps them (developer, 2026-12-02).
+- The reducer also has an `edit` action for the optional name and note.
+- The automation skeleton was already built, so `automation/ui/hero-inquiry.spec.ts` (`@smoke @readonly`) is written, not only listed.

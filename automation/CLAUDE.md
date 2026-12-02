@@ -6,13 +6,13 @@ Trust this file; fix it through `/agent-os:sync` when wrong. Code patterns: `.ag
 
 ## Stack
 
-| Area | Choice |
-|---|---|
-| Runner | `@playwright/test`, TypeScript, Node LTS |
-| Accessibility | `@axe-core/playwright` (WCAG 2.2 AA) |
-| Config | `dotenv` (`.env.local` locally, GitHub Environment secrets in CI) |
-| Load tests | k6 in `perf/` |
-| Quality | oxlint, prettier, `tsc` |
+| Area          | Choice                                                            |
+| ------------- | ----------------------------------------------------------------- |
+| Runner        | `@playwright/test`, TypeScript, Node LTS                          |
+| Accessibility | `@axe-core/playwright` (WCAG 2.2 AA)                              |
+| Config        | `dotenv` (`.env.local` locally, GitHub Environment secrets in CI) |
+| Load tests    | k6 in `perf/`                                                     |
+| Quality       | oxlint, prettier, `tsc`                                           |
 
 ## Commands
 
@@ -57,12 +57,12 @@ Projects follow what the system has: `ui-desktop` + `ui-mobile`, `security`, and
 
 Every test has at least one tag: `test('...', { tag: ['@smoke', '@readonly'] }, ...)`.
 
-| Tag | Meaning |
-|---|---|
-| `@smoke` | Critical path, fast; runs everywhere (in prod only if also `@readonly`) |
-| `@regression` | Full functional coverage; local, n2a, n1 (standard mode) |
-| `@readonly` | No writes of business data; the only tests allowed in prod |
-| `@security` | Header and cookie baseline; always tagged `@smoke @security @readonly`, so it runs everywhere |
+| Tag           | Meaning                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------- |
+| `@smoke`      | Critical path, fast; runs everywhere (in prod only if also `@readonly`)                       |
+| `@regression` | Full functional coverage; local, n2a, n1 (standard mode)                                      |
+| `@readonly`   | No writes of business data; the only tests allowed in prod                                    |
+| `@security`   | Header and cookie baseline; always tagged `@smoke @security @readonly`, so it runs everywhere |
 
 ## Production safety
 
@@ -83,11 +83,11 @@ Enforced in code, never by convention. Never weaken them: a test that needs a wr
 
 ## Don't use
 
-| Don't use | Use instead |
-|---|---|
-| `waitForTimeout`, CSS or XPath selectors | Web-first assertions, role-based locators |
-| A `--grep` that drops `@readonly` for prod | `@readonly` only |
-| Writes in a `@readonly` test | A `@regression` test |
+| Don't use                                  | Use instead                               |
+| ------------------------------------------ | ----------------------------------------- |
+| `waitForTimeout`, CSS or XPath selectors   | Web-first assertions, role-based locators |
+| A `--grep` that drops `@readonly` for prod | `@readonly` only                          |
+| Writes in a `@readonly` test               | A `@regression` test                      |
 
 ## Done
 
@@ -111,10 +111,10 @@ Gate passes; new or changed specs pass with `TARGET_ENV=local` against the runni
 
 ## Common issues
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| `TLS`/certificate errors installing browsers | TLS-inspecting proxy | `$env:NODE_OPTIONS='--use-system-ca'; npx playwright install chromium` (never disable TLS verification) |
-| n2a runs get `403` | The runner isn't allowed through the environment's access restriction | Set `EDGE_ACCESS_HEADER` and `EDGE_ACCESS_TOKEN` in the `automation-{env}` environment |
-| A preview deployment (`BASE_URL`) returns the platform's login page | Deployment protection blocks the runner | Set `EDGE_ACCESS_HEADER` to the platform's bypass header (for example `x-vercel-protection-bypass`) and `EDGE_ACCESS_TOKEN` to its secret |
-| A prod run fails with "write blocked in read-only environment" | A non-`@readonly` test, or a write in a `@readonly` test | Fix the tag or the test; never relax the guard |
-| `BASE_URL cannot override a read-only environment` | `BASE_URL` set together with `TARGET_ENV=prod` | Unset `BASE_URL`; production is tested only at its recorded URL |
+| Symptom                                                             | Cause                                                                 | Fix                                                                                                                                       |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `TLS`/certificate errors installing browsers                        | TLS-inspecting proxy                                                  | `$env:NODE_OPTIONS='--use-system-ca'; npx playwright install chromium` (never disable TLS verification)                                   |
+| n2a runs get `403`                                                  | The runner isn't allowed through the environment's access restriction | Set `EDGE_ACCESS_HEADER` and `EDGE_ACCESS_TOKEN` in the `automation-{env}` environment                                                    |
+| A preview deployment (`BASE_URL`) returns the platform's login page | Deployment protection blocks the runner                               | Set `EDGE_ACCESS_HEADER` to the platform's bypass header (for example `x-vercel-protection-bypass`) and `EDGE_ACCESS_TOKEN` to its secret |
+| A prod run fails with "write blocked in read-only environment"      | A non-`@readonly` test, or a write in a `@readonly` test              | Fix the tag or the test; never relax the guard                                                                                            |
+| `BASE_URL cannot override a read-only environment`                  | `BASE_URL` set together with `TARGET_ENV=prod`                        | Unset `BASE_URL`; production is tested only at its recorded URL                                                                           |

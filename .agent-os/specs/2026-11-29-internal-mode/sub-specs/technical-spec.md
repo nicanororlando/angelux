@@ -113,7 +113,7 @@ Decision: DEC-025. Security: `security.md` §1 (support access row) and §2. Bui
 - **Headers:** the gateway adds `X-Support-Session-Id` to business-svc calls while a support session is active, and strips any client-supplied value.
 - **Agents blocked:** `/api/ai/**` → `403 support_agents_disabled` while a support session is active.
 - **`GET /api/auth/session`** adds `platformRoles` and `supportSession { organizationId, organizationName, scope, actAsRole, expiresAt }`.
-- Allowlist: `/api/v1/platform/**` comes from the OpenAPI document like every route. Platform authorization happens downstream (the `gateway.critical-rules` exception is extended).
+- Allowlist: `/api/v1/platform/**` comes from the OpenAPI document like every route. Platform authorization happens downstream (the `apps/gateway/CLAUDE.md` exception is extended).
 
 ## Web
 
@@ -160,5 +160,5 @@ Decision: DEC-025. Security: `security.md` §1 (support access row) and §2. Bui
 
   `ui/internal.spec.ts`: console pages, banner, exit. prod: `@smoke @readonly` `GET /api/v1/platform/health/summary` with a platform identity only if one is approved for automation (else n2a only).
 - **Instruction impact:**
-  - **before:** `gateway.critical-rules` exception adds `/api/v1/platform/**`; `web.overview` adds the `src/internal` area and the boundary rule
-  - **after:** `business-svc.overview` (the `SupportAccess` convention and the Platform module), `security.md`, `delivery.md` (variables and identities), `CLAUDE.md`, the roadmap
+  - **before:** `apps/gateway/CLAUDE.md` exception adds `/api/v1/platform/**`; `apps/web/CLAUDE.md` adds the `src/internal` area and the boundary rule
+  - **after:** `services/business-svc/CLAUDE.md` (the `SupportAccess` convention and the Platform module), `security.md`, `delivery.md` (variables and identities), `CLAUDE.md`, the roadmap

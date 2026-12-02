@@ -33,6 +33,10 @@ Run `/agent-os:execute .agent-os/specs/{folder}` in this order. Opus orchestrate
 | 22 | `2026-11-29-sales` | 7 Sales |
 | 23 | `2026-11-29-internal-mode` | 7b Internal mode |
 | 24 | `2026-11-30-agent-skills` | 7c Personal onboarding, context & skills (any time after 20) |
+| — | *(developer action)* Meta Business account, WhatsApp Cloud API app, test number (spec 25) | 8 |
+| 25 | `2026-12-02-whatsapp-channel` | 8 Channels |
+| — | *(developer action)* Google Cloud project and OAuth client (spec 26) | 8 |
+| 26 | `2026-12-02-whatsapp-meeting-booking` | 8 |
 | — | *(developer action)* Prod backend go-live when real data starts (checklist in `delivery.md`; DEC-027) | any time after 09 |
 
 ## Stage 0: Foundation
@@ -53,6 +57,7 @@ Run `/agent-os:execute .agent-os/specs/{folder}` in this order. Opus orchestrate
 - [ ] Azure platform: Container Apps, ACR, Key Vault, Storage, Entra, Atlas, routing, pipeline images (spec 08) `L`
 - [ ] Business foundation: private area, onboarding with CRM template, settings (spec 09) `M`
 - [x] Public sections: hero, services, how we work, use cases, about + FAQ (spec 10) `M`
+- [x] Public hero guided WhatsApp form (`2026-12-01-hero-whatsapp`) `S`
 - [ ] Public contact end to end: Turnstile, inbox (spec 11) `M`
 - [ ] Public site polish (roadmap only): motion, SEO, performance, accessibility audit, privacy notice and terms `M`
 
@@ -97,9 +102,10 @@ Run `/agent-os:execute .agent-os/specs/{folder}` in this order. Opus orchestrate
 
 - [ ] Personal onboarding ("Conozcámonos"), private user context and memory, guided skill builder (form, gallery, agent interview), personal and organization skills (spec 24) `L`
 
-## Stage 8: Channels (roadmap only; ADR first)
+## Stage 8: Channels
 
-- [ ] WhatsApp subagent (WhatsApp Business Platform), confirmation before sending `L`
+- [ ] WhatsApp channel and subagent: inbox, drafts sent by the owner, reply examples (spec 25, DEC-032) `L`
+- [ ] WhatsApp auto-reply with an approved template and Google Meet booking synced with Google Calendar (spec 26, DEC-033) `L`
 - [ ] Gmail subagent (read, classify, draft; confirmation before sending) `L`
 - [ ] Analysis subagent and RAG over each business's documents `L`
 

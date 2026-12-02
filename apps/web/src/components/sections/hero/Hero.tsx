@@ -10,7 +10,7 @@ import { useCopy } from '@/hooks/useCopy'
 const HERO_TITLE_ID = `${SECTION_IDS.home}-title`
 
 type HeroProps = {
-  /** Replaces the default primary CTA link (for example with a button that opens a dialog). */
+  /** Replaces the default primary CTA link (the home page passes the guided inquiry form). */
   primaryAction?: ReactNode
 }
 
