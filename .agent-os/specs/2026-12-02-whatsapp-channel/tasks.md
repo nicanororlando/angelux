@@ -1,6 +1,6 @@
 # Tasks: WhatsApp Channel (Order 25)
 
-> Requires the Meta developer actions in `sub-specs/technical-spec.md` › Developer actions before task 2. DEC-031 and the roadmap entry were added with the spec.
+> Requires the Meta developer actions in `sub-specs/technical-spec.md` › Developer actions before task 2. DEC-032 and the roadmap entry were added with the spec.
 
 - [ ] 1. Prepare architecture docs, contracts, and infrastructure
   - [ ] 1.1 Record the baseline: `terraform plan` for n2a shows no changes; the contract tests pass

@@ -44,7 +44,8 @@
 ## Repository settings
 
 - Environments `n2a` (no reviewers: deploys automatically from `main`), `prod` (reviewer nicanororlando; `main` only), and `automation-{env}` (no reviewers); variables and secrets per `delivery.md`.
-- Protect `main`: PR only; required checks: component gates + `security / ...`.
+- Protect `main`: PR only; required checks: component gates + `security / ...`; no force pushes.
+- Ruleset on `main`: automatic Copilot code review on every PR, including new pushes (DEC-031). No required approvals (the agent acts with the developer's account and can't approve its own PRs).
 
 ## Security
 
@@ -64,3 +65,7 @@
 
 - **Before:** ADR "CSP for the static site" (next DEC number).
 - **After:** `delivery.md` (artifact, durations, ids, dashboards); `web.overview` (`vercel.json`, runtime config); the roadmap.
+
+## Follow-up from `2026-12-01-hero-whatsapp`
+
+- With Faro, add a `trackEvent` API to `src/lib/telemetry.ts` for the guided form's steps and the WhatsApp link clicks, with no personal data (never the name, note, or message).

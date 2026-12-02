@@ -109,13 +109,13 @@ Role defaults (`permissions.json`): `OWNER`/`ADMIN` read+write, `MEMBER` read+wr
 
 ### Before implementation
 
-- ADR **DEC-031** "WhatsApp channel" in `decisions.md` (draft below); `architecture.md`: Conversations module, Meta as a downstream of business-svc, the webhook path; `security.md` §5: the WhatsApp row becomes "read + drafts; sending is the owner's click"; roadmap: specs 25-26 in the execution order with the developer actions.
+- ADR **DEC-032** "WhatsApp channel" in `decisions.md` (draft below); `architecture.md`: Conversations module, Meta as a downstream of business-svc, the webhook path; `security.md` §5: the WhatsApp row becomes "read + drafts; sending is the owner's click"; roadmap: specs 25-26 in the execution order with the developer actions.
 
 ### After implementation
 
 - `gateway.overview` (signed public webhooks), `business-svc.overview` (channel adapter, outbox sending), `ai-engine.overview` (reply examples), `delivery.md` (variables, developer actions), measured test counts.
 
-### Draft DEC-031: WhatsApp channel
+### Draft DEC-032: WhatsApp channel
 
 - **Decision:** Stage 8 opens with WhatsApp. business-svc talks to the WhatsApp Cloud API directly (a `Conversations` module with a channel adapter) instead of an MCP server, because the channel receives webhooks and must work without a signed-in user; agents reach it only through catalog tools. The subagent reads and drafts; sending is always the owner's click. Sent replies are stored as examples for few-shot drafting and eval datasets; no fine-tuning.
 - **Alternatives:** an MCP WhatsApp server (no inbound webhooks, extra hop), a BSP such as Twilio (cost per message, another vendor).

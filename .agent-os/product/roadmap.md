@@ -56,7 +56,8 @@ Run `/agent tasks-execute .agent-os/specs/{folder}` in this order (Claude Sonnet
 - [ ] Gateway: Entra OIDC, sessions, CSRF, forwarding (spec 07) `M`
 - [ ] Azure platform: Container Apps, ACR, Key Vault, Storage, Entra, Atlas, routing, pipeline images (spec 08) `L`
 - [ ] Business foundation: private area, onboarding with CRM template, settings (spec 09) `M`
-- [ ] Public sections: hero, services, how we work, use cases, about + FAQ (spec 10) `M`
+- [x] Public sections: hero, services, how we work, use cases, about + FAQ (spec 10) `M`
+- [x] Public hero guided WhatsApp form (`2026-12-01-hero-whatsapp`) `S`
 - [ ] Public contact end to end: Turnstile, inbox (spec 11) `M`
 - [ ] Public site polish (roadmap only): motion, SEO, performance, accessibility audit, privacy notice and terms `M`
 
@@ -103,8 +104,8 @@ Run `/agent tasks-execute .agent-os/specs/{folder}` in this order (Claude Sonnet
 
 ## Stage 8: Channels
 
-- [ ] WhatsApp channel and subagent: inbox, drafts sent by the owner, reply examples (spec 25, DEC-031) `L`
-- [ ] WhatsApp auto-reply with an approved template and Google Meet booking synced with Google Calendar (spec 26, DEC-032) `L`
+- [ ] WhatsApp channel and subagent: inbox, drafts sent by the owner, reply examples (spec 25, DEC-032) `L`
+- [ ] WhatsApp auto-reply with an approved template and Google Meet booking synced with Google Calendar (spec 26, DEC-033) `L`
 - [ ] Gmail subagent (read, classify, draft; confirmation before sending) `L`
 - [ ] Analysis subagent and RAG over each business's documents `L`
 

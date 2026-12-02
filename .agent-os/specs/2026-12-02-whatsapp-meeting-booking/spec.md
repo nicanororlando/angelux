@@ -4,7 +4,7 @@
 
 ## Overview
 
-A prospect who sends the contact form continues on WhatsApp with a prefilled message. About one minute later, the WhatsApp agent automatically replies with the owner-approved invitation and a "Agendar reunión" button. The button opens a public page with the owner's free times (weekly hours set in Angelux minus everything busy in the owner's Google Calendar). Booking creates a Google Calendar event with a Meet link and invites the client (DEC-032).
+A prospect who sends the contact form continues on WhatsApp with a prefilled message. About one minute later, the WhatsApp agent automatically replies with the owner-approved invitation and a "Agendar reunión" button. The button opens a public page with the owner's free times (weekly hours set in Angelux minus everything busy in the owner's Google Calendar). Booking creates a Google Calendar event with a Meet link and invites the client (DEC-033).
 
 ## User Stories
 
@@ -22,7 +22,7 @@ A prospect who sends the contact form continues on WhatsApp with a prefilled mes
 
 ## Out of Scope
 
-- Free-text AI replies sent without the owner's click (DEC-032 keeps them as drafts)
+- Free-text AI replies sent without the owner's click (DEC-033 keeps them as drafts)
 - Reminders and messages outside the 24-hour window (they need Meta-approved templates); Google push notifications (sync is on read); several hosts, meeting types, or payments; other organizations (Stage 9)
 
 ## Expected Deliverable

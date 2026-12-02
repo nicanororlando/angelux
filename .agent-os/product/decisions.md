@@ -571,9 +571,26 @@ The owner wants the app to get to know each user and add skills and context auto
 - Positive: agents fit each user from day one; skills are portable and easy to write
 - Negative: more personal data to protect (private context, retention, export and deletion); memory needs evals against poisoning
 
+## 2026-12-01: The agent opens, reviews, and merges spec PRs that need no developer decision
+
+**ID:** DEC-031 · **Status:** Accepted · **Category:** process
+
+### Decision
+
+When a spec's last parent task is pushed, the agent opens its PR, waits for CI and the automatic Copilot code review (repository ruleset, set up with branch protection in spec 05), runs `/code-review`, and fixes what they find. It may then merge the PR into `main` (merge commit) when every CI check is green, every task in the spec's `tasks.md` is checked, `/code-review` found no important findings, and nothing in the PR or spec is left for the developer (public-facing copy, security, money, personal data, open questions, instruction changes). Everything else is still merged by the developer. The agent never approves PRs, bypasses checks or protection, deletes branches, or promotes to prod: `promote.yml` keeps the developer's approval. Rule: `workflow.instructions.md` › Git.
+
+### Context
+
+Several specs now run in parallel sessions, and waiting for a manual merge of routine PRs (tooling, tests, infrastructure code) slows the path to n2a. Merging to `main` reaches n2a only; prod stays behind an approval.
+
+### Consequences
+
+- Positive: routine specs land without waiting for the developer
+- Negative: GitHub can't record an approval (the agent acts with the developer's account), so the `/code-review` result in the PR is the review record; `main` must be protected (delivery pipeline spec) so a merge can't skip the checks
+
 ## 2026-12-02: WhatsApp channel
 
-**ID:** DEC-031 · **Status:** Accepted · **Category:** technical
+**ID:** DEC-032 · **Status:** Accepted · **Category:** technical
 
 ### Decision
 
@@ -598,7 +615,7 @@ The owner wants prospects who write on WhatsApp answered from Angelux and an age
 
 ## 2026-12-02: Automatic replies with approved templates and meeting booking
 
-**ID:** DEC-032 · **Status:** Accepted · **Category:** product
+**ID:** DEC-033 · **Status:** Accepted · **Category:** product
 
 ### Decision
 

@@ -4,7 +4,7 @@
 
 ## Overview
 
-Angelux's WhatsApp Business number connected end to end (WhatsApp Cloud API): incoming messages land in a **Conversations** module, the owner reads and answers them in Angelux Business, and the **WhatsApp subagent** drafts replies the owner edits and sends. Every sent reply is kept as an example, so the agent learns the owner's way of answering (DEC-031).
+Angelux's WhatsApp Business number connected end to end (WhatsApp Cloud API): incoming messages land in a **Conversations** module, the owner reads and answers them in Angelux Business, and the **WhatsApp subagent** drafts replies the owner edits and sends. Every sent reply is kept as an example, so the agent learns the owner's way of answering (DEC-032).
 
 ## User Stories
 
