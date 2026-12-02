@@ -59,4 +59,4 @@ Malware scanning: **Defender for Storage on-upload malware scanning** (managed, 
 
 - **Infra:** the `files` container (private, no public access), the business-svc identity with `Storage Blob Delegator` on the storage account (required to get a user delegation key) and `Storage Blob Data Contributor` scoped to the container (both from spec 08), the scanning resources, and an alert on `REJECTED` spikes.
 - **Automation:** `ui/invoices.spec.ts` (create → send → partial and full payment) and `security/uploads.spec.ts` (polyglot, oversized, wrong type, SAS reuse after expiry, another organization's file id → `404`).
-- **Instruction impact (after):** `business-svc.overview` (the Files module and the upload pattern), `security.md`, `delivery.md` (variables), the roadmap.
+- **Instruction impact (after):** `services/business-svc/CLAUDE.md` (the Files module and the upload pattern), `security.md`, `delivery.md` (variables), the roadmap.

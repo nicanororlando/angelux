@@ -4,7 +4,7 @@
 
 ## Execution order
 
-Run `/agent tasks-execute .agent-os/specs/{folder}` in this order (Claude Sonnet 5.5 by default; see `.github/README.md` for the specs that need a stronger model). Large specs: one parent task per session (`/agent tasks-execute {folder} {n}`).
+Run `/agent-os:execute .agent-os/specs/{folder}` in this order. Opus orchestrates and writes the `[opus]` tasks; the `coder` agent (Sonnet) writes the `[coder]` tasks. Large specs: one parent task per session (`/agent-os:execute {folder} {n}`).
 
 | # | Spec folder | Stage |
 |---|---|---|

@@ -255,8 +255,8 @@ Public routes are served by the gateway, which calls business-svc with the app-o
 
 ### After implementation
 
-- `business-svc.overview`: the scheduled worker pattern with leases, and OAuth tokens in the vault.
-- `web.overview`: public token pages.
+- `services/business-svc/CLAUDE.md`: the scheduled worker pattern with leases, and OAuth tokens in the vault.
+- `apps/web/CLAUDE.md`: public token pages.
 - `delivery.md`: the developer actions and variables.
 - Measured test counts.
 

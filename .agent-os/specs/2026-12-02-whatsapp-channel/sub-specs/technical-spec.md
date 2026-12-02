@@ -113,7 +113,7 @@ Role defaults (`permissions.json`): `OWNER`/`ADMIN` read+write, `MEMBER` read+wr
 
 ### After implementation
 
-- `gateway.overview` (signed public webhooks), `business-svc.overview` (channel adapter, outbox sending), `ai-engine.overview` (reply examples), `delivery.md` (variables, developer actions), measured test counts.
+- `apps/gateway/CLAUDE.md` (signed public webhooks), `services/business-svc/CLAUDE.md` (channel adapter, outbox sending), `services/ai-engine/CLAUDE.md` (reply examples), `delivery.md` (variables, developer actions), measured test counts.
 
 ### Draft DEC-032: WhatsApp channel
 

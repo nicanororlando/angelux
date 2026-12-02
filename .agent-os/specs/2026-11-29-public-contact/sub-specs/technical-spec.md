@@ -48,7 +48,7 @@ Security: `security.md` §1 (bots, injection). Contract: `api-conventions.md`.
 ## Instruction impact
 
 - **Before:** ADR "Turnstile on the contact form" (next DEC).
-- **After:** `web.overview` (service result convention), `gateway.overview` (public intake, app-token cache), `delivery.md`, the roadmap.
+- **After:** `apps/web/CLAUDE.md` (service result convention), `apps/gateway/CLAUDE.md` (public intake, app-token cache), `delivery.md`, the roadmap.
 
 ## Later changes
 

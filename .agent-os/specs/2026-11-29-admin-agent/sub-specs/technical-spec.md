@@ -45,4 +45,4 @@ Rules: `security.md` §5 (Administration = read + drafts only). Framework: spec 
 ## Notes
 
 - **Automation:** `api/admin-agent.spec.ts` (`@regression` nightly on n2a: a question vs the dashboard value; a draft expense; a refused payment).
-- **Instruction impact (after):** `ai-engine.overview` (routing and the numbers rule), `security.md` (if limits change), the roadmap.
+- **Instruction impact (after):** `services/ai-engine/CLAUDE.md` (routing and the numbers rule), `security.md` (if limits change), the roadmap.

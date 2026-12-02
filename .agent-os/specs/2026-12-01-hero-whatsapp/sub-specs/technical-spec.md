@@ -89,7 +89,7 @@
 - `2026-11-29-public-sections`: the hero primary CTA opens the guided form.
 - `2026-11-29-public-contact`: WhatsApp is a live link, not "Próximamente".
 - `2026-11-27-delivery-pipeline`: add the `trackEvent` follow-up (wizard steps and WhatsApp clicks, no personal data) with Faro.
-- `web.overview` test counts.
+- `apps/web/CLAUDE.md` test counts.
 
 ## Decided Values
 

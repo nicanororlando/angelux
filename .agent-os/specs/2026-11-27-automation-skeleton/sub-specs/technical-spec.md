@@ -1,6 +1,6 @@
 # Technical Spec: Automation Skeleton
 
-Follow `.github/instructions/automation.overview.instructions.md` (environments, tags, guards, writing rules).
+Follow `automation/CLAUDE.md` (environments, tags, guards, writing rules).
 
 - **Scaffold:** `npm init playwright@latest automation` (TS); dev deps `@axe-core/playwright dotenv oxlint prettier`; `.npmrc` (public registry); `.gitignore` adds `.env*.local .auth/ playwright-report/ test-results/ blob-report/`.
 - **`config/environments.ts`:** the overview's map (`.io` URLs) plus `resolveEnv()`, which throws on an unknown `TARGET_ENV`.
@@ -34,5 +34,5 @@ Follow `.github/instructions/automation.overview.instructions.md` (environments,
   - turns failures, console errors, and axe violations into GitHub issues labeled `ai-explore` (deduplicated by title)
   - `permissions: issues: write, contents: read`; timeout 30 min; never runs against prod
 - **Instruction impact:**
-  - before: in `automation.overview`, add "static site: `/version.json` instead of `/api/health`" and "`setup`/`api` omitted until there's auth or an API" (the origin-scoped header rule was already applied at planning)
-  - after: measured **Commands**, the `copilot-instructions.md` commands section, and the roadmap
+  - before: in `automation/CLAUDE.md`, add "static site: `/version.json` instead of `/api/health`" and "`setup`/`api` omitted until there's auth or an API" (the origin-scoped header rule was already applied at planning)
+  - after: measured **Commands**, the `CLAUDE.md` commands section, and the roadmap

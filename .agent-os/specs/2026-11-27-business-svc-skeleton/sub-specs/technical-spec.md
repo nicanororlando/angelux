@@ -1,6 +1,6 @@
 # Technical Spec: Business Service Skeleton
 
-Follow `.github/stacks/net-services/profile.md` › Skeleton and the `business-svc.*` instructions (no Redis, no outbound HTTP yet). Security: `.agent-os/product/security.md` §1-2.
+Follow `<agent-os plugin>/stacks/net-services/profile.md` › Skeleton and the `business-svc.*` instructions (no Redis, no outbound HTTP yet). Security: `.agent-os/product/security.md` §1-2.
 
 ## Structure
 
@@ -90,4 +90,4 @@ A code catalog `Templates/*.json`: `GENERIC`, `SERVICES_B2B`, `AGENCY`, `RETAIL_
 
 ## Instruction impact (after)
 
-`business-svc.overview` (durations, modules, auth rules); the `copilot-instructions.md` commands; the roadmap.
+`services/business-svc/CLAUDE.md` (durations, modules, auth rules); the `CLAUDE.md` commands; the roadmap.

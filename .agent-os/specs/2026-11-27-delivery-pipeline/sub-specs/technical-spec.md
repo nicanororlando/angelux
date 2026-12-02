@@ -32,7 +32,7 @@
 - `GRAFANA_CLOUD_ACCESS_POLICY_TOKEN` is a sensitive HCP variable.
 - **Runbooks:** `docs/runbooks/{availability-burn-rate,prod-readonly-failing,js-error-spike}.md`.
 
-## Workflows (from `.github/templates/workflows/`)
+## Workflows (from `<agent-os plugin>/templates/workflows/`)
 
 - **`deploy.yml`:**
   - `security` → `build`: web gate; `vercel pull` (n2a ids) + `VERSION=$GITHUB_SHA vercel build --prod`; `tar` `.vercel/output` → `web-{sha}.tgz`; `gh release create web-{sha}` (prerelease); build provenance; SPDX SBOM of `apps/web`
@@ -64,7 +64,7 @@
 ## Instruction impact
 
 - **Before:** ADR "CSP for the static site" (next DEC number).
-- **After:** `delivery.md` (artifact, durations, ids, dashboards); `web.overview` (`vercel.json`, runtime config); the roadmap.
+- **After:** `delivery.md` (artifact, durations, ids, dashboards); `apps/web/CLAUDE.md` (`vercel.json`, runtime config); the roadmap.
 
 ## Follow-up from `2026-12-01-hero-whatsapp`
 
