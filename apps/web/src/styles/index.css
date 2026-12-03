@@ -5,6 +5,25 @@
 @import './theme.css';
 @import './utilities.css';
 
+/* Self-hosted Geist, latin subset only (Spanish and English). Other characters use the fallbacks in --font-sans. */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {

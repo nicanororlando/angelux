@@ -1,0 +1,12 @@
+{
+  "recordedOn": "2026-12-03",
+  "note": "Measured gzip size of the initial JS and CSS (index.html references) plus 10%. Raise only with a reason recorded in the spec.",
+  "measured": {
+    "jsGzipBytes": 166186,
+    "cssGzipBytes": 11056
+  },
+  "budget": {
+    "jsGzipBytes": 182805,
+    "cssGzipBytes": 12162
+  }
+}

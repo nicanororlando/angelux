@@ -13,6 +13,13 @@ const cssVariables = [
   `--radius-panel: ${tokens.radius.panel};`,
 ].join(' ')
 
+// Same self-hosted file the site ships, so the image matches the page typography.
+const geistFile = new URL(
+  '../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
+  import.meta.url,
+).href
+const fontFace = `@font-face { font-family: 'Geist'; font-weight: 100 900; src: url('${geistFile}') format('woff2-variations'); }`
+
 const targets = [
   { variant: 'og', file: 'og-image.png', width: 1200, height: 630 },
   { variant: 'icon', file: 'apple-touch-icon.png', width: 180, height: 180 },
@@ -23,7 +30,7 @@ try {
   for (const { variant, file, width, height } of targets) {
     const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 })
     await page.goto(htmlUrl)
-    await page.addStyleTag({ content: `:root { ${cssVariables} }` })
+    await page.addStyleTag({ content: `${fontFace} :root { ${cssVariables} }` })
     await page.evaluate((name) => {
       document.body.dataset.variant = name
     }, variant)

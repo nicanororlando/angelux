@@ -11,11 +11,11 @@ Parent tasks 1-2 share `index.html`, `vite.config.ts` and `package.json` (run in
   - [x] 1.6 e2e: static head tags present in the served HTML, `/robots.txt` and `/sitemap.xml` 200, `og:image` reachable
   - [x] 1.7 Verify: web gate
 
-- [ ] 2. Self-hosted fonts and performance budget (web) `[coder]`
-  - [ ] 2.1 Record the baseline (initial JS/CSS gzip size, LCP/CLS on the production build) and write `e2e/performance.spec.ts` and `build/checkBundleSize.ts` tests
-  - [ ] 2.2 Replace Google Fonts with `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` (latin, swap), preload the Geist woff2; `npm audit` clean for high/critical
-  - [ ] 2.3 Add `build/budget.json` (measured + 10%, dated) and run the size check after `vite build` in `npm run build`
-  - [ ] 2.4 Verify: web gate, no request to `fonts.googleapis.com` or `fonts.gstatic.com`
+- [x] 2. Self-hosted fonts and performance budget (web) `[coder]`
+  - [x] 2.1 Record the baseline (initial JS/CSS gzip size, LCP/CLS on the production build) and write `e2e/performance.spec.ts` and `build/checkBundleSize.ts` tests
+  - [x] 2.2 Replace Google Fonts with `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` (latin, swap), preload the Geist woff2; `npm audit` clean for high/critical
+  - [x] 2.3 Add `build/budget.json` (measured + 10%, dated) and run the size check after `vite build` in `npm run build`
+  - [x] 2.4 Verify: web gate, no request to `fonts.googleapis.com` or `fonts.gstatic.com`
 
 - [ ] 3. Motion (web) `[coder]`
   - [ ] 3.1 Write tests: `Reveal` (visible without `IntersectionObserver`, reveals once, no motion classes under reduced motion), axe on revealed sections
