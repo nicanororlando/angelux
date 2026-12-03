@@ -24,7 +24,8 @@ const storageState = await api.storageState()
 await api.dispose()
 
 const browser = await chromium.launch()
-const context = await browser.newContext({ storageState })
+// Reduced motion shows every section in its final state, so axe never measures text mid-reveal.
+const context = await browser.newContext({ storageState, reducedMotion: 'reduce' })
 const findings: { title: string; body: string }[] = []
 const origin = new URL(env.web).origin
 const queue = [`${origin}/`]

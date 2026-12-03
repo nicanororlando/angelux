@@ -32,9 +32,9 @@ Parent tasks 1-2 share `index.html`, `vite.config.ts` and `package.json` (run in
   - [ ] 4.5 e2e `e2e/legal-pages.spec.ts` (desktop and mobile, es and en) and automation `ui/legal-pages.spec.ts` (`@regression @readonly`)
   - [ ] 4.6 Verify: web and automation gates
 
-- [ ] 5. Accessibility audit and measured facts `[opus]`
-  - [ ] 5.1 Extend `e2e/accessibility.spec.ts` to every public route × es/en × light/dark × desktop/mobile
-  - [ ] 5.2 Manual pass in the browser: keyboard only, 200% zoom, 320px reflow, reduced motion; fix findings or record exceptions in the spec
-  - [ ] 5.3 Automation `ui/home-metadata.spec.ts` (`@smoke`): canonical, `og:image`, robots and sitemap
+- [ ] 5. Accessibility audit and measured facts `[opus]` (5.1-5.3 done; 5.4 legal notes and 5.5 wait for task 4)
+  - [x] 5.1 Extend `e2e/accessibility.spec.ts` to every public route × es/en × light/dark × desktop/mobile
+  - [x] 5.2 Manual pass in the browser: keyboard only, 200% zoom, 320px reflow, reduced motion; fix findings or record exceptions in the spec
+  - [x] 5.3 Automation `ui/home-metadata.spec.ts` (`@smoke`): canonical, `og:image`, robots and sitemap
   - [ ] 5.4 Instruction impact: roadmap, `apps/web/CLAUDE.md` (counts, durations, `build/`), specs 05, 11 and 25 notes
   - [ ] 5.5 Verify: web and automation gates

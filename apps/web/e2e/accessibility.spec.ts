@@ -1,7 +1,11 @@
-import { dictionaries } from '@/data/dictionaries'
+import { homePath } from '@/app/locale/paths'
+import { dictionaries, LOCALES } from '@/data/dictionaries'
 import { expect, test } from './fixtures'
 
 const { uiLabels } = dictionaries.es
+
+// Every public page in both locales, including the not-found page.
+const PUBLIC_PATHS = LOCALES.flatMap((locale) => [homePath(locale), `${homePath(locale)}no-existe`])
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test.describe(`${colorScheme} theme`, () => {
@@ -14,13 +18,19 @@ for (const colorScheme of ['light', 'dark'] as const) {
     })
 
     // Unlike jsdom, a real browser lets axe check color contrast and rendered layout.
-    test('home page has no WCAG 2.2 AA violations', async ({ page, makeAxeBuilder }) => {
-      await expect(page.getByRole('main')).toBeVisible()
+    // Reduced motion keeps every section in its final, fully visible state, so axe measures
+    // the contrast of content that would otherwise still be waiting for its reveal.
+    for (const path of PUBLIC_PATHS) {
+      test(`${path} has no WCAG 2.2 AA violations`, async ({ page, makeAxeBuilder }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        await page.goto(path)
+        await expect(page.getByRole('main')).toBeVisible()
 
-      const results = await makeAxeBuilder().analyze()
+        const results = await makeAxeBuilder().analyze()
 
-      expect(results.violations).toEqual([])
-    })
+        expect(results.violations).toEqual([])
+      })
+    }
 
     test('open mobile menu has no WCAG 2.2 AA violations', async ({
       page,

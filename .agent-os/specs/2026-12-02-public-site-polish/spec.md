@@ -147,3 +147,13 @@ Make the public site ready for prod: a privacy notice and terms in es and en, me
   1. Who is named as responsible for the data? A natural person's full name or a company name, and whether a CUIT and a postal address (city/province) are shown.
   2. Which email takes privacy requests? The `email` contact channel has no address yet; an `@angelux.io` address only exists after the domain is bought.
   3. Jurisdiction for the terms: which province's ordinary courts, for example Paraná, Entre Ríos?
+
+## Implementation notes
+
+- **Static head defaults:** React 19 doesn't de-duplicate against tags already in `index.html`, so the static title, description, `og:title`, `og:description` and `og:url` carry `data-seo-default` and `PageMeta` removes them once a page sets its own.
+- **Fonts:** Fontsource names its family `Geist Variable`; `src/styles/index.css` declares its own `@font-face` (`Geist`, `Geist Mono`) on the package's latin woff2 files, so the tokens didn't change.
+- **Measured (production build, 2026-12-03):** initial JS 166,186 B gzip (budget 182,805 B), CSS 11,056 B (budget 12,162 B); LCP ~300 ms desktop, ~1.27 s mobile with 4× CPU; CLS 0 desktop, 0.0003 mobile.
+- **Motion and axe:** while a section is mid-reveal, axe measures blended text colors and reports false contrast failures. Every axe scan (web e2e, automation `ui/home.spec.ts`, `explore/crawl.ts`) runs with reduced motion, which shows the final state.
+- **Manual pass (agent, in-app browser):** 320px in es and en has no horizontal scroll; fonts load from the site itself; head tags switch per locale. Keyboard-only and 200% zoom could not be driven reliably from the browser pane; they're covered by the existing keyboard e2e (hero inquiry, mobile menu, skip link) and the 320px reflow check. A screen reader pass (NVDA) is a developer call-out.
+- **Fixed in passing:** automation `ui/home-navigation.spec.ts` used the link's `href` (`/#services`) as a CSS selector; it now uses the hash.
+- **Dev server:** `seoFiles` also serves `/robots.txt` and `/sitemap.xml` in `npm run dev`, so local automation sees the same files as a deployment.

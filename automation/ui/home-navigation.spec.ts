@@ -19,8 +19,10 @@ test.describe('Home page', () => {
       expect(anchor).toMatch(/#.+/)
       await link.click()
 
-      await expect(page).toHaveURL(new RegExp(`${anchor}$`))
-      await expect(page.locator(anchor as string)).toBeInViewport()
+      // Links carry the locale's home path (`/#services`), so the target is the hash part.
+      const hash = new URL(anchor as string, page.url()).hash
+      await expect(page).toHaveURL(new RegExp(`${hash}$`))
+      await expect(page.locator(hash)).toBeInViewport()
     },
   )
 })

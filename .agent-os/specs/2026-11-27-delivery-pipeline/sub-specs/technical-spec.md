@@ -7,7 +7,8 @@
   - CSP `default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' {faro-origin}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`
   - `X-Robots-Tag: noindex, nofollow` on every host other than exactly `angelux.io` (a Vercel `missing` host condition with an anchored match, e.g. `^angelux\.io$`; `n2a.angelux.io` contains the string `angelux.io`, so an unanchored match would leave n2a indexable); the header test asserts `noindex` on `n2a.angelux.io`
   - Fonts are self-hosted by `2026-12-02-public-site-polish`, which runs before this spec; if it has not shipped when this spec runs, stop and ask
-  - SPA fallback to `/index.html` excluding `/api/`, `/assets/`, `/version.json`, `/config.json`
+  - SPA fallback to `/index.html` excluding `/api/`, `/assets/`, `/version.json`, `/config.json`, and the static files of `2026-12-02-public-site-polish` (`/robots.txt`, `/sitemap.xml`, `/og-image.png`, `/apple-touch-icon.png`, `/favicon.svg`); the legal pages (`/privacidad`, `/terminos`, `/en/*`) fall back to `index.html`
+  - When Faro ships, add its section to the privacy notice (`src/data/{es,en}/legal.ts`)
 - **`/version.json`:** a Vite plugin emits `{ "version": process.env.VERSION ?? "local" }`.
 - **Runtime config** (`src/app/runtimeConfig.ts` + `src/app/configDefaults.ts`):
   - **Shape:** `{ environment, faroUrl?, turnstileSiteKey?, features: { business, contactForm, agents } }`, validated with a schema (no auth or data modes: the backend is always real; DEC-016)

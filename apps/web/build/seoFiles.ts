@@ -53,22 +53,37 @@ export function injectSiteUrl(html: string, siteUrl: string) {
   return html.replaceAll(SITE_URL_PLACEHOLDER, siteUrl)
 }
 
-// Emits robots.txt and sitemap.xml, and writes the public origin into index.html, so the domain lives only in src/config/site.ts.
+/** The generated files, by public path, with their content type. */
+export function seoFileContents() {
+  return {
+    '/robots.txt': { type: 'text/plain', source: buildRobotsTxt(PUBLIC_SITE_URL) },
+    '/sitemap.xml': {
+      type: 'application/xml',
+      source: buildSitemapXml(PUBLIC_SITE_URL, SITEMAP_PAGES, HREFLANG),
+    },
+  }
+}
+
+// Emits robots.txt and sitemap.xml (and serves them in dev, so local automation sees the same
+// files as a deployment), and writes the public origin into index.html, so the domain lives
+// only in src/config/site.ts.
 export function seoFiles(): Plugin {
+  const files = seoFileContents()
   return {
     name: 'angelux:seo-files',
     transformIndexHtml: (html) => injectSiteUrl(html, PUBLIC_SITE_URL),
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const file = files[req.url as keyof typeof files]
+        if (!file) return next()
+        res.setHeader('Content-Type', `${file.type}; charset=utf-8`)
+        res.end(file.source)
+      })
+    },
     generateBundle() {
-      this.emitFile({
-        type: 'asset',
-        fileName: 'robots.txt',
-        source: buildRobotsTxt(PUBLIC_SITE_URL),
-      })
-      this.emitFile({
-        type: 'asset',
-        fileName: 'sitemap.xml',
-        source: buildSitemapXml(PUBLIC_SITE_URL, SITEMAP_PAGES, HREFLANG),
-      })
+      for (const [path, { source }] of Object.entries(files)) {
+        this.emitFile({ type: 'asset', fileName: path.slice(1), source })
+      }
     },
   }
 }

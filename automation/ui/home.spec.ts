@@ -23,6 +23,8 @@ test.describe('home', () => {
     'has no axe violations (WCAG 2.2 AA)',
     { tag: ['@smoke', '@readonly'] },
     async ({ page, makeAxeBuilder }) => {
+      // Reduced motion shows every section in its final state, so axe never measures text mid-reveal.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto('/')
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       const { violations } = await makeAxeBuilder().analyze()

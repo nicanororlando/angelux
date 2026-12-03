@@ -3,6 +3,7 @@ import {
   buildRobotsTxt,
   buildSitemapXml,
   injectSiteUrl,
+  seoFileContents,
   SITE_URL_PLACEHOLDER,
   type SitemapPage,
 } from './seoFiles.ts'
@@ -66,5 +67,16 @@ describe('injectSiteUrl', () => {
 
   it('leaves html without placeholders untouched', () => {
     expect(injectSiteUrl('<p>hi</p>', siteUrl)).toBe('<p>hi</p>')
+  })
+})
+
+describe('seoFileContents', () => {
+  it('serves robots.txt as text and sitemap.xml as xml for the public origin', () => {
+    const files = seoFileContents()
+
+    expect(files['/robots.txt'].type).toBe('text/plain')
+    expect(files['/robots.txt'].source).toMatch(/^Sitemap: https:\/\/.+\/sitemap\.xml$/m)
+    expect(files['/sitemap.xml'].type).toBe('application/xml')
+    expect(files['/sitemap.xml'].source).toContain('<urlset')
   })
 })

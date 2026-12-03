@@ -23,7 +23,7 @@ Tailwind 4 is CSS-first (`@theme`). For HTML/CSS/browser JS work, use the `moder
 
 ## Commands
 
-Run from `apps/web`. Durations are approximate; use them to spot a hung command, not as limits. Measured in `2026-12-01-hero-whatsapp` (Windows, Node 26; CI uses Node 24): lint + format check ~4 s, typecheck ~2 s, `npm test` ~22 s (36 files, 324 tests), `test:coverage` ~20 s (lines 94%, functions 88%), build ~2 s, `test:e2e` ~28 s including the build (83 passed, 7 skipped by viewport: desktop and mobile Chromium).
+Run from `apps/web`. Durations are approximate; use them to spot a hung command, not as limits. Measured in `2026-12-02-public-site-polish` (Windows, Node 26; CI uses Node 24): lint + format check ~4 s, typecheck ~2 s, `npm test` ~25 s (43 files, 377 tests), build ~3 s including the bundle-size check, `test:e2e` ~40 s plus the build (116 passed, 10 skipped by viewport: desktop and mobile Chromium).
 
 ```bash
 npm run dev              # Vite against the real API (/api proxy)
@@ -53,8 +53,12 @@ src/
   styles/        tokens.ts (source of truth), theme.css, utilities.css, index.css, AppProviders.tsx
   test/          setup.ts, render.tsx (renderWithProviders), css.ts (contrast helpers)
 e2e/             Playwright specs and fixtures.ts
+build/           Vite plugins and build checks: seoFiles (robots, sitemap, site URL in index.html), fontPreload, checkBundleSize + budget.json
+scripts/         One-off generators run by hand (og-image.mjs renders public/og-image.png and apple-touch-icon.png)
 public/          Static assets
 ```
+
+The public origin lives only in `src/config/site.ts` (`PUBLIC_SITE_URL`); canonical, Open Graph, sitemap and robots always name prod, because the same build is promoted from n2a. Pages set their head with `PageMeta` (`src/components/seo`). Section motion goes through `Reveal` (`src/components/ui`): it renders content fully visible under reduced motion or without `IntersectionObserver`, so axe scans in e2e run with `reducedMotion: 'reduce'` to measure final colors.
 
 `vercel.json`: static host config.
 
