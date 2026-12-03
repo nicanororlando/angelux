@@ -1,4 +1,5 @@
 import { Heading } from '@/components/ui/Heading'
+import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SECTION_IDS } from '@/data/sectionIds'
 import { useCopy } from '@/hooks/useCopy'
@@ -24,11 +25,11 @@ export function AboutSection() {
   return (
     <Section id={SECTION_IDS.about} intro={sectionIntros.about} tone="muted">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="flex flex-col gap-8">
+        <Reveal className="flex flex-col gap-8">
           <TextBlock title={about.philosophyTitle} paragraphs={about.philosophy} />
           <TextBlock title={about.approachTitle} paragraphs={about.approach} />
-        </div>
-        <div className="flex flex-col gap-4">
+        </Reveal>
+        <Reveal delay={1} className="flex flex-col gap-4">
           <Heading level={3} size="subtitle" className="text-ink">
             {about.valuesTitle}
           </Heading>
@@ -40,7 +41,7 @@ export function AboutSection() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </Section>
   )

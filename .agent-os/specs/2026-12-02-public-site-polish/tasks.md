@@ -17,12 +17,12 @@ Parent tasks 1-2 share `index.html`, `vite.config.ts` and `package.json` (run in
   - [x] 2.3 Add `build/budget.json` (measured + 10%, dated) and run the size check after `vite build` in `npm run build`
   - [x] 2.4 Verify: web gate, no request to `fonts.googleapis.com` or `fonts.gstatic.com`
 
-- [ ] 3. Motion (web) `[coder]`
-  - [ ] 3.1 Write tests: `Reveal` (visible without `IntersectionObserver`, reveals once, no motion classes under reduced motion), axe on revealed sections
-  - [ ] 3.2 Implement `src/components/ui/Reveal.tsx` with the motion tokens; apply to `SectionHeader`, card grids (stagger capped at 4) and the hero entrance
-  - [ ] 3.3 Add `motion-reduce` variants to `src/components/shadcn/{dialog,sheet,dropdown-menu}.tsx`
-  - [ ] 3.4 e2e: with `reducedMotion: 'reduce'` every section is visible without waiting; no layout shift from reveals (CLS)
-  - [ ] 3.5 Verify: web gate
+- [x] 3. Motion (web) `[coder]`
+  - [x] 3.1 Write tests: `Reveal` (visible without `IntersectionObserver`, reveals once, no motion classes under reduced motion), axe on revealed sections
+  - [x] 3.2 Implement `src/components/ui/Reveal.tsx` with the motion tokens; apply to `SectionHeader`, card grids (stagger capped at 4) and the hero entrance
+  - [x] 3.3 Add `motion-reduce` variants to `src/components/shadcn/{dialog,sheet,dropdown-menu}.tsx`
+  - [x] 3.4 e2e: with `reducedMotion: 'reduce'` every section is visible without waiting; no layout shift from reveals (CLS)
+  - [x] 3.5 Verify: web gate
 
 - [ ] 4. Legal pages (web) `[coder]` — blocked by the spec's open questions
   - [ ] 4.1 Write tests: routes and `pagePath` per locale, language switch keeps the page, `legal.ts` parity, footer legal links, inquiry step 5 privacy link keeps the answers, axe per page and theme
