@@ -1,5 +1,6 @@
 import { Card } from '@/components/ui/Card'
 import { Heading } from '@/components/ui/Heading'
+import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SECTION_IDS } from '@/data/sectionIds'
 import { useCopy } from '@/hooks/useCopy'
@@ -11,7 +12,7 @@ export function HowWeWorkSection() {
     <Section id={SECTION_IDS.process} intro={sectionIntros[SECTION_IDS.process]} tone="muted">
       <ol className="grid gap-6 lg:grid-cols-4">
         {process.steps.map((step, index) => (
-          <li key={step.id} className="relative">
+          <Reveal as="li" key={step.id} delay={index} className="relative">
             <Card className="flex h-full flex-col gap-3">
               <span aria-hidden="true" className="font-mono text-eyebrow text-primary">
                 {String(index + 1).padStart(2, '0')}
@@ -33,7 +34,7 @@ export function HowWeWorkSection() {
                 className="absolute top-1/2 -right-6 hidden h-px w-6 bg-border-strong lg:block"
               />
             )}
-          </li>
+          </Reveal>
         ))}
       </ol>
     </Section>

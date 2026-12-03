@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { HeroVisual } from '@/components/sections/hero/HeroVisual'
 import { Button } from '@/components/ui/Button'
 import { GlowPanel } from '@/components/ui/GlowPanel'
+import { Reveal } from '@/components/ui/Reveal'
 import { Heading } from '@/components/ui/Heading'
 import { SECTION_IDS } from '@/data/sectionIds'
 import { useCopy } from '@/hooks/useCopy'
@@ -21,7 +22,7 @@ export function Hero({ primaryAction }: HeroProps) {
     <section id={SECTION_IDS.home} aria-labelledby={HERO_TITLE_ID} className="px-3 pt-3 sm:px-4">
       <GlowPanel className="mx-auto max-w-wide px-6 py-20 sm:py-28 lg:py-32">
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
-          <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left">
+          <Reveal className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left">
             <p className="font-mono text-eyebrow text-lime uppercase">{site.slogan}</p>
             <Heading level={1} id={HERO_TITLE_ID}>
               {site.message}
@@ -42,8 +43,10 @@ export function Hero({ primaryAction }: HeroProps) {
                 {site.secondaryCta.label}
               </Button>
             </div>
-          </div>
-          <HeroVisual className="hidden w-full max-w-sm justify-self-center lg:block" />
+          </Reveal>
+          <Reveal delay={1} className="hidden w-full max-w-sm justify-self-center lg:block">
+            <HeroVisual className="w-full" />
+          </Reveal>
         </div>
       </GlowPanel>
     </section>

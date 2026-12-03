@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui/Badge'
 import { Card } from '@/components/ui/Card'
 import { Heading } from '@/components/ui/Heading'
+import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SECTION_IDS } from '@/data/sectionIds'
 import type { UseCase, UseCasesCopy } from '@/data/types'
@@ -39,8 +40,10 @@ export function UseCasesSection() {
   return (
     <Section id={SECTION_IDS.useCases} intro={sectionIntros[SECTION_IDS.useCases]}>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {useCases.items.map((item) => (
-          <UseCaseCard key={item.title} item={item} copy={useCases} />
+        {useCases.items.map((item, index) => (
+          <Reveal key={item.title} delay={index % 3} className="h-full">
+            <UseCaseCard item={item} copy={useCases} />
+          </Reveal>
         ))}
       </div>
       <p className="mt-10 text-center text-sm text-ink-muted">{useCases.note}</p>
