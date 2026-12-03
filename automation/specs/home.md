@@ -22,3 +22,13 @@
 1. Open `/` on a desktop viewport.
 2. In the banner's "Principal" navigation, click the first link.
 3. Expect the URL to end with that link's anchor and the target section to be in the viewport.
+
+### 1.3 Interactive examples and process steps
+
+**File:** `ui/home-sections.spec.ts`
+**Tags:** `@regression @readonly`
+
+1. Open `/`.
+2. In "Casos de uso", expect six example tabs with the first selected and one visible panel.
+3. Click the third tab: it is selected and its panel shows. Press ArrowLeft: the second tab is focused and selected, and still one panel shows.
+4. In "Cómo trabajamos", expect four steps, each with its number (1-4) centered over its card, on desktop and mobile.
