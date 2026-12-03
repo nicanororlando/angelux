@@ -20,7 +20,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 export function Footer({ channels }: FooterProps) {
   const copy = useCopy()
   const locale = useLocale()
-  const { footerNavigation, site, uiLabels } = copy
+  const { footerNavigation, inquiry, site, uiLabels } = copy
   const liveChannels = (channels ?? copy.contactChannels).filter((channel) => channel.href)
 
   return (
@@ -59,6 +59,10 @@ export function Footer({ channels }: FooterProps) {
                   })}
                 >
                   {channel.label}
+                  {channel.kind === 'whatsapp' && ' '}
+                  {channel.kind === 'whatsapp' && (
+                    <span className="sr-only">{inquiry.newTabHint}</span>
+                  )}
                 </a>
               </li>
             ))}

@@ -54,8 +54,8 @@ Hero, services, how we work, illustrative use cases (never fabricated), about, F
 - **Sales:** configurable pipeline, activities, funnel, and the **Sales agent** (follow-ups, proposals, funnel analysis).
 - **Personal onboarding and skills:** Angelux interviews each user to learn their role and how they work, keeps a private context the agents use, and turns their routines into skills they can refine with a guided builder or with the agent.
 - **Internal mode:** the Angelux team supports clients only with the owner's temporary permission ("act as" with sensitive actions blocked), plus an internal console for organizations, switches, and system health.
-- **Later:** WhatsApp and Gmail agents (confirmation before sending), an Analysis agent, RAG over each business's documents, plans and billing, self-service sign-up, ARCA e-invoicing.
+- **Later:** WhatsApp and Gmail agents (confirmation before sending, except owner-approved automatic replies under DEC-033), an Analysis agent, RAG over each business's documents, plans and billing, self-service sign-up, ARCA e-invoicing.
 
 ### Out of scope until explicitly decided
 
-Payments and subscriptions, prices or plans, social sign-in, sending messages without human confirmation, fabricated testimonials or results.
+Payments and subscriptions, prices or plans, social sign-in, sending messages without human confirmation (except the DEC-033 template replies), fabricated testimonials or results.

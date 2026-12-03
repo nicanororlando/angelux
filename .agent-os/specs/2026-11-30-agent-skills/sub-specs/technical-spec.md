@@ -115,4 +115,4 @@ New action `agents:configure` (`OWNER`, `ADMIN`) in `permissions.json`. Organiza
 - **Automation:** `ui/onboarding-personal.spec.ts` (chat and form paths, summary apply, skip and resume) and `api/skills.spec.ts` (isolation between two users, organization skill permissions, version restore, import sanitization, `propose_skill` draft).
 - **Instruction impact:**
   - **before:** `permissions.json` (`agents:configure`)
-  - **after:** `ai-engine.overview` (layers and precedence), `security.md`, `web.overview` (welcome route), the roadmap
+  - **after:** `services/ai-engine/CLAUDE.md` (layers and precedence), `security.md`, `apps/web/CLAUDE.md` (welcome route), the roadmap

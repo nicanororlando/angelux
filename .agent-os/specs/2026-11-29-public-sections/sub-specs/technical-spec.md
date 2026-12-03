@@ -21,3 +21,7 @@ All copy lives in `src/data/{es,en}/*` (es-AR voseo; English written natively, n
 - **E2E:** hero CTAs, nav links, the footer FAQ link, and accordion keyboard use, in both locales and both themes, with axe.
 - **Open question:** the drafted copy is confirmed in review, especially the FAQ about markets outside Argentina.
 - **Instruction impact (after):** the roadmap.
+
+## Later changes
+
+- `2026-12-01-hero-whatsapp`: the hero's primary CTA is now "Contanos qué necesitás" / "Tell us what you need" and opens the guided WhatsApp form. The header keeps "Hablemos" → contact.

@@ -2,7 +2,7 @@
 
 > Style: SPA (public + private areas) + **BFF gateway** in front of a **modular business service** and an **AI engine** (microservices + BFF, minimal set)
 > Repo layout: single repo · Automation owner: this repo
-> Decided: 2026-11-29 (DEC-010 revised, DEC-014, DEC-016, DEC-021, DEC-022)
+> Decided: 2026-11-29 (DEC-010 revised, DEC-016, DEC-021, DEC-022, DEC-024)
 
 ## Why this style
 
@@ -76,6 +76,6 @@ Architecture tests fail when a module misses a part.
 
 ## Evolution path
 
-- **Channels (WhatsApp, Gmail):** per-organization connected accounts, tokens in Key Vault, confirmation before sending (Phase 8, ADR)
-- **Commercial stage:** self-service sign-up, plans and billing updating entitlements, roles UI (Phase 9, ADR)
+- **Channels:** WhatsApp is a `Conversations` module in business-svc (Cloud API with webhooks, channel adapter; DEC-032); Gmail goes through a reviewed MCP server (DEC-028); credentials per organization in Key Vault; sends are confirmed per message, except owner-approved templates triggered by deterministic rules (DEC-033) (Stage 8)
+- **Commercial stage:** self-service sign-up, plans and billing updating entitlements, roles UI (Stage 9, ADR)
 - **Split business-svc** modules into services only with evidence (scaling or ownership)

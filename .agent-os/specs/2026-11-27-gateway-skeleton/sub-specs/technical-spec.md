@@ -1,6 +1,6 @@
 # Technical Spec: Gateway Skeleton
 
-Follow `.github/stacks/java-remote/profile.md` › Skeleton and the `gateway.*` instructions (no cache, single consumer). Security: `security.md` §1. **Project deviation (DEC-020):** the gateway stores sessions (MongoDB `gateway`, technical data only) and acts as an OAuth2 **client**, not only a resource server.
+Follow `<agent-os plugin>/stacks/java-remote/profile.md` › Skeleton and `apps/gateway/CLAUDE.md` and `.claude/rules/gateway-*.md` (no cache, single consumer). Security: `security.md` §1. **Project deviation (DEC-020):** the gateway stores sessions (MongoDB `gateway`, technical data only) and acts as an OAuth2 **client**, not only a resource server.
 
 ## Authentication
 
@@ -42,7 +42,7 @@ Follow `.github/stacks/java-remote/profile.md` › Skeleton and the `gateway.*` 
   - 5 s timeout; breaker; `GET`-only retries; envelopes and statuses pass through; timeouts and `5xx` → `503 upstream_unavailable`
   - **SSE routes** (marked in the allowlist, e.g. spec 13 `boards/{bid}/events`): streamed without buffering, no response timeout, an idle timeout of 45 s (heartbeats every 20 s), and a maximum of 30 min before the client reconnects
 - **`AiForwarder`:** `/api/ai/**` → `AI_ENGINE_BASE_URL` (disabled until spec 12 via config); SSE streamed through without buffering; 60 s timeout; body ≤ 256 KB. It sets `X-Organization-Id` from the session's active organization (any client-supplied value is stripped); ai-engine still verifies the membership.
-- **Authorization boundary:** the gateway authenticates and allowlists; organization and resource authorization happen downstream (`gateway.critical-rules` exception).
+- **Authorization boundary:** the gateway authenticates and allowlists; organization and resource authorization happen downstream (`apps/gateway/CLAUDE.md` exception).
 
 ## Local stack
 
@@ -67,4 +67,4 @@ Root `compose.yaml` + `.env.example`:
 
 ## Instruction impact (after)
 
-`gateway.overview` project specifics (OAuth2 client + session store deviation, filters, compose); the `copilot-instructions.md` commands; the roadmap.
+`apps/gateway/CLAUDE.md` project specifics (OAuth2 client + session store deviation, filters, compose); the `CLAUDE.md` commands; the roadmap.

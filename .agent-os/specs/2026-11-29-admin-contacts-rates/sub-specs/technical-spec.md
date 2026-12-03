@@ -40,5 +40,5 @@ Choose the rate provider: DolarApi (`/v1/dolares/blue`) or Bluelytics (`/v2/late
 
 ## Notes
 
-- The rate client follows `business-svc.critical-rules` §6 (typed client, resilience, response validation).
+- The rate client follows `services/business-svc/CLAUDE.md` §6 (typed client, resilience, response validation).
 - **Instruction impact (after):** the roadmap.

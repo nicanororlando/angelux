@@ -1,6 +1,6 @@
 # Spec: Infra Skeleton
 
-> Created: 2026-11-27 · Status: Planning · Order: 04 · Roadmap: Phase 0 - Infrastructure
+> Created: 2026-11-27 · Status: Planning · Order: 04 · Roadmap: Stage 0 - Infrastructure
 
 ## Overview
 

@@ -25,6 +25,11 @@ export const sectionIntros: Record<ContentSectionId, SectionIntro> = {
     description:
       'Entendemos los problemas reales de cada negocio y aplicamos la tecnología adecuada para resolverlos, con soluciones prácticas, adaptables y de valor medible.',
   },
+  faq: {
+    eyebrow: 'Preguntas frecuentes',
+    title: 'Lo que suelen preguntarnos',
+    description: 'Respuestas breves sobre cómo trabajamos, qué necesitás y cómo empezar.',
+  },
   contact: {
     eyebrow: 'Contacto',
     title: 'Hablemos de tu próximo paso',

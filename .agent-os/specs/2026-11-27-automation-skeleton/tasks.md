@@ -1,6 +1,6 @@
 # Tasks: Automation Skeleton (Order 02)
 
-- [x] 1. Prepare instructions: update `automation.overview` per the technical spec's instruction impact (before); verify no placeholders and that links resolve
+- [x] 1. Prepare instructions: update `automation/CLAUDE.md` per the technical spec's instruction impact (before); verify no placeholders and that links resolve
 - [x] 2. Scaffold & guards
   - [x] 2.1 Write `fixtures/guards.spec.ts` (local-only `guards` project): a readonly env fails untagged tests, blocks a POST, `dataFactory` throws, `apiClient` refuses other origins, and a cross-origin redirect carries neither the bypass header nor the cookie
   - [x] 2.2 Scaffold, install, and add the config files and the lint rule

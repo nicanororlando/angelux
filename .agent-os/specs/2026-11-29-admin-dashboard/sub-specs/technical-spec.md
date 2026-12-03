@@ -41,4 +41,4 @@ Builds on specs 16-18. Metrics are derived from records, never hard-coded (DEC-0
 ## Notes
 
 - **Automation:** `ui/dashboard.spec.ts` (a seeded test organization; displayed values equal the fixture).
-- **Instruction impact (after):** `web.overview` (charts row now covers Administration), the roadmap.
+- **Instruction impact (after):** `apps/web/CLAUDE.md` (charts row now covers Administration), the roadmap.

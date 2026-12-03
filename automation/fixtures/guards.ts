@@ -53,7 +53,18 @@ export function createApiClient(request: APIRequestContext, opts: ApiClientOptio
     if (opts.readonly && !SAFE_METHODS.has(method)) throw new Error(WRITE_BLOCKED)
     const headers = { ...options.headers }
     if (opts.header && opts.token) headers[opts.header] = opts.token
-    return request.fetch(url.href, { method, headers, data: options.data, maxRedirects: 0 })
+    try {
+      return await request.fetch(url.href, {
+        method,
+        headers,
+        data: options.data,
+        maxRedirects: 0,
+      })
+    } catch (error) {
+      // Playwright's call log prints request headers: keep the secret out of reports
+      const message = error instanceof Error ? error.message : String(error)
+      throw new Error(opts.token ? message.replaceAll(opts.token, '***') : message)
+    }
   }
 
   return {

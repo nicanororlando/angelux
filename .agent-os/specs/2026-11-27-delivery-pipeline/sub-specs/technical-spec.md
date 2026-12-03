@@ -4,8 +4,9 @@
 
 - **`vercel.json`:**
   - headers for every path: HSTS, `nosniff`, `strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, COOP `same-origin`, `X-Frame-Options: DENY`
-  - CSP `default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' {faro-origin}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`
-  - `X-Robots-Tag: noindex, nofollow` on every host **missing** `angelux.io`
+  - CSP `default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' {faro-origin}; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'`
+  - `X-Robots-Tag: noindex, nofollow` on every host other than exactly `angelux.io` (a Vercel `missing` host condition with an anchored match, e.g. `^angelux\.io$`; `n2a.angelux.io` contains the string `angelux.io`, so an unanchored match would leave n2a indexable); the header test asserts `noindex` on `n2a.angelux.io`
+  - Fonts are self-hosted by `2026-12-02-public-site-polish`, which runs before this spec; if it has not shipped when this spec runs, stop and ask
   - SPA fallback to `/index.html` excluding `/api/`, `/assets/`, `/version.json`, `/config.json`
 - **`/version.json`:** a Vite plugin emits `{ "version": process.env.VERSION ?? "local" }`.
 - **Runtime config** (`src/app/runtimeConfig.ts` + `src/app/configDefaults.ts`):
@@ -32,7 +33,7 @@
 - `GRAFANA_CLOUD_ACCESS_POLICY_TOKEN` is a sensitive HCP variable.
 - **Runbooks:** `docs/runbooks/{availability-burn-rate,prod-readonly-failing,js-error-spike}.md`.
 
-## Workflows (from `.github/templates/workflows/`)
+## Workflows (from `<agent-os plugin>/templates/workflows/`)
 
 - **`deploy.yml`:**
   - `security` → `build`: web gate; `vercel pull` (n2a ids) + `VERSION=$GITHUB_SHA vercel build --prod`; `tar` `.vercel/output` → `web-{sha}.tgz`; `gh release create web-{sha}` (prerelease); build provenance; SPDX SBOM of `apps/web`
@@ -44,7 +45,8 @@
 ## Repository settings
 
 - Environments `n2a` (no reviewers: deploys automatically from `main`), `prod` (reviewer nicanororlando; `main` only), and `automation-{env}` (no reviewers); variables and secrets per `delivery.md`.
-- Protect `main`: PR only; required checks: component gates + `security / ...`.
+- Protect `main`: PR only; required checks: component gates + `security / ...`; no force pushes.
+- Ruleset on `main`: automatic Copilot code review on every PR, including new pushes (DEC-031). No required approvals (the agent acts with the developer's account and can't approve its own PRs).
 
 ## Security
 
@@ -52,7 +54,6 @@
 - XSS → `script-src 'self'`.
 - Clickjacking → `frame-ancestors`.
 - Indexing of n2a → noindex + protection.
-- **Accepted risk (ADR):** Google Fonts origins until Phase 4 self-hosts them.
 
 ## Open questions (task 1)
 
@@ -63,4 +64,8 @@
 ## Instruction impact
 
 - **Before:** ADR "CSP for the static site" (next DEC number).
-- **After:** `delivery.md` (artifact, durations, ids, dashboards); `web.overview` (`vercel.json`, runtime config); the roadmap.
+- **After:** `delivery.md` (artifact, durations, ids, dashboards); `apps/web/CLAUDE.md` (`vercel.json`, runtime config); the roadmap.
+
+## Follow-up from `2026-12-01-hero-whatsapp`
+
+- With Faro, add a `trackEvent` API to `src/lib/telemetry.ts` for the guided form's steps and the WhatsApp link clicks, with no personal data (never the name, note, or message).

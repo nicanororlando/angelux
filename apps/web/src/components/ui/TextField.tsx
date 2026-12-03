@@ -22,6 +22,7 @@ export type TextFieldProps = {
   disabled?: boolean
   placeholder?: string
   autoComplete?: string
+  maxLength?: number
   className?: string
 }
 

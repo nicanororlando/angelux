@@ -65,4 +65,4 @@ Module enabled by the organization's configuration (`SALES`). Agent rules: `secu
   - k6 `automation/perf/capacity.js` on n2a, on demand (`workflow_dispatch`) before each scale decision and monthly (n2a raised to M10 for the run if Flex throttles): 150 virtual users across organizations (navigation, lists, dashboard, Kanban moves) plus 200 open board SSE streams
   - thresholds: API p95 < 500 ms, errors < 0.1%, replicas stay within max; agents are excluded (covered by evals)
 - **Automation:** `ui/sales.spec.ts` (stages, drag, inquiry → opportunity → won → draft invoice) and `api/sales-agent.spec.ts` (`@regression` nightly on n2a).
-- **Instruction impact (after):** `ai-engine.overview` (subagent list), `web.overview` (Kanban pattern), the roadmap.
+- **Instruction impact (after):** `services/ai-engine/CLAUDE.md` (subagent list), `apps/web/CLAUDE.md` (Kanban pattern), the roadmap.
