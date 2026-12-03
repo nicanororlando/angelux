@@ -19,6 +19,10 @@
   --color-lime-foreground: #111a15;
   --color-teal: #0e7268;
   --color-teal-soft: #ddf2ef;
+  --color-lavender-soft: #e8eafc;
+  --color-amber-soft: #fdf1c8;
+  --color-sky-soft: #def0f9;
+  --color-rose-soft: #fce6f0;
   --color-deep: #12382a;
   --color-deep-end: #08190f;
   --color-glow: #46be7d;
@@ -89,6 +93,10 @@
     --color-primary-foreground: #08190f;
     --color-teal: #4fd1c5;
     --color-teal-soft: #0f2d2a;
+    --color-lavender-soft: #1d2040;
+    --color-amber-soft: #33290b;
+    --color-sky-soft: #0f2936;
+    --color-rose-soft: #371a28;
     --color-error: #f97066;
   }
 

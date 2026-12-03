@@ -42,6 +42,32 @@ for (const locale of LOCALES) {
         await expect(page.getByRole('link', { name: services.cta.label })).toBeVisible()
       })
 
+      test('the examples switch with a click and with the keyboard', async ({
+        page,
+        makeAxeBuilder,
+      }) => {
+        const section = page.locator(`#${SECTION_IDS.useCases}`)
+        const [first, second, third] = useCases.items
+        await expect(section.getByRole('tabpanel')).toHaveCount(1)
+        await expect(section.getByText(first!.solution)).toBeVisible()
+
+        await section.getByRole('tab', { name: third!.title }).click()
+        await expect(section.getByRole('tab', { name: third!.title })).toHaveAttribute(
+          'aria-selected',
+          'true',
+        )
+        await expect(section.getByText(third!.solution)).toBeVisible()
+        await expect(section.getByText(first!.solution)).toBeHidden()
+
+        await page.keyboard.press('ArrowLeft')
+        await expect(section.getByRole('tab', { name: second!.title })).toBeFocused()
+        await expect(section.getByText(second!.solution)).toBeVisible()
+        await expect(section.getByText(third!.solution)).toBeHidden()
+
+        const results = await makeAxeBuilder().include(`#${SECTION_IDS.useCases}`).analyze()
+        expect(results.violations).toEqual([])
+      })
+
       test('the footer links to the FAQ, whose accordion works with the keyboard', async ({
         page,
       }) => {
@@ -69,6 +95,25 @@ for (const locale of LOCALES) {
     })
   }
 }
+
+test.describe('process steps', () => {
+  for (const width of [390, 1280]) {
+    test(`center each step number over its card at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/')
+      const steps = page.locator(`#${SECTION_IDS.process} ol > li`)
+      await steps.first().scrollIntoViewIfNeeded()
+
+      for (const step of await steps.all()) {
+        await step.scrollIntoViewIfNeeded()
+        const number = await step.locator('[aria-hidden="true"] > span').first().boundingBox()
+        const card = await step.locator(':scope > div').last().boundingBox()
+        const center = (box: { x: number; width: number }) => box.x + box.width / 2
+        expect(Math.abs(center(number!) - center(card!))).toBeLessThanOrEqual(1)
+      }
+    })
+  }
+})
 
 test.describe('responsive layout', () => {
   for (const width of [360, 768, 1280, 1920]) {

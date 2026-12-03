@@ -23,6 +23,16 @@ test.describe('reduced motion', () => {
     }
     await expect(page.locator('[data-revealed]')).toHaveCount(0)
   })
+
+  test('shows the service illustrations and step numbers at full size, without waiting', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    for (const pop of await page.locator('.reveal-pop').all()) {
+      await expect(pop).toHaveCSS('opacity', '1')
+      await expect(pop).toHaveCSS('scale', 'none')
+    }
+  })
 })
 
 test.describe('motion allowed', () => {
@@ -57,5 +67,15 @@ test.describe('motion allowed', () => {
 
     const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls)
     expect(cls).toBeLessThan(0.1)
+  })
+
+  test('the reading progress bar fills as the page scrolls', async ({ page }) => {
+    await page.goto('/')
+    const bar = page.locator('header .scroll-progress')
+    const width = () => bar.evaluate((element) => element.getBoundingClientRect().width)
+
+    expect(await width()).toBe(0)
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    await expect.poll(width).toBeGreaterThan(300)
   })
 })

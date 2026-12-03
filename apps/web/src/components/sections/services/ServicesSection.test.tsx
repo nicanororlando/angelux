@@ -36,6 +36,18 @@ describe.each(LOCALES)('services data and section (%s)', (locale) => {
     )
   })
 
+  it('gives every service a decorative illustration on its own tint', () => {
+    renderSection()
+    const tints = services.items.map((item) => {
+      const card = screen.getByRole('heading', { level: 3, name: item.title }).closest('article')!
+      const visual = card.querySelector(':scope > [aria-hidden="true"]:not(.pointer-events-none)')!
+      expect(visual).toBeInTheDocument()
+      expect(visual).toHaveTextContent('')
+      return [...visual.classList].find((name) => name.endsWith('-soft'))
+    })
+    expect(new Set(tints).size).toBe(services.items.length)
+  })
+
   it('has no accessibility violations', async () => {
     const { container } = renderSection()
     expect(await axe(container)).toHaveNoViolations()

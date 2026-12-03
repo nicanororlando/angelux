@@ -20,7 +20,7 @@ export function Hero({ primaryAction }: HeroProps) {
 
   return (
     <section id={SECTION_IDS.home} aria-labelledby={HERO_TITLE_ID} className="px-3 pt-3 sm:px-4">
-      <GlowPanel className="mx-auto max-w-wide px-6 py-20 sm:py-28 lg:py-32">
+      <GlowPanel className="mx-auto max-w-wide scroll-recede px-6 py-20 sm:py-28 lg:py-32">
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
           <Reveal className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left">
             <p className="font-mono text-eyebrow text-lime uppercase">{site.slogan}</p>

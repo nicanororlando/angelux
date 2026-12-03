@@ -32,6 +32,7 @@
 | `primary` / `primary-hover` / `primary-soft` | `#165a3c` / `#114a31` / `#e0eee6` | Buttons, links, focus / hover / soft background |
 | `lime` / `lime-hover` | `#c4f43f` / `#d4fa72` | Brand highlight, CTA on dark, `::selection` |
 | `teal` / `teal-soft` | `#0e7268` / `#ddf2ef` | Secondary accent |
+| `lavender-soft` / `amber-soft` / `sky-soft` / `rose-soft` | `#e8eafc` / `#fdf1c8` / `#def0f9` / `#fce6f0` | Pastel tints behind illustrations and highlighted blocks (text on them is `ink`; `amber-soft` also takes `ink-muted` and `ink-subtle`) |
 | `deep` / `deep-end` / `glow` | `#12382a` / `#08190f` / `#46be7d` | GlowPanel gradient and radial glow |
 | `error` | `#b42318` | Form errors |
 
@@ -105,6 +106,7 @@ Same token names; values switch under `.dark` on `html` (`tokens.ts` holds `ligh
 | `lime` / `lime-hover` | `#c4f43f` / `#d4fa72` | unchanged |
 | `lime-foreground` (text on lime) | `#111a15` | `#111a15` (unchanged) |
 | `teal` / `teal-soft` | `#0e7268` / `#ddf2ef` | `#4fd1c5` / `#0f2d2a` |
+| `lavender-soft` / `amber-soft` / `sky-soft` / `rose-soft` | `#e8eafc` / `#fdf1c8` / `#def0f9` / `#fce6f0` | `#1d2040` / `#33290b` / `#0f2936` / `#371a28` |
 | `error` | `#b42318` | `#f97066` |
 | `deep` / `deep-end` / `glow` | unchanged (GlowPanel looks the same in both themes) | |
 

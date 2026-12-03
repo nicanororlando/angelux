@@ -18,3 +18,160 @@
 @utility bg-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
+/* Light that follows the mouse (PointerGlow); trackPointerGlow sets --glow-x / --glow-y on the parent. */
+@utility bg-pointer-glow {
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-glow) 18%, transparent),
+    transparent
+  );
+  translate: calc(var(--glow-x, 50%) - 50%) calc(var(--glow-y, 50%) - 50%);
+}
+
+/* One-shot SVG entrances (HeroVisual). Static under reduced motion; durations are the slow and base tokens. */
+@utility draw-line {
+  @media (prefers-reduced-motion: no-preference) {
+    stroke-dasharray: 1;
+    animation: draw-line 550ms var(--ease-soft) var(--draw-delay, 0ms) both;
+  }
+}
+
+@utility pop-in {
+  @media (prefers-reduced-motion: no-preference) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pop-in 350ms var(--ease-soft) var(--draw-delay, 0ms) both;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+/* Children of a Reveal pop in after it. Visible by default: only a Reveal that is still pending hides them. */
+@utility reveal-pop {
+  transition:
+    opacity 350ms var(--ease-soft) var(--pop-delay, 250ms),
+    scale 550ms var(--ease-soft) var(--pop-delay, 250ms);
+
+  [data-revealed='false'] & {
+    opacity: 0;
+    scale: 0.8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/*
+ * Dashed connector whose dashes run forward. It runs for under five seconds after its Reveal (no pause
+ * control needed, WCAG 2.2.2) and again while a [data-flow] ancestor is hovered. The element is 8px
+ * wider than its clipping parent, so only `translate` animates.
+ */
+@utility dash-run {
+  background-image: linear-gradient(to right, var(--color-border-strong) 50%, transparent 0);
+  background-size: 8px 100%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-revealed='true'] & {
+      animation: dash-run 1.2s linear 4;
+    }
+
+    [data-flow]:hover & {
+      animation: dash-run-hover 1.2s linear infinite;
+    }
+  }
+}
+
+@keyframes dash-run {
+  to {
+    translate: 8px 0;
+  }
+}
+
+@keyframes dash-run-hover {
+  to {
+    translate: 8px 0;
+  }
+}
+
+/* HeroVisual: three pulses along the clean path and three rings on its end node, after the drawing. */
+@utility pulse-travel {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulse-travel 1.4s var(--ease-soft) 1500ms 3;
+  }
+}
+
+@utility ping-soft {
+  @media (prefers-reduced-motion: no-preference) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ping-soft 1.4s var(--ease-soft) 2300ms 3;
+  }
+}
+
+@keyframes pulse-travel {
+  15%,
+  85% {
+    opacity: 1;
+  }
+
+  to {
+    translate: 142px 0;
+  }
+}
+
+@keyframes ping-soft {
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    scale: 2.4;
+  }
+}
+
+/* Reading progress under the header and a hero that recedes while it scrolls away. No JavaScript:
+   browsers without scroll-driven animations show no bar and a hero that does not scale. */
+@utility scroll-progress {
+  scale: 0 1;
+  transform-origin: left;
+
+  @supports (animation-timeline: scroll()) {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@utility scroll-recede {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: scroll-recede linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes scroll-progress {
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes scroll-recede {
+  to {
+    scale: 0.94;
+  }
+}

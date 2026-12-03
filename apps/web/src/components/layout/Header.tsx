@@ -25,6 +25,10 @@ export function Header() {
         scrolled && 'shadow-[0_1px_0_var(--color-border)]',
       )}
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 scroll-progress bg-primary"
+      />
       <Container
         size="wide"
         className="flex h-(--header-height) items-center justify-between gap-6"

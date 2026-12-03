@@ -74,7 +74,7 @@ export function Reveal({
             'transition-[opacity,translate] delay-(--reveal-delay) ease-soft motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none',
             durationClasses[duration],
           ),
-        state === 'hidden' && 'translate-y-3 opacity-0',
+        state === 'hidden' && 'translate-y-6 opacity-0',
         className,
       )}
     >

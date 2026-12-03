@@ -10,13 +10,22 @@ export function HowWeWorkSection() {
 
   return (
     <Section id={SECTION_IDS.process} intro={sectionIntros[SECTION_IDS.process]} tone="muted">
-      <ol className="grid gap-6 lg:grid-cols-4">
+      <ol data-flow="" className="grid gap-6 lg:grid-cols-4">
         {process.steps.map((step, index) => (
-          <Reveal as="li" key={step.id} delay={index} className="relative">
-            <Card className="flex h-full flex-col gap-3">
-              <span aria-hidden="true" className="font-mono text-eyebrow text-primary">
-                {String(index + 1).padStart(2, '0')}
+          <Reveal as="li" key={step.id} delay={index} className="flex flex-col gap-4">
+            {/* The ordered list already gives the position; the number and the connector are decoration. */}
+            <div aria-hidden="true" className="relative flex justify-center">
+              <span className="relative z-10 inline-flex size-10 reveal-pop items-center justify-center rounded-full bg-lime font-mono text-sm font-semibold text-lime-foreground">
+                {index + 1}
               </span>
+              {/* From this circle's center to the next one's: the card width plus the grid gap (gap-6). */}
+              {index < process.steps.length - 1 && (
+                <span className="absolute top-1/2 left-1/2 hidden h-0.5 w-[calc(100%+--spacing(6))] -translate-y-1/2 overflow-hidden lg:block">
+                  <span className="absolute inset-y-0 right-0 -left-2 dash-run" />
+                </span>
+              )}
+            </div>
+            <Card variant="interactive" className="flex flex-1 flex-col gap-3">
               <Heading level={3} size="card" className="text-ink">
                 {step.title}
               </Heading>
@@ -28,12 +37,6 @@ export function HowWeWorkSection() {
                 {step.deliverable}
               </p>
             </Card>
-            {index < process.steps.length - 1 && (
-              <span
-                aria-hidden="true"
-                className="absolute top-1/2 -right-6 hidden h-px w-6 bg-border-strong lg:block"
-              />
-            )}
           </Reveal>
         ))}
       </ol>

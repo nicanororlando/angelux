@@ -35,6 +35,18 @@ describe.each(LOCALES)('how we work (%s)', (locale) => {
     expect(screen.getByRole('list').tagName).toBe('OL')
   })
 
+  it('keeps the step numbers and connectors out of the accessible name of each step', () => {
+    renderSection()
+    const items = within(screen.getByRole('list')).getAllByRole('listitem')
+    items.forEach((item, index) => {
+      const decoration = item.querySelector('[aria-hidden="true"]')!
+      expect(decoration).toHaveTextContent(String(index + 1))
+      expect(decoration.querySelectorAll('.dash-run')).toHaveLength(
+        index < items.length - 1 ? 1 : 0,
+      )
+    })
+  })
+
   it('has no accessibility violations', async () => {
     const { container } = renderSection()
     expect(await axe(container)).toHaveNoViolations()

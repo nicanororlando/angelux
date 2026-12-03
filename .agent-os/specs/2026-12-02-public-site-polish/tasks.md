@@ -38,3 +38,11 @@ Parent tasks 1-2 share `index.html`, `vite.config.ts` and `package.json` (run in
   - [x] 5.3 Automation `ui/home-metadata.spec.ts` (`@smoke`): canonical, `og:image`, robots and sitemap
   - [ ] 5.4 Instruction impact: roadmap, `apps/web/CLAUDE.md` (counts, durations, `build/`), specs 05, 11 and 25 notes
   - [ ] 5.5 Verify: web and automation gates
+
+- [x] 6. Interactive sections and color (web, automation) `[opus]` — owner request on 2026-12-03, after the motion task
+  - [x] 6.1 Use cases become an explorer: tabs (selection follows focus, arrows/Home/End) and a before → after panel with its service; unit, axe and e2e tests
+  - [x] 6.2 Pointer glow on interactive cards and the hero panel (mouse only, compositor-only); hero line drawing with pulses that stop
+  - [x] 6.3 Service illustrations on four pastel tints (`lavender-soft`, `amber-soft`, `sky-soft`, `rose-soft`, light and dark, AA pairs tested); numbered process steps centered over their cards with a running connector
+  - [x] 6.4 Reading progress under the header and a receding hero (scroll-driven, no JavaScript); CSS budget raised with its reason in spec.md
+  - [x] 6.5 Automation `ui/home-sections.spec.ts` (`@regression @readonly`) and `specs/home.md` 1.3
+  - [x] 6.6 Verify: web and automation gates

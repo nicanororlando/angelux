@@ -20,6 +20,10 @@ const light = {
   'lime-foreground': '#111a15',
   teal: '#0e7268',
   'teal-soft': '#ddf2ef',
+  'lavender-soft': '#e8eafc',
+  'amber-soft': '#fdf1c8',
+  'sky-soft': '#def0f9',
+  'rose-soft': '#fce6f0',
   deep: '#12382a',
   'deep-end': '#08190f',
   glow: '#46be7d',
@@ -46,6 +50,10 @@ const dark: Record<ColorToken, string> = {
   'primary-foreground': '#08190f',
   teal: '#4fd1c5',
   'teal-soft': '#0f2d2a',
+  'lavender-soft': '#1d2040',
+  'amber-soft': '#33290b',
+  'sky-soft': '#0f2936',
+  'rose-soft': '#371a28',
   error: '#f97066',
 }
 
