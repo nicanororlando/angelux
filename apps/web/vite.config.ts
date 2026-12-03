@@ -5,6 +5,7 @@ import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { seoFiles } from './build/seoFiles.ts'
 
 // The MSW worker lives in public/ for `npm run dev:mock`; production builds must not ship it.
 function excludeMockWorker(): Plugin {
@@ -23,7 +24,7 @@ function excludeMockWorker(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), excludeMockWorker()],
+  plugins: [react(), tailwindcss(), excludeMockWorker(), seoFiles()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -36,7 +37,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'build/**/*.test.ts'],
     setupFiles: ['./src/test/setup.ts'],
     css: true,
     coverage: {

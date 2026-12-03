@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Angelux link preview</title>
+    <!-- Design tokens arrive as CSS variables from scripts/og-image.mjs (light theme). -->
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      body[data-variant='og'] #icon,
+      body[data-variant='icon'] #og {
+        display: none;
+      }
+      #og {
+        display: flex;
+        width: 1200px;
+        height: 630px;
+        align-items: center;
+        gap: 64px;
+        padding: 72px;
+        background: var(--color-surface);
+      }
+      #og .copy {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 40px;
+      }
+      #og .brand {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        color: var(--color-ink);
+        font-size: 44px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+      }
+      #og .brand svg {
+        width: 64px;
+        height: 64px;
+      }
+      #og .rule {
+        width: 96px;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--color-lime);
+      }
+      #og h1 {
+        color: var(--color-ink);
+        font-size: 84px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.045em;
+      }
+      #og .panel {
+        display: flex;
+        width: 360px;
+        height: 486px;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--radius-panel);
+        background:
+          radial-gradient(circle at 70% 25%, var(--color-glow) 0%, transparent 55%),
+          linear-gradient(160deg, var(--color-deep), var(--color-deep-end));
+      }
+      #og .panel svg {
+        width: 200px;
+        height: 200px;
+      }
+      #icon {
+        width: 180px;
+        height: 180px;
+      }
+      #icon svg {
+        display: block;
+        width: 180px;
+        height: 180px;
+      }
+    </style>
+  </head>
+  <body data-variant="og">
+    <main id="og">
+      <div class="copy">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="var(--color-primary)" />
+            <path
+              d="M10 22V10l12 12V10"
+              fill="none"
+              stroke="var(--color-primary-foreground)"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="23.5" cy="8.5" r="2.75" fill="var(--color-lime)" />
+          </svg>
+          <span>Angelux</span>
+        </div>
+        <div class="rule"></div>
+        <h1>Hacemos simple lo complejo.</h1>
+      </div>
+      <div class="panel">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="var(--color-surface)" />
+          <path
+            d="M10 22V10l12 12V10"
+            fill="none"
+            stroke="var(--color-primary)"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="23.5" cy="8.5" r="2.75" fill="var(--color-lime)" />
+        </svg>
+      </div>
+    </main>
+    <!-- iOS rounds the corners itself, so the icon is a full-bleed square. -->
+    <main id="icon">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" fill="var(--color-primary)" />
+        <path
+          d="M10 22V10l12 12V10"
+          fill="none"
+          stroke="var(--color-primary-foreground)"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle cx="23.5" cy="8.5" r="2.75" fill="var(--color-lime)" />
+      </svg>
+    </main>
+  </body>
+</html>

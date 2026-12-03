@@ -1,3 +1,5 @@
+import { PageMeta } from '@/components/seo/PageMeta'
+import { homePath } from '@/app/locale/paths'
 import { AboutSection } from '@/components/sections/about/AboutSection'
 import { ContactChannels } from '@/components/sections/contact/ContactChannels'
 import { FaqSection } from '@/components/sections/faq/FaqSection'
@@ -10,11 +12,14 @@ import { Section } from '@/components/ui/Section'
 import { SECTION_IDS } from '@/data/sectionIds'
 import { useCopy } from '@/hooks/useCopy'
 
+const HOME_PATHS = { es: homePath('es'), en: homePath('en') }
+
 export function HomePage() {
-  const { sectionIntros } = useCopy()
+  const { sectionIntros, seo } = useCopy()
 
   return (
     <>
+      <PageMeta title={seo.home.title} description={seo.home.description} paths={HOME_PATHS} />
       <Hero primaryAction={<InquiryDialog />} />
       <ServicesSection />
       <HowWeWorkSection />

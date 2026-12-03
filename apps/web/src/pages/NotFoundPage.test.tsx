@@ -18,6 +18,13 @@ describe.each([
     expect(screen.getByRole('link', { name: notFound.homeLink })).toHaveAttribute('href', home)
   })
 
+  it('is not indexable and has its own title', () => {
+    renderWithProviders(<NotFoundPage />, { locale, path: `${home}missing` })
+    expect(document.title).toBe(dictionaries[locale].seo.notFound.title)
+    expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex')
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull()
+  })
+
   it('has no accessibility violations', async () => {
     const { container } = renderWithProviders(<NotFoundPage />, { locale })
     expect(await axe(container)).toHaveNoViolations()

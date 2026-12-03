@@ -2,14 +2,14 @@
 
 Parent tasks 1-2 share `index.html`, `vite.config.ts` and `package.json` (run in order); task 3 touches only components and can run in parallel; task 4 waits for the spec's open questions.
 
-- [ ] 1. Metadata and SEO (web) `[coder]`
-  - [ ] 1.1 Write tests: `seoFiles` plugin (robots, sitemap with alternates, URL injection), `PageMeta` (title, description, canonical, hreflang es-AR/en/x-default, og tags per locale), `NotFoundPage` noindex, es/en parity of `seo.ts`
-  - [ ] 1.2 Add `src/config/site.ts` (`PUBLIC_SITE_URL`) and `src/data/{es,en}/seo.ts`
-  - [ ] 1.3 Implement `src/components/seo/PageMeta.tsx` (React 19 head hoisting) and use it in `HomePage` and `NotFoundPage`
-  - [ ] 1.4 Implement `build/seoFiles.ts` and register it in `vite.config.ts`; static Open Graph, Twitter card, apple-touch-icon and JSON-LD in `index.html`
-  - [ ] 1.5 Add `scripts/og-image.mjs` + `scripts/og-image.html`; generate `public/og-image.png` (1200×630, < 300 KB) and `public/apple-touch-icon.png`
-  - [ ] 1.6 e2e: static head tags present in the served HTML, `/robots.txt` and `/sitemap.xml` 200, `og:image` reachable
-  - [ ] 1.7 Verify: web gate
+- [x] 1. Metadata and SEO (web) `[coder]`
+  - [x] 1.1 Write tests: `seoFiles` plugin (robots, sitemap with alternates, URL injection), `PageMeta` (title, description, canonical, hreflang es-AR/en/x-default, og tags per locale), `NotFoundPage` noindex, es/en parity of `seo.ts`
+  - [x] 1.2 Add `src/config/site.ts` (`PUBLIC_SITE_URL`) and `src/data/{es,en}/seo.ts`
+  - [x] 1.3 Implement `src/components/seo/PageMeta.tsx` (React 19 head hoisting) and use it in `HomePage` and `NotFoundPage`
+  - [x] 1.4 Implement `build/seoFiles.ts` and register it in `vite.config.ts`; static Open Graph, Twitter card, apple-touch-icon and JSON-LD in `index.html`
+  - [x] 1.5 Add `scripts/og-image.mjs` + `scripts/og-image.html`; generate `public/og-image.png` (1200×630, < 300 KB) and `public/apple-touch-icon.png`
+  - [x] 1.6 e2e: static head tags present in the served HTML, `/robots.txt` and `/sitemap.xml` 200, `og:image` reachable
+  - [x] 1.7 Verify: web gate
 
 - [ ] 2. Self-hosted fonts and performance budget (web) `[coder]`
   - [ ] 2.1 Record the baseline (initial JS/CSS gzip size, LCP/CLS on the production build) and write `e2e/performance.spec.ts` and `build/checkBundleSize.ts` tests

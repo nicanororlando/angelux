@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { axe } from 'vitest-axe'
 import { LocaleProvider } from '@/app/locale/LocaleProvider'
 import { InquiryProvider } from '@/components/sections/hero/inquiry/InquiryProvider'
+import { PUBLIC_SITE_URL } from '@/config/site'
 import { dictionaries, LOCALES } from '@/data/dictionaries'
+import { homePath } from '@/app/locale/paths'
 import { HomePage } from '@/pages/HomePage'
 
 describe.each(LOCALES)('HomePage (%s)', (locale) => {
@@ -41,6 +43,20 @@ describe.each(LOCALES)('HomePage (%s)', (locale) => {
       expect(container.querySelector(href), href).not.toBeNull()
     }
     expect(container.querySelector('#home')).not.toBeNull()
+  })
+
+  it('sets the page metadata of its locale', () => {
+    const { seo } = dictionaries[locale]
+    renderPage()
+    expect(document.title).toBe(seo.home.title)
+    expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute(
+      'content',
+      seo.home.description,
+    )
+    expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `${PUBLIC_SITE_URL}${homePath(locale)}`,
+    )
   })
 
   it('has no accessibility violations', async () => {

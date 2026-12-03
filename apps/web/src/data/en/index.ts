@@ -8,6 +8,7 @@ import { useCases } from '@/data/en/useCases'
 import { about } from '@/data/en/about'
 import { faq } from '@/data/en/faq'
 import { sectionIntros } from '@/data/en/sectionIntros'
+import { seo } from '@/data/en/seo'
 import { site } from '@/data/en/site'
 import { uiLabels } from '@/data/en/uiLabels'
 import type { Dictionary } from '@/data/types'
@@ -26,4 +27,5 @@ export const en: Dictionary = {
   uiLabels,
   notFound,
   inquiry,
+  seo,
 }

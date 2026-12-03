@@ -60,6 +60,20 @@ export type NotFoundCopy = {
   homeLink: string
 }
 
+export type PageSeo = {
+  /** Full `<title>`, brand included. */
+  title: string
+  description: string
+}
+
+export type SeoCopy = {
+  /** Open Graph locale, such as `es_AR`. */
+  ogLocale: string
+  home: PageSeo
+  /** Not indexed, so it only needs a title. */
+  notFound: Pick<PageSeo, 'title'>
+}
+
 export type ServiceIcon = 'code' | 'sparkles' | 'workflow' | 'compass'
 
 export type ServiceItem = {
@@ -196,4 +210,5 @@ export type Dictionary = {
   uiLabels: UiLabels
   notFound: NotFoundCopy
   inquiry: InquiryCopy
+  seo: SeoCopy
 }
