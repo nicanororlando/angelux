@@ -60,7 +60,7 @@ Run `/agent-os:execute .agent-os/specs/{folder}` in this order. Opus orchestrate
 - [ ] Business foundation: private area, onboarding with CRM template, settings (spec 09) `M`
 - [x] Public sections: hero, services, how we work, use cases, about + FAQ (spec 10) `M`
 - [x] Public hero guided WhatsApp form (`2026-12-01-hero-whatsapp`) `S`
-- [ ] Public contact end to end: Turnstile, inbox (spec 11) `M`
+- [ ] Public contact end to end: Turnstile, saving the guided WhatsApp form answers, inbox (spec 11) `M`
 - [ ] Public site polish (`2026-12-02-public-site-polish`): motion, SEO, performance, accessibility audit, privacy notice and terms `M`
 
 ## Stage 2: Notes & ideas
