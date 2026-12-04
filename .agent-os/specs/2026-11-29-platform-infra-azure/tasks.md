@@ -1,8 +1,0 @@
-# Tasks: Azure Platform (Order 08)
-
-- [ ] 1. Prepare: resolve the open questions and the cost estimate with the developer; update DEC-024 and `delivery.md`; verify links `[opus]`
-- [ ] 2. Modules (offline): write `terraform test` per module (internal ingress for business-svc, identity role scopes, Key Vault references only, Storage container private + CORS PUT only for the web origins, Atlas users per database, `deploy_apps = false` creates no apps, budgets, replicas and scale rules per app, prod PITR, the immutable `audit` container and export rule, origin token rotation); implement `azure-foundation`, `container-app`, `entra-external-id`, `atlas`, `secrets`; wire `envs/{n2a,prod}`; verify `terraform test` and the infra gate; review the PR plans `[opus]`
-- [ ] 3. Entra & foundation rollout: create the `angelux-dev` and n2a tenants and the user flow, branding, and MFA (manual steps documented); apply n2a with `deploy_apps = false`; verify that the app registrations, Key Vault, ACR, and Atlas exist `[opus]`
-- [ ] 4. Pipeline & app rollout: extend `deploy.yml` and `promote.yml` (`actionlint`); push the first images; apply with `deploy_apps = true`; write and add the middleware with a unit test (only `/api/*`, header added, never echoed); verify the SSE streaming check `[opus]`
-- [ ] 5. Automation & prod: create the test identities; add `setup`, `api/health`, `security/edge`; verify the n2a deliverables; write `envs/prod` and keep it plan-only until the go-live; test that `promote.yml` skips the backends while `PROD_BACKEND_ENABLED` is unset; run a web rollback; write `infra/docs/prod-go-live.md` from the `delivery.md` checklist `[coder]`
-- [ ] 6. Update instructions with measured facts (technical spec); verify that gitleaks finds nothing `[coder]`

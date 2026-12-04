@@ -1,7 +1,0 @@
-# Tasks: Gateway Skeleton (Order 07)
-
-- [ ] 1. Skeleton & CI: write the health and default-deny tests; generate the project (profile steps 1-3, no cache; add `oauth2-client` and `spring-session-data-mongodb`), quality plugins, JaCoCo, OpenTelemetry, `Dockerfile`; add CI, Dependabot, CodeQL; verify `[coder]`
-- [ ] 2. Filters: write tests (origin-verify, management-port probes without the header, CSRF/origin, headers, correlation id, rate limits shared across two instances, per-organization quota, fail open, trusted hops, token rotation with the previous value); implement; verify `[opus]`
-- [ ] 3. Auth & session: write tests (WireMock/mock OIDC provider: login redirect and `returnTo` validation, callback with session rotation and bootstrap call, pending redirect, session payload, active organization, logout, idle/absolute expiry, cookie per profile, token refresh and failure); implement; verify `[opus]`
-- [ ] 4. Forwarders: write tests (allowlist generation and stale check, header/token forwarding, limits, timeouts, passthrough, SSE streaming without buffering for business SSE routes (idle and max duration) and the AI forwarder behind a flag, `X-Organization-Id` from the session with client values stripped); implement; verify the gate and coverage `[opus]`
-- [ ] 5. Local stack: add `compose.yaml` and `.env.example`; verify sign-in against `angelux-dev` once spec 08 creates it (until then, against the mock OIDC provider); update instructions with measured facts (technical spec) `[coder]`
