@@ -575,7 +575,7 @@ The owner wants the app to get to know each user and add skills and context auto
 
 ## 2026-12-01: The agent opens, reviews, and merges spec PRs that need no developer decision
 
-**ID:** DEC-031 · **Status:** Accepted · **Category:** process
+**ID:** DEC-031 · **Status:** Superseded by DEC-034 · **Category:** process
 
 ### Decision
 
@@ -648,3 +648,26 @@ The owner wants prospects from the contact form answered automatically on WhatsA
 
 - Positive: prospects get an answer within a minute at any hour; the owner controls the text and the switch; his calendar stays the source of busy time
 - Negative: Google verification is needed before other organizations connect calendars (Stage 9); a public endpoint that writes to the owner's calendar needs strong abuse limits
+
+## 2026-12-04: Auto-merge for ordinary PRs, owner approval for sensitive ones
+
+**ID:** DEC-034 · **Status:** Accepted · **Category:** process · **Supersedes:** DEC-031
+
+### Decision
+
+Every change reaches `main` through a PR. Ordinary PRs (features, docs, tests, refactors) merge by themselves with auto-merge once every gate, the security jobs, and `pr-policy` pass. Sensitive PRs (fixes and reverts, security work, CI, `.claude/` and `CLAUDE.md`, infrastructure, migrations, auth, the security doc, the automation guards) wait until the owner adds the `owner-approved` label; a new commit removes it. Agents never approve, merge directly, use `--admin`, or add the label: the Agent OS guard hook and the project settings block it locally, and the required `pr-policy` check blocks it on GitHub. Details: `.agent-os/playbooks/delivery.md` › Merge policy.
+
+Until `pr-policy.yml` exists and is a required check (Stage 0 roadmap item), agents open PRs without auto-merge and the owner merges them.
+
+### Alternatives Considered
+
+- Keep DEC-031 (the agent merges routine spec PRs itself): it relies on the agent judging what is routine, acts with the owner's account, and leaves no GitHub-enforced gate for sensitive changes
+
+### Context
+
+Agent OS 2.3.0 moved merging out of the agent's hands: a required check decides, and only the owner can release sensitive changes. The owner adopted it for all projects on 2026-12-04.
+
+### Consequences
+
+- Positive: routine PRs still land without waiting; fixes and sensitive changes always get the owner's review, enforced by GitHub rather than by the agent's judgment
+- Negative: needs `pr-policy.yml`, auto-merge enabled, the `PR_OWNER_LOGIN` variable, and `pr-policy` in the required checks; until then the owner merges every PR

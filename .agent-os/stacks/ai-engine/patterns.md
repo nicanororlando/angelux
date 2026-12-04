@@ -1,6 +1,6 @@
 # ai-engine code patterns (`ai-python-langgraph`)
 
-Read on demand when adding a new kind of building block. One short example per block; follow the existing code of the same feature first. Check the installed LangChain/LangGraph version before copying an API. Examples are fragments: `settings`, `budgets`, `TokenAccounting`, `prompts`, `retriever`, `checkpointer`, and `ai_engine` come from the project. Executed against langchain 1.5, langgraph 1.2, langchain-core 1.8 (fake models, no network).
+Read on demand when adding a new kind of building block. One short example per block; follow the existing code of the same feature first. Check the installed LangChain/LangGraph version before copying an API. Examples are fragments: `settings`, `budgets`, `TokenAccounting`, `prompts`, `retriever`, `checkpointer`, and `ai_engine` come from the project. Executed against langchain 1.5, langgraph 1.2, langchain-core 1.8 (fake models, no network), including the refund tool and its approval tests; the approval endpoint was not run.
 
 `pyright` strict flags partially unknown types inside LangGraph/LangChain generics (`add_node`, `compile`, `create_agent`, `ainvoke`) and missing stubs for `langgraph.graph`. Keep strict on and relax only those rules (a `strict = [...]` path list cannot be relaxed, so use `typeCheckingMode`):
 
@@ -100,7 +100,16 @@ async with AsyncMongoDBSaver.from_conn_string(settings.mongodb_uri, db_name="ai"
     yield
 ```
 
-Every call passes `config={"configurable": {"thread_id": f"{user.id}:{thread_id}"}}` so checkpoints are keyed by user and thread.
+Checkpoints are keyed by tenant, user, and thread, built on the server from the validated token; the client's thread id is only the last part, so another user's or tenant's thread can never be loaded or resumed:
+
+```python
+from langchain_core.runnables import RunnableConfig
+
+def thread_config(tenant: str, user_id: str, thread_id: str) -> RunnableConfig:
+    return {"configurable": {"thread_id": f"{tenant}:{user_id}:{thread_id}"}}
+```
+
+Every `ainvoke` (graphs and agents, first call and resume) passes `config=thread_config(user.tenant, user.id, thread_id)`.
 
 ## Agent
 
@@ -110,35 +119,75 @@ from langchain.agents import create_agent
 
 agent = create_agent(
     model=gateway.chat_model("agent", tenant=user.tenant),
-    tools=[lookup_order, search_manuals],           # closed list from tools/
+    tools=[lookup_order, search_manuals, refund_order],  # closed list from tools/
     system_prompt=prompts.agent_v1.system,
-    checkpointer=checkpointer,                       # required for interrupt/resume
+    context_schema=ToolContext,                          # caller identity for tools, never a model argument
+    checkpointer=checkpointer,                           # required for interrupt/resume
 )
 result = await agent.ainvoke(
     {"messages": [{"role": "user", "content": question}]},
-    config={"recursion_limit": settings.agent_max_steps, "configurable": {"thread_id": thread_id}},
+    config={**thread_config(user.tenant, user.id, thread_id), "recursion_limit": settings.agent_max_steps},
+    context=ToolContext(tenant=user.tenant, user_id=user.id),
 )
 ```
 
-Tools marked `requires_approval` run behind a LangGraph `interrupt(...)`; the API resumes the same `thread_id` with the user's decision (needs the checkpointer).
+Tools read the caller from `ToolRuntime.context` (injected by the framework and hidden from the model's tool schema). `FINANCIAL` and `DESTRUCTIVE` tools run behind a LangGraph `interrupt(...)`; everything before the interrupt runs again on resume, with the resume call's context.
+
+```python
+# tools/context.py
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class ToolContext:
+    tenant: str
+    user_id: str                    # owner of the thread (the requester), from the validated token
+    approver_id: str | None = None  # set only by the resume endpoint, after it checked the approver's entitlement
+```
 
 ```python
 # tools/refunds.py
+from decimal import Decimal
 from typing import Any
 
-from langchain_core.tools import tool
-from langgraph.types import Command, interrupt
+from langchain.tools import ToolRuntime, tool
+from langgraph.types import interrupt
 
 @tool
-def refund_order(order_id: str, amount: float) -> str:
-    """Refund an order after human approval."""
-    decision: dict[str, Any] = interrupt({"action": "refund_order", "order_id": order_id, "amount": amount})
-    if not decision.get("approved"):
+async def refund_order(order_id: str, amount_cents: int, runtime: ToolRuntime[ToolContext]) -> str:
+    """Refund all or part of one of the current user's orders. amount_cents is an integer number of cents."""
+    ctx = runtime.context
+    order = await orders.get(order_id, tenant=ctx.tenant)  # tenant filter in the query
+    if order is None or order.customer_id != ctx.user_id:
+        return "order not found"  # same answer for missing and not owned
+    refundable = order.paid_cents - order.refunded_cents
+    if not 0 < amount_cents <= refundable:
+        return f"amount must be between 1 and {refundable} cents"
+    decision: dict[str, Any] = interrupt(
+        {"action": "refund_order", "order_id": order.id, "amount": str((Decimal(amount_cents) / 100).quantize(Decimal("0.01"))), "currency": order.currency}
+    )
+    if decision.get("approved") is not True:
         return "rejected by the approver"
-    return do_refund(order_id, amount)
+    if ctx.approver_id is None or ctx.approver_id == ctx.user_id:
+        return "rejected: no entitled approver"  # defense in depth; the resume endpoint enforces it first
+    # payments.refund re-checks the refundable amount under a row lock; the key is stable across resume and retries
+    return await payments.refund(
+        tenant=ctx.tenant, order_id=order.id, amount_cents=amount_cents, approved_by=ctx.approver_id,
+        idempotency_key=f"refund:{ctx.tenant}:{order.id}:{runtime.tool_call_id}",
+    )
+```
 
-# the first ainvoke returns result["__interrupt__"] (payload in [0].value); resume the same thread:
-result = await agent.ainvoke(Command(resume={"approved": True}), config=config)
+The first `ainvoke` returns `result["__interrupt__"]` (payload in `[0].value`); store it as a pending approval with tenant, requester, and thread id. Resume on the server, never with ids from the request body:
+
+```python
+# api/approvals.py: the caller is the approver
+pending = await approvals.get(approval_id, tenant=approver.tenant)  # None for other tenants
+if pending is None or "refunds:approve" not in approver.permissions or approver.id == pending.user_id:
+    raise HTTPException(status_code=403)
+result = await agent.ainvoke(
+    Command(resume={"approved": body.approved}),  # from langgraph.types import Command
+    config=thread_config(pending.tenant, pending.user_id, pending.thread_id),
+    context=ToolContext(tenant=pending.tenant, user_id=pending.user_id, approver_id=approver.id),
+)
 ```
 
 ## Retrieval
@@ -188,21 +237,27 @@ async def test_answer_cites_sources(monkeypatch):
     reply = AIMessage(content="", tool_calls=[{"name": "Answer", "args": {"text": "...", "citations": ["doc-1"]}, "id": "c1"}])
     fake = FakeChatModel(messages=iter([reply]))
     monkeypatch.setattr(gateway, "chat_model", lambda task, tenant: fake)
-    result = await answer_graph.ainvoke({"question": "...", "user": user_a}, config=thread_config)
+    result = await answer_graph.ainvoke({"question": "...", "user": user_a}, config=thread_config("t1", "u1", "th1"))
     assert result["answer"].citations == ["doc-1"]
 ```
 
 ```python
-# interrupt before an approval-required tool: the first call pauses, Command(resume=...) continues
-async def test_refund_requires_approval():
-    call = AIMessage(content="", tool_calls=[{"name": "refund_order", "args": {"order_id": "7", "amount": 5.0}, "id": "c1"}])
-    fake = FakeChatModel(messages=iter([call, AIMessage(content="refunded")]))
-    agent = create_agent(model=fake, tools=[refund_order], checkpointer=InMemorySaver())
-    config = {"configurable": {"thread_id": "t1"}}
-    paused = await agent.ainvoke({"messages": [{"role": "user", "content": "refund 7"}]}, config=config)
-    assert paused["__interrupt__"][0].value["order_id"] == "7"
-    done = await agent.ainvoke(Command(resume={"approved": True}), config=config)
-    assert done["messages"][-1].content == "refunded"
+# interrupt before an approval-required tool: the first call pauses; only an entitled approver's resume refunds
+@pytest.mark.parametrize(("approver_id", "refunded"), [("a1", True), (None, False), ("u1", False)])
+async def test_refund_requires_entitled_approver(fake_orders, fake_payments, approver_id, refunded):
+    fake_orders.add(id="7", tenant="t1", customer_id="u1", paid_cents=1000, refunded_cents=0, currency="EUR")
+    call = AIMessage(content="", tool_calls=[{"name": "refund_order", "args": {"order_id": "7", "amount_cents": 500}, "id": "c1"}])
+    fake = FakeChatModel(messages=iter([call, AIMessage(content="done")]))
+    agent = create_agent(model=fake, tools=[refund_order], context_schema=ToolContext, checkpointer=InMemorySaver())
+    config = thread_config("t1", "u1", "th1")
+    requester = ToolContext(tenant="t1", user_id="u1")
+    paused = await agent.ainvoke({"messages": [{"role": "user", "content": "refund 7"}]}, config=config, context=requester)
+    assert paused["__interrupt__"][0].value == {"action": "refund_order", "order_id": "7", "amount": "5.00", "currency": "EUR"}
+    await agent.ainvoke(Command(resume={"approved": True}), config=config, context=replace(requester, approver_id=approver_id))
+    assert (fake_payments.refunds == [("t1", "7", 500, "refund:t1:7:c1")]) is refunded  # from dataclasses import replace
+
+# Same shape for ownership and the cap: another customer's order, another tenant's order, and amount_cents above the
+# refundable balance end without "__interrupt__" and without a refund.
 ```
 
 ```python

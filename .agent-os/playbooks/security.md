@@ -43,6 +43,7 @@ For a spec with security impact, add a **Security** section with the assets (dat
 
 ## Privileged and support access
 
+- **The support user:** the developer's own internal account for helping clients, separate from any personal or client account, never shared. Without infrastructure code (solo mode), its platform role is granted by a versioned script that the pipeline runs
 - **No standing access** to tenant data for staff. Platform roles (support, admin) are assigned only through infrastructure code, never from the app, never to automation identities in prod, and always with MFA
 - **Consent:** staff enter a tenant only while its owner has an active, time-limited, revocable **support grant** (read or read-write); staff can request one. Break-glass access, if any, needs an ADR with a second approver and an immediate tenant notification
 - **Support sessions ("act as"):** step-up sign-in, a reason, a short maximum (for example 60 minutes), a visible banner; the session acts as a chosen tenant role **intersected** with the grant scope. Revocation takes effect within seconds
@@ -93,10 +94,18 @@ Created from the plugin templates `templates/workflows/security.yml`, `templates
 | Licenses | osv-scanner `--licenses=$ALLOWED_LICENSES` (repository variable, SPDX ids; default `MIT,Apache-2.0,BSD-2-Clause,BSD-3-Clause,ISC,0BSD,MPL-2.0,Unlicense,CC0-1.0,Python-2.0`) | Push, PR | Any dependency outside the allowlist (exceptions via ADR + osv-scanner config override) |
 | Filesystem & IaC | Trivy `fs` (vulnerabilities, misconfiguration incl. Dockerfiles and `infra/`) | Push, PR | High or critical |
 | Images & SBOM | Trivy `image` on every built image; SBOM (SPDX) per artifact; build provenance attestation | `deploy.yml` build | High or critical; deploy verifies the attestation |
-| DAST | OWASP ZAP baseline (passive) | After each n2a deploy | Rules set to FAIL in `.zap/rules.tsv` |
+| DAST | OWASP ZAP baseline (passive) | After each n2a deploy (lean, standard) | Rules set to FAIL in `.zap/rules.tsv` |
+| Weekly attack run | `security-dast.yml`: `@abuse` tests, ZAP active API and full scans, nuclei (high, critical) | Weekly on n2a, every mode | Any failing abuse test, FAIL rules, any nuclei finding |
+| Weekly security review | Claude Code cloud task from `templates/scheduled/weekly-security.md` | Weekly, after the attack run | Opens fix pull requests (owner review) and issues |
 | Headers & cookies | Automation `@security` | After every deploy, all environments | Any missing or weak header |
 
 ZAP and automation pass the n2a/n1 access restriction with the edge access header from the `automation-<env>` environments; confirm that the scan reached the app, not the access gate.
+
+## Weekly attack run
+
+Every abuse case of a spec's threat model becomes an `@abuse` automation test (user B against user A's data, missing roles, tampered ids and amounts, expired or replayed tokens) that runs weekly on n2a together with the active scanners. Active scans and abuse tests target n2a only, which holds synthetic data behind the access restriction: never prod, never a host the project doesn't own. Findings are fixed through `fix(security): ...` pull requests that the owner reviews (`delivery.md` › Merge policy); in a public repository, details go to a private security advisory, never to issues, pull request bodies, or artifacts.
+
+**Claude Security (optional, paid per run):** `templates/workflows/claude-security.yml` reviews each pull request automatically when the developer opts in, on private repositories only: on a public one, scan locally with `/agent-os:security-review`. It reads code before merge; it does not test n2a (that is the headers suite and, in lean and standard, ZAP). It adds to the gates above and replaces none.
 
 ## Severity & response
 

@@ -36,6 +36,7 @@ Prefer the lowest layer that can prove the behavior; push only real cross-compon
 
 - `automation/perf/<flow>.js` k6 scripts with explicit `thresholds` (default: `http_req_failed` < 1%, `http_req_duration` p95 < 500 ms for APIs, adjust per endpoint in `delivery.md`)
 - Run in `promote.yml` after `verify-n1` (`@perf` stage) with modest load (realistic peak × 1.5); never against prod; never against n2a during other runs
+- Run weekly by `performance.yml` (every mode, once scripts exist) with many concurrent virtual users, each logged in with its own synthetic account from `PERF_USERS`, so sessions, per-user data, and locks are exercised, not one shared account; size it with `PERF_VUS` and `PERF_DURATION`
 - A spec that adds or changes a hot endpoint adds or updates its k6 script; regressions block promotion to prod
 - Frontend: Lighthouse/Core Web Vitals budget checked in the web component (LCP < 2.5 s, INP < 200 ms, CLS < 0.1) when the page changes
 

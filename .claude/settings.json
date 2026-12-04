@@ -39,6 +39,9 @@
       "Bash(./gradlew -q build:*)",
       "Bash(./gradlew -q test:*)"
     ],
+    "ask": [
+      "Edit(./.agent-os/product/**)"
+    ],
     "deny": [
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
@@ -65,7 +68,13 @@
       "Read(./**/*.tfstate.*)",
       "Read(./**/*.tfvars)",
       "Read(./**/*.tfvars.json)",
-      "Read(!**/*.auto.tfvars)"
+      "Read(!**/*.auto.tfvars)",
+      "Bash(gh pr merge *--admin*)",
+      "Bash(gh pr merge --admin*)",
+      "Bash(gh pr review *--approve*)",
+      "Bash(gh pr review --approve*)",
+      "Bash(*owner-approved*)",
+      "Bash(gh api *pulls/*/merge*)"
     ]
   }
 }
