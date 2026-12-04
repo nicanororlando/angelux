@@ -35,7 +35,7 @@ config/environments.ts   TARGET_ENV (+ BASE_URL override) → { web, api, readon
 fixtures/test.ts         The ONLY importer of @playwright/test: env, read-only guards, request/apiClient, dataFactory
 fixtures/guards.ts       Guard logic (+ guards.spec.ts: project `guards`, local only)
 ui/                      Browser flows (projects ui-desktop, ui-mobile)
-security/                Header and cookie baseline (project security)
+security/                Header and cookie baseline (project security); abuse/ for `@abuse` specs
 explore/crawl.ts         Scripted exploratory crawl + axe; used by ai-explore.yml
 specs/                   Markdown test plans (e.g. home.md); excluded from the run
 seed.spec.ts             Seed for the planner agent
@@ -57,12 +57,13 @@ Projects follow what the system has: `ui-desktop` + `ui-mobile`, `security`, and
 
 Every test has at least one tag: `test('...', { tag: ['@smoke', '@readonly'] }, ...)`.
 
-| Tag           | Meaning                                                                                       |
-| ------------- | --------------------------------------------------------------------------------------------- |
-| `@smoke`      | Critical path, fast; runs everywhere (in prod only if also `@readonly`)                       |
-| `@regression` | Full functional coverage; local and n2a                                                       |
-| `@readonly`   | No writes of business data; the only tests allowed in prod                                    |
-| `@security`   | Header and cookie baseline; always tagged `@smoke @security @readonly`, so it runs everywhere |
+| Tag           | Meaning                                                                                                                                                                                                                      |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@smoke`      | Critical path, fast; runs everywhere (in prod only if also `@readonly`)                                                                                                                                                      |
+| `@regression` | Full functional coverage; local and n2a                                                                                                                                                                                      |
+| `@readonly`   | No writes of business data; the only tests allowed in prod                                                                                                                                                                   |
+| `@security`   | Header and cookie baseline; always tagged `@smoke @security @readonly`, so it runs everywhere                                                                                                                                |
+| `@abuse`      | Abuse cases from the threat model (another user's resources, missing roles, tampered ids or amounts, replayed tokens); tagged `@security @abuse`, never `@readonly`; run weekly on n2a by `security-dast.yml`, never in prod |
 
 ## Production safety
 
@@ -105,6 +106,7 @@ Gate passes; new or changed specs pass with `TARGET_ENV=local` against the runni
 
 - New or changed flows or endpoints get `ui/` or `api/` specs: `@regression`, plus `@smoke` for the critical path, plus `@readonly` only if they write nothing
 - New pages or states get an axe scan; new protected endpoints get `401` and `403`/`404` checks
+- Each abuse case in the spec's Security section gets an `@abuse` spec in `security/abuse/`, using the second synthetic account (`AUTOMATION_USER_B`) as the attacker
 - New or changed hot endpoints get a `perf/` k6 script
 - The deliverable names the environments where the specs must pass (local, then n2a after merge)
 

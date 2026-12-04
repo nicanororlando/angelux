@@ -1,46 +1,47 @@
 # Agent OS manifest (.agent-os/agent-os.yml). Read by /agent-os:init and /agent-os:sync; never loaded into context on its own.
 framework: agent-os
-version: 2.0.0            # Plugin version this project was initialized or last synced with
+version: 2.6.0            # Plugin version this project was initialized or last synced with
 initialized: "2026-11-27" # YYYY-MM-DD, set by /agent-os:init
 migrated: "2026-12-02"    # Agent OS v1 (GitHub Copilot) -> v2 (Claude Code plugin)
+upgraded: "2026-12-04"    # /agent-os:sync upgrade 2.0.0 -> 2.6.0
 environments: lean        # local, n2a, prod, full pipeline (Terraform, deploy.yml + promote.yml); DEC-021, DEC-027
 domain_layout: subdomains # n2a.angelux.io, angelux.io (provisional until bought, DEC-008)
 components:
   - name: web
     path: apps/web
     profile: web-react
-    profile_version: 2.0.0
+    profile_version: 2.0.1
     values: { app-name: "Angelux website", ui-languages: "Spanish (es-AR), English", default-locale: "es", api-dev-target: "http://localhost:8080" }
     options: { mui: false, msw: true }
     deviations: "shadcn/ui (Radix) replaces MUI; React Router, Recharts, React Flow; public and private (/business) areas; es/en + dark mode (DEC-011, DEC-018)"
   - name: automation
     path: automation
     profile: automation-playwright
-    profile_version: 2.0.0
+    profile_version: 2.2.0
     values: { local-web-port: "5173", n2a-web-url: "https://n2a.angelux.io", n2a-api-url: "https://n2a.angelux.io/api", prod-web-url: "https://angelux.io", prod-api-url: "https://angelux.io/api" }
     options: { n1: false, perf: true }
   - name: infra
     path: infra
     profile: infra-terraform
-    profile_version: 2.0.0
+    profile_version: 2.0.1
     values: { app: "angelux", cloud: "vercel + azure", region: "vercel global edge; azure region confirmed in spec 08", state-backend: "HCP Terraform (free tier), workspaces angelux-n2a, angelux-prod" }
   - name: gateway
     path: apps/gateway
     profile: java-remote
-    profile_version: 2.0.0
+    profile_version: 2.0.1
     values: { service-name: "gateway", "com.example.<service>": "com.angelux.gateway", "com/example/<service>": "com/angelux/gateway", port: "8080", frontend: "web", downstream-services: "business-svc, ai-engine" }
     options: { caching: false, consumers: false }
   - name: business-svc
     path: services/business-svc
     profile: net-services
-    profile_version: 2.0.0
+    profile_version: 2.0.1
     values: { service-name: "business-svc", Service: "Business", port: "5080", database: "business", consumers: "gateway, ai-engine", access-rule: "It is never called directly by browsers; browser traffic arrives through a remote/BFF." }
     options: { postgres: false, mongodb: true, redis: false, outbound-http: true }
     deviations: "MongoDB Atlas instead of the PostgreSQL default (DEC-022)"
   - name: ai-engine
     path: services/ai-engine
     profile: ai-python-langgraph
-    profile_version: 2.0.0
+    profile_version: 2.0.1
     values: { package: "ai_engine", port: "8090", tracing: "OpenTelemetry GenAI conventions -> Grafana Cloud (prompts redacted)" }
     options: { rag: true }
     deviations: "MongoDB Atlas Vector Search + MongoDB checkpointer instead of PostgreSQL/pgvector (DEC-022)"

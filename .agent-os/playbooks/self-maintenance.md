@@ -8,7 +8,7 @@ Instructions that no longer match the code are worse than none, because agents t
 |---|---|---|
 | `agent-os:managed` sections of the project `CLAUDE.md` | `/agent-os:init`, `/agent-os:sync` | Only the content between `<!-- agent-os:managed:begin X -->` and `<!-- agent-os:managed:end X -->` |
 | Component `CLAUDE.md`, `.claude/rules/<component>-*`, `.agent-os/stacks/<component>/` | `/agent-os:init`, `/agent-os:sync` | Activation from the plugin's stack profiles, or project facts (commands, layout, durations, issues, known deviations) |
-| `.agent-os/product/*` | Init, spec skills, `/agent-os:advisor`, `/agent-os:sync` | Follow each file's template; decisions are appended, never rewritten |
+| `.agent-os/product/*` | Init, spec skills, `/agent-os:advisor`, `/agent-os:sync` | Only with the developer's approval of the exact change (init writes them from the approved discovery). Follow each file's template; decisions are appended, never rewritten |
 | `.agent-os/playbooks/` | `/agent-os:sync upgrade` | Refreshed from the plugin after an update, shown as a diff |
 | `.agent-os/agent-os.yml` | `/agent-os:init`, `/agent-os:sync` | Plugin version, environment mode, and components with their profile versions, values, and options |
 | `.claude/settings.json` | `/agent-os:init`, `/agent-os:sync` | Permissions for the stacks in use; never weaken a `deny` rule |

@@ -42,18 +42,17 @@ import 'dotenv/config';
 import { resolveEnvironment } from './config/environments';
 
 const { env } = resolveEnvironment();
-const edge =
-  process.env.EDGE_ACCESS_HEADER && process.env.EDGE_ACCESS_TOKEN
-    ? { [process.env.EDGE_ACCESS_HEADER]: process.env.EDGE_ACCESS_TOKEN }
-    : {};
+// Traces record request headers and bodies and are uploaded with the report: never trace a run that holds the edge secret
+const trace = process.env.EDGE_ACCESS_TOKEN ? 'off' : 'on-first-retry';
 
 export default defineConfig({
   testDir: '.',
   grep: env.readonly ? /@readonly/ : undefined,
   retries: process.env.CI ? 2 : 0,
-  use: { trace: 'on-first-retry', extraHTTPHeaders: edge },
+  // Never put secrets in extraHTTPHeaders: it sends them to every host the page calls (see Guards)
+  use: { trace },
   projects: [
-    { name: 'setup', testMatch: /setup\/.*\.setup\.ts/ },
+    { name: 'setup', testMatch: /setup\/.*\.setup\.ts/, use: { trace: 'off' } }, // types credentials
     {
       name: 'ui-desktop',
       testDir: 'tests/ui',
@@ -75,19 +74,59 @@ export default defineConfig({
 ## Guards
 
 ```ts
-// fixtures/test.ts: the only importer of @playwright/test
-import { test as base, expect, type APIRequestContext } from '@playwright/test';
+// fixtures/api-client.ts: the only way to call the API. Env origins only, no redirects, adds the edge secret itself
+import type { APIRequestContext } from '@playwright/test';
+
+export const isSafe = (method: string) => method === 'GET' || method === 'HEAD';
+/** Exact identity-provider URLs that may be POSTed in read-only environments. Full URLs, never path patterns. */
+export const READONLY_AUTH_ALLOWLIST: string[] = [];
+export const isBlocked = (readonly: boolean, method: string, url: string) =>
+  readonly && !isSafe(method) && !READONLY_AUTH_ALLOWLIST.includes(url.split('?')[0]);
+
+const name = process.env.EDGE_ACCESS_HEADER;
+const value = process.env.EDGE_ACCESS_TOKEN;
+export const edge: Record<string, string> = name && value ? { [name]: value } : {};
+
+type Options = Parameters<APIRequestContext['fetch']>[1];
+
+export function createApiClient(request: APIRequestContext, apiUrl: string, readonly: boolean) {
+  const base = new URL(apiUrl.replace(/\/?$/, '/'));
+  const send = async (method: string, path: string, options: Options = {}) => {
+    const url = new URL(path, base);
+    if (url.origin !== base.origin) throw new Error(`apiClient refuses origin ${url.origin}`);
+    if (isBlocked(readonly, method, url.href)) throw new Error(`write blocked in read-only environment: ${method}`);
+    try {
+      return await request.fetch(url.href, { ...options, method, headers: { ...options.headers, ...edge }, maxRedirects: 0 });
+    } catch (error) {
+      // Playwright's call log prints request headers: keep the secret out of reports
+      const message = error instanceof Error ? error.message : String(error);
+      throw new Error(value ? message.replaceAll(value, '***') : message);
+    }
+  };
+  return {
+    get: (path: string, options?: Options) => send('GET', path, options),
+    head: (path: string, options?: Options) => send('HEAD', path, options),
+    post: (path: string, options?: Options) => send('POST', path, options),
+    put: (path: string, options?: Options) => send('PUT', path, options),
+    patch: (path: string, options?: Options) => send('PATCH', path, options),
+    delete: (path: string, options?: Options) => send('DELETE', path, options),
+  };
+}
+```
+
+```ts
+// fixtures/test.ts: the only importer of `test`
+import { test as base, expect } from '@playwright/test';
 import { resolveEnvironment } from '../config/environments';
+import { createApiClient, edge, isBlocked } from './api-client';
 
 const { name: envName, env } = resolveEnvironment();
-const READONLY_AUTH_ALLOWLIST: RegExp[] = [/\/oauth2?\/token$/, /\/login$/]; // identity provider only
-const isSafe = (method: string) => method === 'GET' || method === 'HEAD';
-const allowed = (url: string) => READONLY_AUTH_ALLOWLIST.some((re) => re.test(url));
+const trusted = new Set([new URL(env.web).origin, new URL(env.api).origin]);
 
 export const test = base.extend<{
   env: typeof env;
   readonlyGuard: void;
-  apiClient: APIRequestContext;
+  apiClient: ReturnType<typeof createApiClient>;
   dataFactory: { create<T>(make: () => Promise<T>, cleanup: (item: T) => Promise<void>): Promise<T> };
 }>({
   env: async ({}, use) => use({ ...env }),
@@ -103,30 +142,33 @@ export const test = base.extend<{
     { auto: true },
   ],
 
-  // 3. Traffic guard on the browser context
+  // 3. Browser traffic: block writes when read-only; add the edge secret to the env origins only.
+  // route.fetch with maxRedirects: 0 keeps it off redirect targets (route.continue({ headers }) would not).
+  // Responses are buffered: for a streaming (SSE) flow, use the platform's host-scoped bypass cookie instead.
   context: async ({ context }, use) => {
-    if (env.readonly) {
-      await context.route('**/*', (route) => {
-        const req = route.request();
-        return isSafe(req.method()) || allowed(req.url()) ? route.continue() : route.abort();
-      });
-    }
+    await context.route('**/*', async (route) => {
+      const req = route.request();
+      if (isBlocked(env.readonly, req.method(), req.url())) return route.abort();
+      if (Object.keys(edge).length === 0 || !trusted.has(new URL(req.url()).origin)) return route.fallback();
+      try {
+        const response = await route.fetch({ headers: { ...req.headers(), ...edge }, maxRedirects: 0 });
+        return await route.fulfill({ response });
+      } catch {
+        return route.abort(); // never surface the error: its call log holds the headers
+      }
+    });
     await use(context);
   },
 
-  // 3. Traffic guard on API calls
-  apiClient: async ({ playwright, extraHTTPHeaders }, use) => {
-    const client = await playwright.request.newContext({ baseURL: env.api, extraHTTPHeaders });
-    if (env.readonly) {
-      const send = client.fetch.bind(client);
-      client.fetch = (input, options) => {
-        const method = (options?.method ?? 'GET').toUpperCase();
-        if (!isSafe(method) && !allowed(String(input))) throw new Error(`write blocked in read-only environment: ${method}`);
-        return send(input, options);
-      };
-    }
-    await use(client);
-    await client.dispose();
+  // The built-in fixture would follow redirects and skip the guards
+  request: async ({}, use) => {
+    await use(new Proxy({} as never, { get: () => { throw new Error('use apiClient, not request'); } }));
+  },
+
+  apiClient: async ({ playwright }, use) => {
+    const request = await playwright.request.newContext();
+    await use(createApiClient(request, env.api, env.readonly));
+    await request.dispose();
   },
 
   // 4. dataFactory throws in prod; elsewhere it cleans up what it created
@@ -147,7 +189,7 @@ export const test = base.extend<{
 export { expect };
 ```
 
-Guard the built-in `request` fixture the same way as `apiClient`, so its `get`/`post` shortcuts cannot bypass the traffic guard.
+Pages opened from a context you create yourself (`browser.newContext`) skip these guards: use the `context` and `page` fixtures. Add guard tests with two local servers: the secret reaches the env origin only, also across a cross-origin redirect, and a read-only client refuses writes.
 
 ## Specs
 
@@ -192,6 +234,26 @@ test('creates a {resource}', { tag: ['@regression'] }, async ({ apiClient, dataF
 });
 ```
 
+```ts
+// tests/security/abuse/{resource}.spec.ts: abuse case "user B reads or changes user A's {resource}"
+// fixtures/test.ts adds `attackerClient`: an apiClient logged in as AUTOMATION_USER_B (same guards as apiClient)
+import { test, expect } from '../../../fixtures/test';
+
+test('another user cannot read or change a {resource}', { tag: ['@security', '@abuse'] }, async ({ apiClient, attackerClient, dataFactory }) => {
+  const owned = await dataFactory.create(
+    async () => (await apiClient.post('{resources}', { data: { name: 'auto-{name}' } })).json(),
+    async (item) => {
+      await apiClient.delete(`{resources}/${item.id}`);
+    },
+  );
+  expect((await attackerClient.get(`{resources}/${owned.id}`)).status()).toBe(404);
+  expect((await attackerClient.patch(`{resources}/${owned.id}`, { data: { name: 'auto-hijacked' } })).status()).toBe(404);
+  expect((await attackerClient.delete(`{resources}/${owned.id}`)).status()).toBe(404);
+  const after = await (await apiClient.get(`{resources}/${owned.id}`)).json();
+  expect(after.name).toBe('auto-{name}'); // unchanged
+});
+```
+
 ## Performance
 
 ```js
@@ -208,7 +270,48 @@ export const options = {
 const headers = __ENV.EDGE_ACCESS_HEADER ? { [__ENV.EDGE_ACCESS_HEADER]: __ENV.EDGE_ACCESS_TOKEN } : {};
 
 export default function () {
-  const res = http.get(`${__ENV.BASE_URL}/api/health`, { headers });
+  // redirects: 0 so the edge secret never follows a redirect to another host
+  const res = http.get(`${__ENV.BASE_URL}/api/health`, { headers, redirects: 0 });
+  check(res, { 'status is 200': (r) => r.status === 200 });
+}
+```
+
+```js
+// perf/{flow}.js (k6): many users, each with its own synthetic account from PERF_USERS
+import http from 'k6/http';
+import { check } from 'k6';
+
+const users = JSON.parse(__ENV.PERF_USERS || '[]');
+const vus = Number(__ENV.PERF_VUS || 20);
+
+export const options = {
+  scenarios: {
+    users: {
+      executor: 'ramping-vus',
+      stages: [
+        { duration: '1m', target: vus },
+        { duration: __ENV.PERF_DURATION || '5m', target: vus },
+        { duration: '30s', target: 0 },
+      ],
+    },
+  },
+  thresholds: { http_req_failed: ['rate<0.01'], 'http_req_duration{flow:{flow}}': ['p(95)<500'] },
+};
+
+const edge = __ENV.EDGE_ACCESS_HEADER ? { [__ENV.EDGE_ACCESS_HEADER]: __ENV.EDGE_ACCESS_TOKEN } : {};
+let token; // per virtual user
+
+export default function () {
+  if (!token) {
+    const u = users[(__VU - 1) % users.length];
+    const res = http.post('{token-url}', { username: u.user, password: u.password }); // identity provider: never send the edge secret there
+    token = res.json('access_token');
+  }
+  const res = http.get(`${__ENV.BASE_URL}/api/v1/{resources}?limit=20`, {
+    headers: { ...edge, Authorization: `Bearer ${token}` },
+    redirects: 0,
+    tags: { flow: '{flow}' },
+  });
   check(res, { 'status is 200': (r) => r.status === 200 });
 }
 ```

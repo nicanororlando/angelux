@@ -120,7 +120,7 @@ Three environments (DEC-021); infrastructure starts at the lowest tiers and scal
 - The brand is **Angelux** everywhere, including code rebuilt from the NOVAIR-branded snapshot (DEC-008)
 - The domain `angelux.io` (n2a at `n2a.angelux.io`) is provisional until bought; keep them in configuration, never scattered in code
 - Environment changes (Vercel, Azure, Atlas, Entra, variables) happen only through `infra` and the pipeline, never in a portal or dashboard
-- **Pull requests and merges (DEC-031, overrides "no PRs unless asked" in Workflow):** `main` is protected; a spec branch reaches `main` through a PR that the agent opens when the spec's last parent task is pushed. Every PR gets GitHub Copilot code review (repository ruleset) and the agent's `/code-review`; findings are answered with a fix or a reply on the PR. The agent may merge a spec PR with a merge commit only when every CI check on the last commit is green (a gate skipped because its component didn't change counts as passing), every task in `tasks.md` is checked, `/code-review` found nothing important, and neither the PR nor the spec lists an item for the developer (public-facing copy, security, money, personal data, an open question, or a change to these instructions); otherwise the developer merges. The agent never approves PRs, bypasses checks or branch protection, deletes branches, or promotes to prod
+- **Pull requests and merges (DEC-034, replaces DEC-031):** `main` is protected; every change reaches it through a PR. Ordinary PRs merge by themselves (auto-merge); fixes, security work, CI, infrastructure, migrations, auth, and agent configuration wait for the owner's `owner-approved` label (`.agent-os/playbooks/delivery.md` › Merge policy). Until `pr-policy.yml` is a required check (roadmap, Stage 0), PRs are opened without auto-merge and the owner merges them. The agent never approves, merges, adds `owner-approved`, bypasses checks or branch protection, deletes branches, or promotes to prod
 <!-- agent-os:managed:end critical-rules -->
 
 ## Core rules
@@ -153,7 +153,10 @@ New or changed behavior gets tests first: success, error paths, edge cases. Cove
 ## Workflow
 
 - **Gate:** before every commit, run the gate of every component the change touches (Commands above). Never commit failing tests or lint/type errors; report failures that were already there
-- **Git:** one branch per spec (spec folder name without its date). Conventional Commits `{type}[({component})]: {description}`, one commit per completed parent task, pushed right after. Never force-push or rewrite history unless asked; PRs follow DEC-031 (Project rules)
+- **Git:** one branch per spec (spec folder name without its date). Conventional Commits `{type}[({component})]: {description}`, one commit per completed parent task, pushed right after. Never force-push or rewrite history unless asked
+- **Pull requests:** `/agent-os:execute` opens one per spec; merges follow DEC-034 (Project rules). Never approve, merge directly, or add `owner-approved`
+- **Specs** (`.agent-os/specs/`) are local, git-ignored working files sized by `/agent-os:feature` (small: none; medium: `tasks.md`; full: `spec.md` + `tasks.md`). Never commit them; finished ones are deleted
+- **Product docs** (`.agent-os/product/`: mission, tech stack, architecture, delivery, security, roadmap, decisions, ideas) belong to the developer: never change them without asking first, even when a task needs it. Explain the problem and the proposed change, then wait
 - **Delivery:** only through the pipeline (`.agent-os/product/delivery.md`). Never deploy or change environment config or secrets by hand
 - **Instructions are code:** when a change adds or removes a component, command, data store, CI workflow, environment, or recurring issue, propose the update via `/agent-os:sync`. Never weaken a rule to make a change pass
 
@@ -177,10 +180,11 @@ The main session (Opus) plans, decides, reviews, and commits. Delegate with the 
 | Security checklist | `.agent-os/playbooks/security.md` |
 | Tests, observability, AI | `.agent-os/playbooks/testing.md`, `observability.md`, `ai.md` |
 | Stack code patterns | `.agent-os/stacks/{component}/patterns.md` |
+| Reviewing a diff | `.agent-os/playbooks/review.md` |
 
 ## Workflows
 
-`/agent-os:init` · `/agent-os:feature "{feature}"` (spec + execute; `"what's next?"` takes the next roadmap item) · `/agent-os:spec` · `/agent-os:execute` · `/agent-os:advisor` · `/agent-os:security-review` · `/agent-os:sync`
+`/agent-os:init` · `/agent-os:next` (next roadmap item) · `/agent-os:feature "{feature}"` (spec + execute; `"what's next?"` takes the next roadmap item) · `/agent-os:spec` · `/agent-os:execute` · `/agent-os:advisor` · `/agent-os:security-review` · `/agent-os:sync`
 
 ## Common issues
 

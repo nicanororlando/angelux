@@ -32,6 +32,7 @@ Read on demand by `/agent-os:init` (and by `/agent-os:sync` when the architectur
 | 13 | Constraints | What are the hosting, cloud, compliance, data residency, budget, and deadline constraints? Are there mandated languages or frameworks? | Hard constraints override preferences |
 | 14 | Lifespan | Is this a prototype, an MVP, or a long-lived product? | Prototypes optimize for speed |
 | 15 | AI | Does it need LLM features (answers over our data, agents acting on systems)? Which data may leave to a model provider? | Adds an AI component and `.agent-os/playbooks/ai.md` rules |
+| 16 | Support | Do clients have accounts you will have to help with when something fails? | Propose the support user (`security.md` › Privileged and support access): design it early, retrofitting it touches every endpoint |
 
 ## Signals → styles
 

@@ -113,4 +113,4 @@ moved {
 
 ## Plan workflow step (read-only identity)
 
-See `ci.yml`: the `plan` job logs in with the plan identity through OIDC, runs `terraform plan -lock=false`, and writes the summary to the PR.
+See `ci.yml`: the `plan` job runs in the GitHub Environment `plan-{env}` (required reviewers on n1 and prod, because the plan runs PR code), logs in through OIDC with the read-only plan identity whose federated credential trusts only the subject `environment:plan-{env}`, runs `terraform plan -lock=false`, and writes the summary to the PR.

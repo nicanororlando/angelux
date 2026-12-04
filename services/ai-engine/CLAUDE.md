@@ -65,7 +65,7 @@ Request → auth + rate limit → router → graph/agent → llm/gateway.py (bud
 - Graphs have a recursion limit, agents a maximum tool-call count, requests a total deadline
 - User input, retrieved chunks, and tool results are untrusted data: delimited, never in the system prompt, never able to change permissions or tools
 - Tools run with the caller's identity (tenant and token injected by the framework, never by model arguments), validate arguments with Pydantic, allowlist destinations; irreversible or external-write tools require a LangGraph interrupt
-- Checkpoints and memory are keyed by user and thread; retrieval filters by tenant and ACL inside the query
+- Checkpoints and memory are keyed by tenant, user, and thread (built from the token, never from client input alone); resuming an interrupt requires an approver entitled in the same tenant; retrieval filters by tenant and ACL inside the query
 - Model output is schema-validated and never executed; prompts hold no secrets or authorization rules
 - Cost controls (prompt caching, routing, budgets, batch, result caching, token metrics) live in `llm/gateway.py`
 - Logs carry ids, token counts, latency, model id, and cost, never raw prompts or completions; `OpenTelemetry GenAI conventions -> Grafana Cloud (prompts redacted)` gets them only per the approved data policy, redacted

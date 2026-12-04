@@ -49,6 +49,8 @@ Run `/agent-os:execute .agent-os/specs/{folder}` in this order. Opus orchestrate
 - [ ] Domain: buy `angelux.io` after an availability and trademark check; n2a uses `n2a.angelux.io` (developer action; DEC-027) `XS`
 - [ ] Infrastructure: Vercel `angelux-n2a`, `angelux-prod` (spec 04) `M`
 - [ ] Delivery pipeline: n2a → prod, headers, runtime config, observability, nightly exploratory AI testing (spec 05) `M`
+- [ ] PR merge policy: `pr-policy.yml` as a required check, auto-merge, `PR_OWNER_LOGIN`, `owner-approved` label (DEC-034; no spec yet) `S`
+- [ ] Weekly verification, after spec 05: `functional.yml`, `performance.yml` (k6, `PERF_USERS`), `security-dast.yml` (`@abuse`, ZAP active, nuclei) on n2a, issues per family, and the weekly cloud tasks that open fix PRs (`.agent-os/playbooks/delivery.md` › Weekly verification; no spec yet) `M`
 
 ## Stage 1: Technical base and public site
 

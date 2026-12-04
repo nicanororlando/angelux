@@ -23,7 +23,7 @@ Read when setting up a project (`/agent-os:init`), building the delivery pipelin
 
 The mode is chosen at `/agent-os:init` and recorded in `.agent-os/agent-os.yml` (`environments`) and the delivery ADR. Read every n1 reference in playbooks, profiles, and templates this way in **solo** and **lean** modes: performance tests and full AI evals run on n2a, on demand or scheduled so they don't overlap other n2a runs; UAT happens on n2a; prod is promoted straight from n2a; the `n1` GitHub environments and the `envs/n1` infrastructure root don't exist.
 
-**Solo mode defers** these until their trigger (record them in the roadmap's "Later (by trigger)"): ZAP baseline (first external users or a public API), k6 performance tests (a hot endpoint or a latency SLO), SBOM and build provenance (a customer or compliance asks), SLO burn-rate alerts and runbooks (first paying customer), Terraform (more than one cloud resource that the platform can't configure from a file), n1 (a tester or customer needs UAT). CI security scans (gitleaks, dependency and license scanning, CodeQL or Semgrep, Dependabot) run in every mode from day one: they're free and cost no tokens.
+**Solo mode defers** these until their trigger (record them in the roadmap's "Later (by trigger)"): the ZAP baseline after each deploy (first external users or a public API), k6 in the promotion path (a hot endpoint or a latency SLO), SBOM and build provenance (a customer or compliance asks), SLO burn-rate alerts and runbooks (first paying customer), Terraform (more than one cloud resource that the platform can't configure from a file), n1 (a tester or customer needs UAT). CI security scans (gitleaks, dependency and license scanning, CodeQL or Semgrep, Dependabot) run in every mode from day one: they're free and cost no tokens. The **weekly verification** jobs (below) run in every mode once n2a exists.
 
 ### Domain layout
 
@@ -41,7 +41,7 @@ The mode is chosen at `/agent-os:init` and recorded in `.agent-os/agent-os.yml` 
 
 ## Configuration & secrets
 
-- GitHub Environments `n2a`, `n1` (standard), and `prod` hold per-environment **variables** (non-secret) and **secrets**. `n1` and `prod` require reviewers; `prod` deploys only from `main`
+- GitHub Environments `n2a`, `n1` (standard), and `prod` hold per-environment **variables** (non-secret) and **secrets**. `n1` and `prod` require reviewers and deploy only from `main`. With an `infra` component, `plan-n2a`, `plan-n1`, and `plan-prod` hold only the read-only plan identity used by PR plans; `plan-n1` and `plan-prod` require reviewers. Cloud identities trust only their environment's OIDC subject
 - Prefer OIDC federation to the cloud provider (`id-token: write`) over long-lived deploy keys; when a PaaS only offers tokens, scope them to one project and rotate them
 - Automation secrets live in `automation-n2a`, `automation-n1`, and `automation-prod` (no reviewers, `main` only), so scheduled runs aren't blocked by deploy approvals (AI components add `ai-evals`): `AUTOMATION_USER` and `AUTOMATION_PASSWORD` (synthetic, least-privilege accounts), and for n2a/n1 `EDGE_ACCESS_HEADER` and `EDGE_ACCESS_TOKEN`
 - Local: `.env.local` files are git-ignored; each component documents its variables in `.env.example` (names only, never values)
@@ -70,8 +70,35 @@ promote.yml (manual)         version=<sha> verified on n2a → [approval] infra 
 - **Gates:** n2a deploys only after the security workflow passes for that SHA; prod requires a successful n2a verification of the same version; a failed stage stops promotion
 - **Infrastructure** (lean/standard, `hosting.md`) is applied by the pipeline before the app, with the same approvals
 - **Migrations** run before the app deploys and are backward compatible (expand, migrate, contract; `data.md`), so the previous version keeps working during rollout and rollback
-- **Rollback:** redeploy a previously verified `version` to the target environment (solo: `deploy-solo.yml` dispatch; lean/standard: `promote.yml` with `rollback: true`), verified with `@smoke`. n2a is rolled forward with a revert commit. A destructive migration is never rolled back by redeploying: restore per `data.md`
-- **Repository settings** (once, during the delivery pipeline spec): protect `main` (merges via PR, required checks: every `<component> gate` and the `security / ...` jobs, no force pushes); create the environments of the mode with reviewers on prod (and n1), and the `automation-*` environments
+- **Rollback:** redeploy a previously verified `version` to the target environment (solo: `deploy-solo.yml` dispatch; lean/standard: `promote.yml` with `rollback: true`), verified with `@smoke`. The workflow refuses a version that never reached that environment through the pipeline from `main`. n2a is rolled forward with a revert commit. A destructive migration is never rolled back by redeploying: restore per `data.md`
+- **Repository settings** (once, during the delivery pipeline spec): protect `main` (merges via PR, required checks: every `<component> gate`, the `security / ...` jobs, and `pr-policy`; no force pushes; no bypass, so admins follow the same checks); allow auto-merge; set the variable `PR_OWNER_LOGIN`; create the environments of the mode with reviewers on prod (and n1), the `automation-*` environments, and with `infra` the `plan-*` environments (reviewers on `plan-prod` and `plan-n1`)
+
+## Merge policy
+
+Pull requests merge by themselves unless they are sensitive. `/agent-os:execute` opens each spec's pull request and enables auto-merge (`gh pr merge --auto --squash`); `pr-policy.yml` is a required check that decides:
+
+| Pull request | Rule | Result |
+|---|---|---|
+| Ordinary (features, docs, tests, refactors) | Passes | Merges when the gates, the security jobs, and `pr-policy` pass |
+| Sensitive: `fix` or `revert` title, "security" in the title, a `security` or `fix` label, a `fix/`, `hotfix/`, or `security/` branch, or a file under CI, `.claude/`, `CLAUDE.md`, infrastructure, migrations, auth, the security doc, the automation guards, or the ZAP rules (`SENSITIVE_PATHS` in the workflow) | Labeled `needs-owner-review`; fails until the owner (`PR_OWNER_LOGIN`) adds `owner-approved` | The owner reviews, adds the label, and auto-merge completes |
+
+- A new commit removes `owner-approved`: approval covers the commits that were reviewed
+- Agents never approve, never add `owner-approved`, never merge directly, and never use `--admin`: the guard hook blocks it locally, and the required check blocks it on GitHub
+- Fix pull requests from the weekly cloud tasks are always sensitive (`fix` titles), so every fix waits for the owner
+
+## Weekly verification
+
+Three separate families, each its own workflow, scheduled so they never load n2a at the same time. Deploy-triggered checks stay in the deploy workflows; these are the weekly sweep. A failed run opens or updates one issue per family; two weekly Claude Code cloud tasks (created with `/schedule` from `templates/scheduled/`) turn the issues into fix pull requests for the owner to review.
+
+| Family | Workflow | When (UTC) | What runs | Against | Fixed by |
+|---|---|---|---|---|---|
+| Functional | `functional.yml` | Sunday 02:00 | Full Playwright suite: login, every use case and endpoint (`@smoke`, `@regression`) | n2a (+ n1); prod `@readonly` | `weekly-fixes.md`, issue label `regression` |
+| Performance | `performance.yml` | Sunday 04:00 | Every k6 script with many concurrent users, each with its own synthetic account (`PERF_USERS`) | n2a (n1 in standard); never prod | `weekly-fixes.md`, label `performance` |
+| Security, static | `security.yml` | Every push and PR, Monday 06:00 | Secrets, dependencies, licenses, SAST, IaC | The code | Dependabot, `weekly-security.md` |
+| Security, attack | `security-dast.yml` | Sunday 06:00 | `@abuse` tests, ZAP active API and full scans, nuclei | n2a only | `weekly-security.md`, label `security` |
+| Security, review | `weekly-security.md` (cloud task) | Monday 08:00 | Reads the week's results and alerts, reviews the week's commits against the threat model, fixes Critical and High | The code | Itself (fix PRs, owner review) |
+
+The weekly families are a Phase 0 roadmap item ("Weekly verification"), chosen at `/agent-os:init`. Accounts: `AUTOMATION_USER_B` (the attacker in `@abuse` tests) and the `PERF_USERS` pool are synthetic accounts created by the seed scripts, in the `automation-n2a` environment only.
 
 ## Automation per environment
 

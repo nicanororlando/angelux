@@ -3,3 +3,6 @@
 .env.local
 .env.*.local
 .claude/settings.local.json
+
+# Agent OS: specs are local working files (never committed)
+.agent-os/specs/

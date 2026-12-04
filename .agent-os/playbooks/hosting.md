@@ -49,7 +49,7 @@ Cost traps to avoid by default:
 - Component **`infra`** (profile `infra-terraform`) at `infra/`, using **Terraform/OpenTofu**; Bicep is acceptable only for Azure-only projects that prefer it (ADR)
 - Layout: `modules/` (reusable), `envs/{n2a,n1,prod}/` (no `n1` in solo or lean mode; thin roots: backend config + variables), no copy-paste between envs
 - Remote state per environment with locking (Azure Storage, S3 + lock table, or Terraform Cloud); state never in git
-- **Plan on PR** (`terraform plan` per env, posted as a summary); **apply in the pipeline** for the same environment and with the same approvals as the app deploy (n2a automatic, n1/prod approved), before the app deploy step
+- **Plan on PR** (`terraform plan` per env, posted as a summary), in the GitHub Environment `plan-{env}` with a read-only plan identity federated only to that environment; `plan-n1` and `plan-prod` require a reviewer because the plan runs PR code; **apply in the pipeline** for the same environment and with the same approvals as the app deploy (n2a automatic, n1/prod approved), before the app deploy step
 - Everything is code: DNS, certificates, edge rules, WAF, registries, databases, secret *containers* (not values), identities, dashboards, alert rules, budgets
 - Tags on every resource: `app`, `env`, `component`, `owner`, `cost-center`; a **budget alert** per environment
 - Security: `trivy config infra/` (or `checkov`) in the gate; least-privilege identities; private networking for databases; deletion protection and backups (with a tested restore) for prod data stores

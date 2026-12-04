@@ -10,7 +10,7 @@ Trust this file; fix it through `/agent-os:sync` when wrong. Examples: `.agent-o
 |---|---|
 | Tooling | Terraform or OpenTofu, `tflint`, `terraform fmt`, Trivy (`trivy config`) |
 | State | Remote with locking (`HCP Terraform (free tier), workspaces angelux-n2a, angelux-prod`), one state per environment, never in git |
-| Auth | GitHub OIDC federation: a read-only plan identity and one apply identity per environment; no long-lived keys |
+| Auth | GitHub OIDC federation per environment: a read-only plan identity trusted only for the GitHub Environment `plan-{env}` (reviewers on prod) and an apply identity trusted only for the deploy environment; no long-lived keys |
 | Environments | `envs/{n2a,prod}` (lean mode; DEC-021: no n1; `.agent-os/product/delivery.md`) |
 | Data | MongoDB Atlas on Azure (DEC-022, DEC-024; `.agent-os/playbooks/data.md`) |
 

@@ -15,4 +15,4 @@ paths:
 - `prod` backend resources (resource group, Atlas) are created at the go-live; until then prod is the public site on Vercel only (DEC-027)
 - Every root declares a budget alert and passes the tags `app`, `env`, `component`, `owner`, `cost-center`
 - Environment URLs are the ones in `.agent-os/product/delivery.md`; DNS and certificates are code here
-- Apply runs only from the pipeline with that environment's apply identity; a PR must show the plan of every root it changes
+- Apply runs only from the pipeline with that environment's apply identity; a PR must show the plan of every root it changes, made with that environment's read-only plan identity in the GitHub Environment `plan-{env}` (reviewers on prod)
