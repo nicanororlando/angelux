@@ -1,1 +1,0 @@
-A five-step guided form opened from the public hero asks what the visitor needs and opens WhatsApp to the owner's number with a message built from the answers (es/en, no backend). The WhatsApp contact channel also becomes a working link.
